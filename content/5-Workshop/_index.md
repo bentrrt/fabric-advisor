@@ -6,24 +6,33 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-
-# Secure Hybrid Access to S3 using VPC Endpoints
-
 #### Overview
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+**Fabric Advisor** is an AI-powered fabric recommendation assistant. Users describe the fabric they need in Vietnamese - for example, “Tìm vải may áo sơ mi mùa hè, giá dưới 200k” - and the application extracts the intent, searches the fabric catalogue, ranks matching fabrics, and explains the best choices.
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
-
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+In this workshop, you deploy the application on AWS with a static front-end on Amazon S3 and a Node.js/Java API on Amazon EC2. The front-end is served through Cloudflare DNS at `https://fabric-advisor.aihoc.ai.vn`, while the API is exposed at `https://api.aihoc.ai.vn` through Cloudflare Tunnel without opening inbound ports on EC2. The DeepSeek API key is stored securely in AWS Systems Manager Parameter Store, and the instance is monitored with CloudWatch logs, metrics, alarms, and AWS Budgets.
 
 #### Content
 
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+1. [Introduction](5.1-introduction/)
+2. [Prerequisites](5.2-prerequisites/)
+3. [Create the EC2 instance](5.3-create-the-ec2-instance/)
+    1. [Launch EC2 and configure the security group](5.3-create-the-ec2-instance/5.3.1-launch-ec2-and-configure-the-security-group/)
+    2. [Attach the IAM instance profile](5.3-create-the-ec2-instance/5.3.2-attach-the-iam-instance-profile/)
+    3. [Allocate and associate an Elastic IP](5.3-create-the-ec2-instance/5.3.3-allocate-and-associate-an-elastic-ip/)
+4. [Build and deploy the API](5.4-build-and-deploy-the-api/)
+    1. [Compile fabric-advisor.jar locally](5.4-build-and-deploy-the-api/5.4.1-compile-fabric-advisor-jar-locally/)
+    2. [Push the jar and server.js to EC2](5.4-build-and-deploy-the-api/5.4.2-push-the-jar-and-server-js-to-ec2/)
+    3. [Automate startup with a systemd service](5.4-build-and-deploy-the-api/5.4.3-automate-startup-with-a-systemd-service/)
+5. [Store the API key in SSM Parameter Store](5.5-store-the-api-key-in-ssm-parameter-store/)
+6. [Host the static front-end on S3](5.6-host-the-static-front-end-on-s3/)
+    1. [Create the S3 bucket and enable static website hosting](5.6-host-the-static-front-end-on-s3/5.6.1-create-the-s3-bucket-and-enable-static-website-hosting/)
+    2. [Configure CORS settings](5.6-host-the-static-front-end-on-s3/5.6.2-configure-cors-settings/)
+    3. [Create the CNAME record in Cloudflare DNS](5.6-host-the-static-front-end-on-s3/5.6.3-create-the-cname-record-in-cloudflare-dns/)
+7. [Expose the API with Cloudflare Tunnel](5.7-expose-the-api-with-cloudflare-tunnel/)
+    1. [Create the tunnel and public hostname for api.aihoc.ai.vn](5.7-expose-the-api-with-cloudflare-tunnel/5.7.1-create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/)
+8. [Monitoring with CloudWatch, Logs, and AWS Budgets](5.8-monitoring-with-cloudwatch-logs-and-aws-budgets/)
+    1. [Install and configure the CloudWatch agent](5.8-monitoring-with-cloudwatch-logs-and-aws-budgets/5.8.1-install-and-configure-the-cloudwatch-agent/)
+    2. [Create SNS alarms and budget notifications](5.8-monitoring-with-cloudwatch-logs-and-aws-budgets/5.8.2-create-sns-alarms-and-budget-notifications/)
+9. [Verify the deployment end-to-end](5.9-verify-the-deployment-end-to-end/)
+10. [Clean up](5.10-clean-up/)

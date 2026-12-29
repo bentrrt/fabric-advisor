@@ -226,3 +226,16 @@ div.notices.info p {
   border-top: 30px solid #fd9827;
   background: #fff2db;
 }
+
+/* FCJ Workshop image sizing */
+#body img[src*="/images/5-Workshop/"] {
+  max-width: 100%;
+  height: auto;
+}
+
+.featherlight img[src*="/images/5-Workshop/"] {
+  max-width: 95vw;
+  max-height: 95vh;
+  width: auto;
+  height: auto;
+}
