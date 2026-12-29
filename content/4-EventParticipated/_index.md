@@ -28,7 +28,7 @@ During my internship, I participated in three events related to AWS Cloud, Artif
 
 &emsp;**Event Name:** Exploring Technology and Gaining Practical Insights at AWS with Greenwich Vietnam Students (Workplace Experience)
 
-&emsp;**Date:** October 26
+&emsp;**Date:** October 26, 2026
 
 &emsp;**Location:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City, Vietnam
 

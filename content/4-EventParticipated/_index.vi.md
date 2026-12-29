@@ -28,7 +28,7 @@ Trong quá trình thực tập, tôi đã tham gia ba sự kiện liên quan đ�
 
 &emsp;**Tên sự kiện:** Khám phá công nghệ, tiếp cận thực tiễn tại AWS cùng sinh viên Greenwich Việt Nam (Workplace Experience)
 
-&emsp;**Thời gian:** Ngày 26/10
+&emsp;**Thời gian:** Ngày 26/10/2026
 
 &emsp;**Địa điểm:** Tầng 26, Tòa nhà Bitexco Financial Tower, Thành phố Hồ Chí Minh, Việt Nam
 
