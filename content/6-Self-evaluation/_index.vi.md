@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong thời gian thực tập tại **Amazon Web Services (AWS)** từ ngày **12/10/2026 đến ngày 31/12/2026**, tôi đã có cơ hội phát triển kiến thức chuyên môn, nâng cao kỹ năng kỹ thuật và tích lũy kinh nghiệm thực tế trong môi trường làm việc chuyên nghiệp.
+Trong thời gian thực tập tại **Amazon Web Services (AWS)** từ ngày **03/10/2026 đến ngày 31/12/2026**, tôi đã có cơ hội phát triển kiến thức chuyên môn, nâng cao kỹ năng kỹ thuật và tích lũy kinh nghiệm thực tế trong môi trường làm việc chuyên nghiệp.
 
 Trong quá trình này, tôi đã tham gia các hoạt động học tập, workshop công nghệ và những công việc liên quan đến dự án về AWS Cloud và Trí tuệ nhân tạo (AI). Những trải nghiệm này giúp tôi hiểu rõ hơn về các công nghệ hiện đại, cải thiện khả năng làm việc độc lập cũng như phối hợp với người khác, đồng thời làm quen hơn với quy trình làm việc chuyên nghiệp.
 

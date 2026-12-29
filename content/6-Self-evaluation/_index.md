@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-During my internship at **Amazon Web Services (AWS)** from **October 12, 2026, to December 31, 2026**, I had the opportunity to develop my professional knowledge, improve my technical skills, and gain practical experience in a real-world working environment.
+During my internship at **Amazon Web Services (AWS)** from **October 3, 2026, to December 31, 2026**, I had the opportunity to develop my professional knowledge, improve my technical skills, and gain practical experience in a real-world working environment.
 
 Throughout this period, I participated in learning activities, technical workshops, and project-related tasks involving AWS Cloud and Artificial Intelligence. These experiences helped me gain a better understanding of modern technologies, improve my ability to work independently and collaboratively, and become more familiar with professional working practices.
 
