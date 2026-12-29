@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.7.1. </b> "
 ---
 
-Ban đầu chúng tôi thử dùng CloudFront phía trước triển khai, nhưng tạo distribution thất bại vì tài khoản AWS phải được xác minh trước khi thêm tài nguyên CloudFront. Chúng tôi chuyển sang Cloudflare Tunnel - phù hợp hơn với kiến trúc này: TLS miễn phí, không cần cổng inbound và định tuyến trực tiếp tới API tại `127.0.0.1:3000`.
+Ban đầu chúng em thử dùng CloudFront phía trước triển khai, nhưng tạo distribution thất bại vì tài khoản AWS phải được xác minh trước khi thêm tài nguyên CloudFront. Chúng em chuyển sang Cloudflare Tunnel - phù hợp hơn với kiến trúc này: TLS miễn phí, không cần cổng inbound và định tuyến trực tiếp tới API tại `127.0.0.1:3000`.
 
 ![](../../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudfront-error.png)
 

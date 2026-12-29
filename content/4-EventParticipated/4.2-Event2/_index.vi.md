@@ -72,7 +72,7 @@ pre: " <b> 4.2. </b> "
 
 ### Trải nghiệm tham gia sự kiện
 
-Tham gia chương trình với hai vai trò là sinh viên Greenwich Việt Nam và thực tập sinh tại AWS giúp tôi có cơ hội nhìn nhận hoạt động kết nối doanh nghiệp từ cả góc độ học tập và trải nghiệm nghề nghiệp.
+Tham gia chương trình với hai vai trò là sinh viên Greenwich Việt Nam và thực tập sinh tại AWS giúp em có cơ hội nhìn nhận hoạt động kết nối doanh nghiệp từ cả góc độ học tập và trải nghiệm nghề nghiệp.
 
 #### Góc nhìn từ một sinh viên Greenwich Việt Nam
 
@@ -97,4 +97,4 @@ Tham gia chương trình với hai vai trò là sinh viên Greenwich Việt Nam 
 ![Hình ảnh sự kiện AWS Company Visit](/fcj-workshop-template/images/event2.jpg)
 
 
-> Nhìn chung, chương trình Workshop và Company Visit tại Amazon Web Services là cơ hội ý nghĩa giúp tôi kết nối kiến thức học thuật với môi trường làm việc thực tế. Với vai trò vừa là sinh viên Greenwich Việt Nam vừa là thực tập sinh AWS, tôi có thêm góc nhìn về ngành công nghệ, hiểu rõ hơn yêu cầu của doanh nghiệp và có định hướng cụ thể hơn cho quá trình phát triển nghề nghiệp.
+> Nhìn chung, chương trình Workshop và Company Visit tại Amazon Web Services là cơ hội ý nghĩa giúp em kết nối kiến thức học thuật với môi trường làm việc thực tế. Với vai trò vừa là sinh viên Greenwich Việt Nam vừa là thực tập sinh AWS, em có thêm góc nhìn về ngành công nghệ, hiểu rõ hơn yêu cầu của doanh nghiệp và có định hướng cụ thể hơn cho quá trình phát triển nghề nghiệp.

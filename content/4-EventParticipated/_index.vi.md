@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Trong quá trình thực tập, tôi đã tham gia ba sự kiện liên quan đến AWS Cloud, Trí tuệ nhân tạo (AI) và xu hướng phát triển phần mềm hiện đại. Những trải nghiệm này giúp tôi kết nối kiến thức lý thuyết với các ứng dụng thực tế, học hỏi từ các chuyên gia trong ngành và hiểu rõ hơn về môi trường công nghệ chuyên nghiệp.
+Trong quá trình thực tập, em đã tham gia ba sự kiện liên quan đến AWS Cloud, Trí tuệ nhân tạo (AI) và xu hướng phát triển phần mềm hiện đại. Những trải nghiệm này giúp em kết nối kiến thức lý thuyết với các ứng dụng thực tế, học hỏi từ các chuyên gia trong ngành và hiểu rõ hơn về môi trường công nghệ chuyên nghiệp.
 
 ### [Sự kiện 1 – First Cloud AI Journey Meetup](4.1-Event1/)
 
@@ -56,4 +56,4 @@ Trong quá trình thực tập, tôi đã tham gia ba sự kiện liên quan đ�
 
 ---
 
-Ba sự kiện trên đã mang đến cho tôi nhiều cơ hội quý báu để củng cố kiến thức chuyên môn, tìm hiểu thực tiễn ngành công nghệ và phát triển các kỹ năng nghề nghiệp. Những kiến thức và trải nghiệm tích lũy được sẽ hỗ trợ tôi trong quá trình thực tập hiện tại cũng như định hướng phát triển sự nghiệp trong tương lai.
+Ba sự kiện trên đã mang đến cho em nhiều cơ hội quý báu để củng cố kiến thức chuyên môn, tìm hiểu thực tiễn ngành công nghệ và phát triển các kỹ năng nghề nghiệp. Những kiến thức và trải nghiệm tích lũy được sẽ hỗ trợ em trong quá trình thực tập hiện tại cũng như định hướng phát triển sự nghiệp trong tương lai.

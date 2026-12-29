@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Phần này giới thiệu các bài viết kỹ thuật được đăng tải trên [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) trong quá trình thực tập. Các bài viết là kết quả của hoạt động nghiên cứu, trao đổi và phát triển nội dung mà tôi cùng các thành viên trong nhóm phối hợp thực hiện về AWS và những chủ đề công nghệ liên quan.
+Phần này giới thiệu các bài viết kỹ thuật được đăng tải trên [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) trong quá trình thực tập. Các bài viết là kết quả của hoạt động nghiên cứu, trao đổi và phát triển nội dung mà em cùng các thành viên trong nhóm phối hợp thực hiện về AWS và những chủ đề công nghệ liên quan.
 
 ### [Blog 1 - AWS FAULT INJECTION SERVICE: NÂNG CAO KHẢ NĂNG CHỊU LỖI THÔNG QUA CHAOS ENGINEERING CÓ KIỂM SOÁT](3.1-Blog1/)
 

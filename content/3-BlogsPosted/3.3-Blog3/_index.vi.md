@@ -14,7 +14,7 @@ pre: " <b> 3.3. </b> "
 
 **Nền tảng đăng tải:** AWS Study Group (Facebook Group)
 
-**Đóng góp của nhóm:** Tôi tham gia nghiên cứu chủ đề và xây dựng nội dung bài viết cùng các thành viên trong nhóm. Hoàng Nguyễn, một thành viên trong nhóm, là người đăng bài viết hoàn chỉnh lên AWS Study Group.
+**Đóng góp của nhóm:** Em tham gia nghiên cứu chủ đề và xây dựng nội dung bài viết cùng các thành viên trong nhóm. Hoàng Nguyễn, một thành viên trong nhóm, là người đăng bài viết hoàn chỉnh lên AWS Study Group.
 
 **Bài đăng Facebook:** [Xem bài viết đã đăng](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2382637115834580/?rdid=xX9qRZb0GC2zrAcl&_rdc=1&_rdr#)
 
