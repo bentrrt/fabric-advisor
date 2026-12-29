@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Trong quá trình thực tập, em đã tham gia ba sự kiện liên quan đến AWS Cloud, Trí tuệ nhân tạo (AI) và xu hướng phát triển phần mềm hiện đại. Những trải nghiệm này giúp em kết nối kiến thức lý thuyết với các ứng dụng thực tế, học hỏi từ các chuyên gia trong ngành và hiểu rõ hơn về môi trường công nghệ chuyên nghiệp.
+Trong quá trình thực tập, em đã tham gia bốn sự kiện liên quan đến AWS Cloud, Trí tuệ nhân tạo (AI) và xu hướng phát triển phần mềm hiện đại. Những trải nghiệm này giúp em kết nối kiến thức lý thuyết với các ứng dụng thực tế, học hỏi từ các chuyên gia trong ngành và hiểu rõ hơn về môi trường công nghệ chuyên nghiệp.
 
 ### [Sự kiện 1 – First Cloud AI Journey Meetup](4.1-Event1/)
 
@@ -56,4 +56,18 @@ Trong quá trình thực tập, em đã tham gia ba sự kiện liên quan đế
 
 ---
 
-Ba sự kiện trên đã mang đến cho em nhiều cơ hội quý báu để củng cố kiến thức chuyên môn, tìm hiểu thực tiễn ngành công nghệ và phát triển các kỹ năng nghề nghiệp. Những kiến thức và trải nghiệm tích lũy được sẽ hỗ trợ em trong quá trình thực tập hiện tại cũng như định hướng phát triển sự nghiệp trong tương lai.
+### [Sự kiện 4 – Cloud Mastery x FCAJ: CloudOps](4.4-event4/)
+
+&emsp;**Tên sự kiện:** Cloud Mastery x FCAJ – CloudOps
+
+&emsp;**Thời gian:** Sáng ngày 12/12/2026
+
+&emsp;**Địa điểm:** Tầng 26, Tòa nhà Bitexco Financial Tower, Thành phố Hồ Chí Minh, Việt Nam
+
+&emsp;**Vai trò:** Người tham dự
+
+&emsp;**Hoạt động chính:** Tham dự các phiên chia sẻ về phát hành phần mềm an toàn, tự động hóa CloudOps, Chaos Engineering, mạng AWS, khả năng chịu lỗi Multi-AZ và hoạt động củng cố kiến thức tương tác.
+
+&emsp;**Kết quả đạt được:** Nâng cao hiểu biết về CloudOps trong doanh nghiệp, triển khai an toàn, tự động hóa, độ tin cậy của hệ thống, mạng AWS và các hướng cải tiến FabricAdvisor AI trong tương lai.
+
+Bốn sự kiện trên đã mang đến cho em nhiều cơ hội quý báu để củng cố kiến thức chuyên môn, tìm hiểu thực tiễn ngành công nghệ và phát triển các kỹ năng nghề nghiệp. Những kiến thức và trải nghiệm tích lũy được sẽ hỗ trợ em trong quá trình thực tập hiện tại cũng như định hướng phát triển sự nghiệp trong tương lai.
