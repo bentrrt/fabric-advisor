@@ -6,316 +6,613 @@ chapter: false
 pre: "<b> 2. </b>"
 ---
 
-# Project Proposal: FabricAdvisor AI
-
-## An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users
+# FabricAdvisor AI – An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users
 
 ## 1. Executive Summary
 
-FabricAdvisor AI is a serverless web application designed to help Vietnamese shoppers and small fashion businesses choose suitable fabrics based on their needs.
+FabricAdvisor AI is a web application that integrates artificial intelligence to help consumers, fabric retailers and tailoring businesses select materials appropriate to their needs. Rather than requiring users to have specialist knowledge of textiles, the system allows them to describe their requirements in natural Vietnamese. A user describes what they want in natural Vietnamese (for example: "Mình muốn mua vải để may áo đi làm mùa hè, mặc thoáng mát, giá dưới 200 nghìn").
 
-Users can describe their requirements in natural Vietnamese, for example: "Mình muốn mua vải để may áo đi làm mùa hè, mặc thoáng mát, giá dưới 200 nghìn" (I want to buy fabric for a breathable summer office shirt, with a budget under VND 200,000).
+The system extracts the intent, constraints and preferences, ranks a catalog of fabrics, explains the recommendation in Vietnamese, and shows clothing pattern examples matching the garment type (shirt or pants).
 
-The system extracts user intent, constraints, and preferences, ranks a catalog of fabrics, explains its recommendations in Vietnamese, and displays clothing pattern examples matching the detected garment type, such as shirts or pants.
+The solution combines a large language model (LLM), Java, business rules and AWS cloud infrastructure.
 
-The project uses a static web frontend and a Java 21 backend. Its proposed AWS architecture includes Amazon S3 and Amazon CloudFront for website hosting and content delivery, Amazon API Gateway and AWS Lambda for API processing, Amazon DynamoDB for the fabric catalog, AWS Secrets Manager for API key management, and Amazon CloudWatch for monitoring.
+During the initial research phase, our team considered a serverless architecture. As development, integration and deployment progressed, we selected an architecture using Amazon EC2, Amazon S3, Cloudflare Tunnel and the DeepSeek API to suit the scope and operational needs of the project.
 
-The project targets an MVP with an estimated implementation period of 10 weeks based on the current work plan. The initial target cloud budget is approximately USD 10 per month, with a budget alert threshold of USD 20 per month. These figures are preliminary estimates and must be verified using AWS Pricing Calculator before actual deployment.
+Over the course of 10 weeks, our team completed the development, integration and successful deployment of the application, establishing a foundation for improving data quality, recommendation capabilities and system scalability in the future.
 
-## 2. What's the Problem?
+## 2. Problem Statement
 
-### a. What's the Problem?
+### 2.1. What’s the Problem?
 
-Most people who buy fabric or commission clothing in Vietnam are unfamiliar with technical textile terminology. They usually describe their needs in everyday language, such as "breathable fabric", "wrinkle-resistant", "fabric for office trousers", or "under VND 200,000".
+Most people who buy fabric or commission clothing in Vietnam do not know technical textile terms. They describe needs in everyday language: "vải mát", "không nhăn", "quần đi làm", "dưới 200 nghìn". Existing fabric catalogs are organized by supplier jargon, price tables or physical shops, so customers must visit several stores, ask staff, and compare manually. At the same time, small tailor shops and fabric sellers struggle to turn a customer's sentence into a short, explainable list of suitable fabrics.
 
-However, existing fabric catalogs are often organized using supplier terminology, price lists, or information available at individual physical stores. As a result, customers have to visit multiple shops, ask staff for assistance, and compare products manually.
+These requirements do not always correspond directly to the product names or technical specifications in fabric catalogues. Users often have to search manually, consult multiple sources of information or rely on the experience of sales assistants.For fabric retailers and small tailoring businesses, translating customer requirements into a shortlist of suitable products can also be time-consuming.These challenges create a need for a system that can understand natural Vietnamese, apply search constraints and make recommendations based on structured data.
 
-Small tailoring businesses and fabric shops also face difficulties translating customer descriptions into a short, relevant, and explainable list of suitable fabrics.
+### 2.2. The Solution
 
-There is currently a lack of simple tools that can understand Vietnamese requests, simultaneously apply price and garment constraints, and explain why each recommended fabric is suitable.
+FabricAdvisor AI addresses this problem through a three-stage processing pipeline.
 
-Beyond the textile industry, this approach also has potential applications in industries with complex product catalogs or technical data, such as pharmaceuticals and technical equipment. The system could help non-technical staff search internal databases using natural language, provided that the data and validation processes are appropriately designed for each industry.
+#### Stage 1 - Intent Extraction
 
-### b. The Solution
+The system uses an LLM to analyse the user's sentence and identify within these category:
 
-FabricAdvisor AI provides a single Vietnamese-language input interface. Behind this interface is a three-stage processing pipeline.
+- Fabric type.
+- Garment type.
+- Intended occasion or use.
+- Season and weather conditions.
+- Preferred characteristics.
+- Budget limits.
+- Characteristics to exclude.
 
-**Stage 1 – Intent Extraction**
+The result is normalised and validated against a JSON Schema and business rules before it proceeds to the search stage.
 
-The system sends the user's sentence to a Large Language Model (LLM), together with a curated Vietnamese keyword catalog.
+#### Stage 2 - Fabric Search and Ranking
 
-The model identifies important phrases in the request. The Java backend maps these phrases to canonical IDs, including fabric types, garment types, occasions, seasons, and fabric characteristics.
+The system searches the fabric catalogue, excludes products that do not satisfy mandatory conditions and ranks the suitable results.
 
-The system then parses Vietnamese price expressions, validates the output against a JSON Schema, and applies business rules such as negation handling, duplicate removal, advice-type classification, and price validation.
+| Criterion | Points |
+| --- | --- |
+| Each matching required characteristic | 10 |
+| Each matching preferred characteristic | 3 |
+| Budget suitability | up to 5 |
+| Price-level suitability | up to 3 |
 
-**Stage 2 – Fabric Search and Ranking**
+The system selects up to five results with the highest suitability scores.
 
-The system filters the fabric catalog based on required tags, excluded characteristics, and the user's budget.
+#### Stage 3 - Recommendation Analysis
 
-Suitable fabrics are scored using the following ranking mechanism:
+Sends only the top 5 results to the LLM to produce a short Vietnamese explanation, with a deterministic Java fallback for no-match cases. The web front-end displays the top 5 ranked fabrics with prices in VND per meter and scores, a Vietnamese analysis, and clothing pattern images matched from the detected garment type. A "Mua vải ở đây" section provides space for shop links.
 
-- 10 points for each matching required tag.
-- 3 points for each matching preferred tag.
-- Up to 5 points based on price closeness.
-- Up to 3 points based on price-level classification.
+### 2.3. Benefits and Return on Investment
 
-The system then selects up to five highest-ranking results, together with criterion-level scores and explanatory notes.
+#### For consumers
 
-**Stage 3 – Analysis**
+- Simplifies the fabric search process.
+- Reduces the need for specialist knowledge.
+- Supports product selection according to needs and budget.
+- Provides results with clear explanations.
 
-Only the top five results and the original user request are sent to the LLM to generate a short explanation in Vietnamese.
+#### For businesses and fabric retailers
 
-Limiting the input data helps reduce token consumption and processing latency. If the generated response fails validation, the Java backend uses a deterministic fallback explanation based on predefined rules.
+- Supports customer consultation.
+- Reduces the time spent on manual product searches.
+- Creates additional opportunities to connect customers with suppliers.
+- Supports the development of online sales channels.
 
-The frontend displays up to five ranked fabrics, prices in VND per meter, ranking scores, Vietnamese explanations, and clothing pattern images matching the detected garment type.
+#### For the development team
 
-A "Buy Fabric Here" section is also included to display links to relevant fabric shops or suppliers. These links may support affiliate marketing when suitable partners and programs are available.
+- Builds experience in integrating AI into a practical application.
+- Applies knowledge of AWS, programming and system design.
+- Establishes a foundation for continued improvement.
 
-In future development phases, the website may integrate advertisements as an additional revenue source. Advertising should be implemented carefully to avoid significantly affecting the user experience.
+In the future, the project could explore revenue opportunities through advertising, product referrals or partnerships with fabric suppliers.
 
-### c. Benefits and Return on Investment
-
-**For customers:**
-
-- Save time when researching and comparing different fabrics.
-- Describe requirements in everyday Vietnamese without needing technical textile knowledge.
-- Receive ranked recommendations with clear explanations.
-- Easily explore clothing patterns and find relevant fabric suppliers.
-
-**For fabric shops and tailoring businesses:**
-
-- Reduce time spent on basic customer consultations.
-- Help translate customer requirements into suitable product recommendations.
-- Create additional channels for product promotion and customer acquisition.
-
-**For the business model:**
-
-FabricAdvisor AI may develop revenue streams through advertising, affiliate marketing, and partnerships with fabric suppliers.
-
-The serverless architecture helps minimize the cost of continuously running servers. However, actual operating costs still depend on traffic volume, Lambda execution time, storage, data transfer, and the number of LLM API requests. Therefore, ROI should be evaluated after real operational data becomes available.
+Return on investment, in terms of revenue and time savings, requires further evaluation using actual usage data.
 
 ## 3. Solution Architecture
 
-### a. AWS Services Used
+### 3.1. Architecture Overview
 
-**Amazon S3**
+FabricAdvisor AI is designed to separate the user interface, processing services, data catalogue and AI model.
 
-Hosts the static frontend, including HTML, CSS, JavaScript, fabric images, and clothing pattern images. It can also store application build artifacts.
+**Frontend access flow:**
 
-**Amazon CloudFront**
+User Browser → Cloudflare → Amazon S3 → Web Frontend
 
-Provides CDN distribution, HTTPS support, and caching for the S3-hosted website and API domain.
+**Request processing flow:**
 
-**Amazon API Gateway – HTTP API**
+User Browser → Cloudflare Tunnel → Amazon EC2 → Node.js API → Java Backend
 
-Provides the public `POST /api/extract` endpoint, receives frontend requests, supports request throttling, and enables request logging.
+The Java Backend performs the following functions:
 
-**AWS Lambda – Java 21**
+- Analyses requests through the DeepSeek API.
+- Normalises and validates input data.
+- Searches the fabric catalogue.
+- Scores and ranks results.
+- Generates explanations.
+- Returns results to the user interface.
 
-Runs the three-stage FabricAdvisor AI processing pipeline and fabric ranking logic. Lambda is selected instead of a continuously running server to minimize costs when there are no requests.
+AWS Systems Manager Parameter Store supports the management of sensitive configuration information. Amazon CloudWatch supports system monitoring.
 
-**Amazon ECR**
+### 3.2. AWS Services Used
 
-Stores the container image used to package the Java backend and deploy it to AWS Lambda.
+| Service | Role |
+| --- | --- |
+| Amazon EC2 | Runs the Node.js API and Java Backend |
+| Amazon S3 | Hosts the static web frontend and image assets |
+| Amazon EBS | Provides storage for EC2 |
+| Elastic IP | Provides a fixed public IPv4 address |
+| AWS IAM | Manages access permissions for AWS resources |
+| AWS Systems Manager Parameter Store | Stores configuration and API keys as SecureString parameters |
+| Amazon CloudWatch | Monitors the system, logs and alarms |
+| Amazon SNS | Sends alert notifications |
+| AWS Budgets | Monitors costs and sends budget alerts |
 
-**Amazon DynamoDB**
+#### External services and technologies integrated with AWS
 
-Stores fabric records and their associated tags. DynamoDB is intended to replace the local SQLite database in the AWS deployment, using On-Demand Capacity.
+| Technology | Role |
+| --- | --- |
+| Cloudflare DNS | Manages the domain name |
+| Cloudflare Tunnel | Connects API requests to the server |
+| DeepSeek API | Analyses language and generates explanations |
+| Java 21 | Processes data and business logic |
+| Node.js | Receives API requests and invokes the Java Backend |
+| HTML, CSS, JavaScript | Builds the user interface |
 
-**AWS Secrets Manager / AWS Systems Manager Parameter Store**
+### 3.3. Component Design
 
-Stores the LLM API key (DeepSeek) and application configuration. Secret keys must never be exposed to the browser or frontend.
+#### Frontend Layer
 
-**Amazon CloudWatch**
+Provides a Vietnamese-language input interface and displays recommendations, fabric information, suitability scores and clothing patterns.
 
-Collects logs and metrics and provides monitoring alarms for error rates, latency, and Lambda throttling.
+#### API Layer
 
-**Optional Services – Phase 2**
+Receives requests from the frontend, passes data to the Java Backend and returns results in JSON format.
 
-- **Amazon Bedrock:** May be considered as an alternative LLM provider to support processing within the AWS ecosystem.
-- **AWS WAF:** Adds application protection and helps control or limit abnormal requests.
-- **Amazon Cognito:** Manages seller and administrator accounts.
-- **Amazon Route 53:** Manages a custom domain.
+#### AI Processing Layer
 
-The availability of AWS Free Tier benefits, eligibility conditions, and potential charges for each service must be checked against the current policies and deployment region before use.
+Analyses natural language, identifies keywords and generates explanations based on search results.
 
-### b. Component Design
+#### Business Logic Layer
 
-**1. Browser – S3 and CloudFront**
+Validates data, processes budget constraints, normalises keywords and applies business rules.
 
-Users enter a Vietnamese request through the web interface. The frontend sends structured JSON data `{ sentence, analyze }` to the `POST /api/extract` endpoint.
+#### Data Layer
 
-The frontend receives the response and displays ranked fabrics, analysis, clothing patterns, and shop links. API keys are never stored or transmitted directly to the browser.
+Manages the fabric catalogue, prices, characteristics and other information used for search and ranking.
 
-**2. API Gateway and Lambda**
+#### Security and Monitoring Layer
 
-API Gateway receives the request and forwards it to AWS Lambda. Lambda runs the Java backend packaged as a container image stored in ECR.
+Manages sensitive configuration information, access permissions, operational logs and cost alerts.
 
-The backend handles CORS and returns a JSON envelope containing `extraction`, `search`, and `analysis`.
+### 3.4. Architecture Evolution
 
-**3. Stage 1 – Intent Extraction**
+During the initial proposal phase, our team considered a serverless architecture consisting of Amazon CloudFront, Amazon API Gateway, AWS Lambda, Amazon ECR and Amazon DynamoDB.
 
-The backend builds a prompt using `extract-intent.txt` and the keyword catalog. It then calls the LLM, maps uncommon phrases to canonical catalog entries, validates the JSON Schema, and applies rules for negation, duplicates, advice types, and price parsing.
+Following research and deployment, the team adopted an EC2 architecture combined with Amazon S3 and Cloudflare Tunnel for the current version.
 
-The output includes intent, preferences, constraints, and `unmapped_terms` to record phrases that could not be mapped.
-
-**4. Stage 2 – Fabric Search**
-
-The system loads the fabric catalog from DynamoDB and removes fabrics with excluded tags or prices outside the user's budget.
-
-The `FabricRanker` component scores the remaining fabrics and returns up to five suitable results, including criterion-level scores and notes.
-
-**5. Stage 3 – Result Analysis**
-
-Only the top-five result facts and the original user sentence are sent to the LLM to generate a Vietnamese explanation.
-
-If the generated response fails validation, the Java backend uses a deterministic fallback explanation.
-
-**6. External LLM Provider**
-
-The current implementation uses the DeepSeek API through an HTTPS connection from the backend. The API key is read from environment variables populated by Secrets Manager.
-
-In the development environment, a locally running `llama-server` can be used for testing without calling an external LLM service.
-
-**7. Data Layer**
-
-DynamoDB is intended to use tables for fabric records and fabric tags, including the following fields:
-
-- Fabric table: `id`, `name`, `price_per_meter`, `fabric_type`.
-- Fabric tag table: `fabric_id`, `group`, `tag`.
-
-Initial data from `fabrics.csv` will be imported into DynamoDB through a setup script.
+Serverless services and expansion options such as Amazon ECS, Amazon Bedrock or AWS Auto Scaling may be explored further as demand grows.
 
 ## 4. Technical Implementation
 
-The backend is developed using Java 21 and Maven. The main libraries include:
+### 4.1. Architecture Overview
 
-- **Jackson:** JSON processing.
-- **networknt json-schema-validator:** Validation of JSON structure and output.
-- **SQLite JDBC:** Used in the local development environment.
+FabricAdvisor AI is implemented as a two-tier web application that separates the static frontend from the backend processing service and integrates a dedicated AI recommendation pipeline.
 
-The source code is organized into the following main packages:
+The frontend is hosted on Amazon S3 and delivered through Cloudflare, while the backend operates on an Amazon EC2 instance. Cloudflare Tunnel provides external API connectivity without requiring publicly accessible inbound application ports.
 
-- `service`: Includes `IntentExtractor`, `PhraseTranslator`, `RankingAnalyzer`, and `ResultRules`.
-- `search`: Includes `FabricCsv`, `SqliteFabricStore`, `FabricRanker`, and `FabricSearch`.
-- `catalog`: Manages `KeywordCatalog`.
-- `ai`: Includes `LlamaCppLanguageModel` and `DeepSeekLanguageModel`.
-- `cli`: Handles command-line execution and communication.
+The backend combines a Node.js HTTP server, a Java-based processing pipeline, structured fabric data and the DeepSeek API to deliver recommendations based on natural Vietnamese language.
 
-The output is organized into a JSON envelope with the following statuses: `ok`, `needs_clarification`, `out_of_scope`, and `failed`, together with result, message, mappings, search, and analysis fields.
+The architecture is supported by AWS Systems Manager Parameter Store for secrets management, Amazon CloudWatch for monitoring, Amazon SNS for notifications and AWS Budgets for cost management.
 
-The program is designed to output strict JSON through standard output, while diagnostic information is sent to standard error.
+### 4.2. Technology Stack
 
-According to the supplied technical documentation for the current project version, the system has 180 automated JUnit tests. These tests use scripted model responses, allowing them to run offline without making actual LLM calls.
+The following technologies were selected to support the development, integration and deployment of FabricAdvisor AI.
 
-The frontend is developed using plain HTML, CSS, and JavaScript, with locally stored images. During development, a Node.js server runs at `localhost:3000`, serves the static frontend files, and exposes `/api/extract` by invoking the Java CLI.
+| Layer | Technology | Implementation Details |
+| --- | --- | --- |
+| Frontend | HTML, CSS, Vanilla JavaScript | Static interface and image assets hosted on Amazon S3 and delivered through Cloudflare. |
+| Web API | Node.js 22 | HTTP server running on `127.0.0.1:3000`, providing API endpoints, request validation, CORS, concurrency limits and timeouts. |
+| Backend | Java 21, Maven | Executable `fabric-advisor.jar` containing the AI processing, validation, search and ranking logic. |
+| AI Provider | DeepSeek API | Uses the deepseek-flash model with JSON mode, temperature 0.0, a maximum output of 4,096 tokens and thinking mode disabled. |
+| Data Management | JSON, CSV, In-memory SQLite | Stores keyword definitions, sample fabrics and structured information for search and ranking. |
+| Cloud Infrastructure | Amazon EC2, Amazon EBS, Elastic IP | Ubuntu 26.04 running on a t3.small instance with an 8 GB gp3 volume. |
+| Networking | Cloudflare DNS and Tunnel | Delivers the frontend and provides secure external access to the backend API through outbound tunnel connections. |
+| Security | AWS IAM, SSM Parameter Store | Manages permissions and protects sensitive configuration values. |
+| Monitoring | Amazon CloudWatch, Amazon SNS, AWS Budgets | Collects logs and metrics, sends notifications and monitors infrastructure costs. |
+| Testing | JUnit, Golden-set Evaluation | Supports automated validation, regression testing and evaluation of Vietnamese user requests. |
 
-For AWS deployment, the backend is intended to be packaged as a container image or shaded JAR and deployed to Lambda using AWS SAM or AWS CDK.
+### 4.3. AI and Extraction Pipeline
 
-Environment variables such as the LLM provider, model, and timeout will be configured in Lambda. DynamoDB access will use the AWS SDK for Java v2 and an IAM execution role.
+FabricAdvisor AI combines large language models with deterministic business rules and structured data processing. Rather than relying entirely on AI-generated recommendations, the system validates extracted information and performs fabric selection independently.
 
-The CI workflow can run `mvn test` and deploy through SAM whenever source code is updated and pushed to Git.
+#### Stage 1 – Intent Extraction
+
+The Java CLI sends the Vietnamese user request to the DeepSeek model together with instructions from `prompts/extract-intent.txt`, a JSON Schema and relevant catalogue hints.
+
+The model extracts phrases from the original sentence and classifies them according to their group and role:
+
+- Required characteristics.
+- Preferred characteristics.
+- Excluded characteristics.
+- Requested information.
+- Subject of the request.
+- Price and budget constraints.
+
+Java verifies that extracted phrases appear in the original sentence and validates the response against the JSON Schema.
+
+If validation fails, the system performs one retry with the validation error. If the response remains invalid, a structured failure response is returned.
+
+#### Stage 2 – Phrase Translation and Normalisation
+
+Extracted phrases are mapped to predefined catalogue identifiers.
+
+The system first checks existing aliases. Unrecognised phrases are grouped and submitted to the language model, which may select an identifier only from the corresponding catalogue group or return no match.
+
+The keyword catalogue contains:
+
+| Catalogue Group | Number of Categories |
+| --- | --- |
+| Fabric types | 12 |
+| Fabric characteristics | 13 |
+| Garment types | 13 |
+| Occasions | 5 |
+| Seasons | 5 |
+| Total | 48 |
+
+Each mapping records whether it was produced by an existing alias, the AI model or remained unmapped.
+
+Unrecognised terms are included in `unmapped_terms`, while model-generated and unsuccessful mappings are recorded in `pending-mappings.jsonl` for subsequent review.
+
+Deterministic Java rules then handle negation, duplicate values, Vietnamese price expressions, advice-type constraints and data normalisation.
+
+#### Stage 2 – Fabric Search and Ranking
+
+When the identified advice type is `find_fabric`, the system loads 26 demonstration fabrics from `fabrics.csv` into an in-memory SQLite database.
+
+The database contains fabric information and corresponding characteristics through the fabric and `fabric_tag` tables.
+
+SQL filtering removes fabrics containing excluded tags or prices outside the user's budget.
+
+The remaining fabrics are evaluated using the following scoring mechanism:
+
+| Ranking Criterion | Score |
+| --- | --- |
+| Each matching required tag | 10 points |
+| Each matching preferred tag | 3 points |
+| Target-price proximity | Up to 5 points |
+| Price-level suitability | 3 points |
+
+When fabrics receive identical scores, the system prioritises the lower price, followed by alphabetical order.
+
+The five highest-ranked results are returned with their scores, matching and missing characteristics, applied filters and explanatory notes.
+
+#### Stage 3 – Recommendation Analysis
+
+When analysis is enabled through `analyze: true`, the `RankingAnalyzer` component sends the original user request and a compact fact sheet containing the five highest-ranked results to DeepSeek.
+
+The AI model generates a short Vietnamese explanation based on the supplied data.
+
+The generated response is checked for unsupported prices and incorrect match counts. If validation fails, the system returns a deterministic Java-generated summary.
+
+Requests with no suitable matches or unsupported advice types receive predefined responses without an additional model call.
+
+This approach helps reduce hallucinations, maintain consistency with the actual catalogue and control token consumption.
+
+### 4.4. Web API and Frontend Implementation
+
+#### Web API
+
+The Node.js server acts as the communication layer between the frontend and the Java processing pipeline.
+
+It provides the following endpoints:
+
+| Endpoint | Purpose |
+| --- | --- |
+| `/api/health` | Checks API provider configuration and key availability. |
+| `/api/demo` | Provides demonstration results using bundled data without external AI calls. |
+| `/api/extract` | Processes Vietnamese user requests and returns structured recommendations. |
+
+The server validates the submitted sentence, prepares the corresponding CLI arguments and passes the user input to the Java process through standard input.
+
+To protect system resources and control AI usage, the following operational limits are configured:
+
+| Configuration | Value |
+| --- | --- |
+| Maximum request body | 20 KB |
+| Maximum concurrent Java processes | 2 |
+| Java CLI timeout | 90 seconds |
+| DeepSeek API timeout | 40 seconds |
+| Server binding | `127.0.0.1:3000` |
+| Overload response | HTTP 503 |
+
+These timeout settings are intended to reduce the likelihood of requests exceeding the Cloudflare proxy timeout.
+
+CORS is restricted to the application's production frontend domain. Preflight requests return HTTP 204, and CORS headers are included in error responses.
+
+#### Frontend
+
+The frontend is developed using HTML, CSS and Vanilla JavaScript.
+
+Users enter their requirements in Vietnamese, and the application submits a request to:
+
+`https://api.aihoc.ai.vn/api/extract`
+
+The response is processed and displayed through the following interface components:
+
+- Ranked fabric recommendations.
+- Fabric prices and suitability scores.
+- Matching clothing pattern images.
+- Supplier and shop links.
+- AI-generated explanations in Vietnamese.
+
+The frontend supports both local development and production deployment by selecting the appropriate API address.
+
+### 4.5. Deployment and Security
+
+#### Application Build
+
+The Java backend is packaged into an executable shaded JAR using Maven.
+
+`mvn -q clean package`
+
+Java source code modifications require rebuilding the JAR, while Node.js modifications can be deployed by updating `server.js`.
+
+#### Amazon EC2 Deployment
+
+The backend is deployed on an Amazon EC2 t3.small instance running Ubuntu 26.04.
+
+The application files are located in:
+
+`/home/ubuntu/fabric-advisor/`
+
+A systemd service manages the Node.js application and provides runtime configuration, including concurrency limits, CORS settings and request timeouts.
+
+The DeepSeek API key is retrieved from AWS Systems Manager Parameter Store during service startup.
+
+#### Amazon S3 Deployment
+
+The static frontend is deployed to the Amazon S3 bucket fabric-advisor.aihoc.ai.vn.
+
+Static website hosting is enabled, with public access restricted to object retrieval.
+
+Only frontend files and required image assets are uploaded using AWS CLI synchronisation.
+
+#### Cloudflare Integration
+
+Cloudflare DNS provides access to the frontend through a proxied CNAME record, with Flexible SSL and HTTPS redirection enabled.
+
+The backend is exposed through a dedicated Cloudflare Tunnel using api.aihoc.ai.vn, which forwards external requests to the local Node.js server.
+
+The EC2 security group restricts SSH access to trusted IP addresses and does not expose inbound HTTP, HTTPS or port 3000.
+
+#### Secrets Management and Access Control
+
+Sensitive credentials are managed through AWS Systems Manager Parameter Store as SecureString parameters.
+
+The EC2 instance uses the `fabric-advisor-ec2-role` IAM role with permissions for:
+
+- AWS Systems Manager operations.
+- CloudWatch Agent operations.
+- Reading the required DeepSeek API key parameter.
+
+No permanent AWS access keys or DeepSeek API keys are stored on the EC2 instance's disk.
+
+AWS Lambda, API Gateway, CloudFront, Amazon ECR, DynamoDB, MongoDB, Secrets Manager and nginx are not used in the current deployment.
+
+#### Monitoring and Logging
+
+Amazon CloudWatch Agent collects application and Cloudflare Tunnel logs from systemd journald into the `/fabric-advisor/app` log group.
+
+Logs are retained for 14 days.
+
+Four CloudWatch alarms monitor:
+
+- EC2 instance status checks.
+- CPU utilisation.
+- Memory utilisation.
+- Root disk utilisation.
+
+Amazon SNS distributes email notifications, while AWS Budgets monitors monthly infrastructure costs and sends budget alerts.
+
+### 4.6. Testing and Quality Assurance
+
+The project incorporates automated testing, structured evaluation and end-to-end validation to improve system reliability.
+
+| Testing Method | Implementation |
+| --- | --- |
+| Automated JUnit Tests | 166 test annotations across 22 test classes. |
+| Golden-set Evaluation | 38 Vietnamese test sentences with expected JSON fields. |
+| Prompt Budget Testing | Validates the maximum supported input against an 8,192-token local context budget. |
+| Offline Demonstration | Uses bundled data without external model calls. |
+| API Testing | Validates endpoints, CORS, request processing and structured responses. |
+| End-to-end Testing | Verifies frontend, backend, AI integration and cloud deployment. |
+| Monitoring Validation | Verifies CloudWatch logs, alarms, SNS email and budget notifications. |
+
+The automated test suite covers catalogue validation, price parsing, intent extraction, phrase translation, ranking, mapping review and CLI behaviour.
+
+Golden-set evaluation supports regression testing by comparing extracted fields with expected results and identifying incorrectly translated or unmapped phrases.
+
+The offline demo provides a repeatable way to validate the interface and recommendation pipeline without consuming DeepSeek API tokens.
+
+End-to-end checks were conducted after deployment to verify the operation of the application and its supporting AWS services.
+
+### 4.7. Scalability and Current Limitations
+
+The current architecture is designed for demonstration purposes and low-traffic environments.
+
+A single EC2 t3.small instance with a limit of two concurrent Java processes provides a suitable foundation for the project's current scope.
+
+However, several areas require further development.
+
+| Current Limitation | Future Improvement |
+| --- | --- |
+| Single EC2 instance | Introduce multiple API replicas or containerised deployment. |
+| Two concurrent Java processes | Increase processing capacity based on load testing. |
+| Local mapping-review files | Consider shared storage such as Amazon S3 or DynamoDB. |
+| Limited advice-type ranking | Extend ranking to fabric comparison and fabric information requests. |
+| External LLM dependency | Improve provider resilience and fallback handling. |
+| Demonstration fabric catalogue | Expand and validate the dataset. |
+
+Only the `find_fabric` advice type currently supports the complete search and ranking pipeline. Other advice types, including `compare_fabrics` and `ask_fabric_details`, can be extracted but require further ranking support.
+
+Production requests are processed using the external DeepSeek cloud service. Consequently, users should avoid submitting sensitive information without appropriate permission. Local mapping-review files and application logs may also contain user-provided text.
+
+The project does not fine-tune model weights. Instead, continuous improvement is achieved through curated catalogue data, prompt refinement, deterministic business rules, golden-set regression testing and systematic review of unrecognised mappings.
+
+Future scaling options include Application Load Balancer, Amazon ECS Fargate and EC2 Auto Scaling, depending on actual workload, performance requirements and operational costs.
 
 ## 5. Timeline & Milestones
 
-The proposed implementation plan consists of 10 weeks:
+The project was carried out over 10 weeks with the collaboration of five team members.
 
-| Week | Main Activities | Expected Milestones |
-|---|---|---|
-| Week 1 | Find and establish the project team. | Form the team and understand each member's skill set. |
-| Week 2 | Select the project topic and write the proposal. | Complete the proposal. |
-| Week 3 | Develop a detailed plan and distribute tasks. | Each member understands their responsibilities and the project timeline. |
-| Week 4 | Research assigned project components. | Continue research and information gathering. |
-| Week 5 | Continue research and prepare technical materials. | Complete initial research activities. |
-| Week 6 | Start developing the AI backend and frontend. | Complete basic components. |
-| Week 7 | Fix bugs and test individual components. | Continue improving developed components. |
-| Week 8 | Connect components and perform integration testing. | Application runs successfully in the local environment. |
-| Week 9 | Deploy the application. | Complete deployment within the project scope. |
-| Week 10 | Prepare documentation and finalize the project. | Complete documentation and remaining deliverables. |
+| Week | Main activities | Milestone |
+| --- | --- | --- |
+| 1 | Form the team and understand each member's skills | Team organisation completed |
+| 2 | Research the topic and prepare the proposal | Project topic identified |
+| 3 | Create a plan and allocate responsibilities | Project scope agreed |
+| 4 | Research AI, AWS and development technologies | Technical approach identified |
+| 5 | Research the architecture and components in detail | Implementation prepared |
+| 6 | Begin developing the Frontend, Backend and AI system | Basic components developed |
+| 7 | Test, refine prompts and resolve defects | Components improved |
+| 8 | Integrate the system and conduct end-to-end testing | Application runs locally |
+| 9 | Deploy the application to AWS | Deployment completed |
+| 10 | Review results and complete documentation and Workshop | Project completed |
 
-**Development Task Allocation:**
+### Individual Contribution
 
-- **Phat:** Design the initial frontend using Figma and gather requirements. Later, complete the frontend and collect feedback.
-- **Ben:** Research AWS services and tools; collaborate on completing the backend and database.
-- **Hoang:** Research AI testing scripts and test AI outputs during development and integration.
-- **Khang:** Create the first draft of the AI prompt system and complete the prompt list and output fields.
-- **Phuc:** Develop the backend and AI controller; collaborate on completing the backend, database, and AI components.
+During the project, I focused on tasks related to the AI system, including:
+
+- Researching and preparing the initial prompt draft.
+- Completing the prompt list and output data fields.
+- Supporting the preparation of sample SQLite data.
+- Testing and analysing cases in which AI produced inaccurate results.
+- Collaborating with other team members during integration.
+- Contributing to technical documentation and the project report.
+
+Through these responsibilities, I gained a better understanding of how to combine AI models with business rules and structured data in a practical application.
 
 ## 6. Budget Estimation
 
-### a. Infrastructure Costs
+Estimated monthly cost for a demo workload of about 3,000 searches per month in Asia Pacific (Sydney), ap-southeast-2, in USD. AWS prices assume on-demand usage after any 12-month Free Tier expiry. The current Fabric Advisor deployment uses EC2 + S3 + Cloudflare Tunnel + SSM Parameter Store + DeepSeek API
 
-The initial estimate is based on a demo workload of approximately 3,000 searches per month in the AWS `ap-southeast-1` region.
+### 6.1. Infrastructure Costs
 
-The following figures are preliminary reference estimates from the original proposal, not confirmed quotations. Actual costs depend on configuration, usage, Free Tier eligibility, and service prices at the time of deployment.
+| AWS / External Resource | Configuration / Usage | Estimated monthly cost |
+| --- | --- | --- |
+| Amazon EC2 | t3.small on-demand, 730 hours ($0.0264/hr), Ubuntu 26.04, runs Node.js API and `fabric-advisor.jar` | $19.27 |
+| Public IPv4 / Elastic IP | 1 address, 730 hours (~$0.005/hr), used for SSH and outbound Internet | ~$3.65 |
+| Amazon EBS | 8 GB gp3 root volume | ~$0.64 |
+| Amazon S3 | Static front-end bucket fabric-advisor.aihoc.ai.vn, ~1 MB storage and low request volume | ~$0.05 |
+| AWS Systems Manager Parameter Store | 1 SecureString parameter `/fabric-advisor/DEEPSEEK_API_KEY`; standard parameters have no monthly charge (Secrets Manager is not used) | $0.00 |
+| Amazon CloudWatch | Log group `/fabric-advisor/app` with 14-day retention, 2 custom metrics, 4 alarms, small log volume | ~$1.00 |
+| Amazon SNS | Email notifications for CloudWatch alarms and AWS Budgets | $0.00 |
+| AWS Budgets | 1 monthly cost budget with alerts | $0.00 |
+| Cloudflare DNS and Tunnel | Free plan; proxied DNS for front-end and outbound tunnel for API (no CloudFront or API Gateway) | $0.00 |
+| Total AWS infrastructure |  | ~$24.61/month |
+| Domain name (optional) | aihoc.ai.vn at Matbao | ~1.25/month equivalent) |
 
-| Service | Usage Assumption | Estimated Monthly Cost |
-|---|---|---:|
-| Amazon S3 | 1 GB of static files and image storage. | ~USD 0.05 |
-| Amazon CloudFront | A few GB of data transfer. | ~USD 1.00 |
-| Amazon API Gateway HTTP API | 3,000 requests. | ~USD 0.01 |
-| AWS Lambda | 1,024 MB, 5-second average execution, 3,000 invocations. | May fit within free allowances; otherwise approximately USD 0.25 under the original assumptions. |
-| Amazon ECR | 1 GB of container image storage. | ~USD 0.10 |
-| Amazon DynamoDB | On-Demand, under 1 GB of data and low traffic. | ~USD 0.10–0.50 |
-| AWS Secrets Manager | One secret. | ~USD 0.40 |
-| Amazon CloudWatch | Approximately 1 GB of logs and a few alarms. | ~USD 0.50–1.00 |
-| DeepSeek API | Two calls per search, approximately 2,500 input tokens and 500 output tokens per call. | ~USD 3–6 under the original assumptions. |
-| Domain name | Optional, approximately USD 12 per year. | Not included in the fixed monthly cost. |
+Account credits may temporarily offset AWS charges in the Billing console, but the gross run-rate of the current deployment is about $24-25/month before DeepSeek usage.
 
-The initial target total is estimated at approximately **USD 6–10 per month** for the demo environment. The project sets a budget alert threshold of **USD 20 per month** to monitor and control spending.
+### 6.2. LLM API Costs (DeepSeek)
 
-During development, a locally running `llama-server` can be used to reduce external LLM API costs.
+Fabric Advisor uses deepseek-flash (DeepSeek-V4.1-Flash-1214) with thinking mode disabled. DeepSeek pricing is per 1 million tokens:
 
-Before deployment, all costs should be rechecked using AWS Pricing Calculator, particularly CloudFront data transfer, Lambda, API Gateway, DynamoDB, CloudWatch, ECR, Secrets Manager, and the LLM provider's API. AWS Free Tier benefits should not be assumed to cover every service automatically.
+| Model | Tier | Input: cache hit | Input: cache miss | Output |
+| --- | --- | --- | --- | --- |
+| deepseek-flash | Off-peak | $0.003 | $0.15 | $0.60 |
+| deepseek-flash | Peak | $0.006 | $0.30 | $1.20 |
+
+Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday, which is 08:00-11:00 and 13:00-17:00 in Vietnam (UTC+7). Weekends and all other hours are off-peak.
+
+Each POST `/api/extract` request with `analyze: true` makes 2-3 DeepSeek calls (intent extraction, optional phrase translation, ranking analysis). Planning estimate: about 7,000 input tokens and 800 output tokens per search, conservative (no cache hits).
+
+| Workload | Off-peak | Peak |
+| --- | --- | --- |
+| Cost per search | ~$0.00153 | ~$0.00306 |
+| 3,000 searches/month | ~$4.59 | ~$9.18 |
+
+With automatic prefix caching and about 50% cache-hit input, the off-peak cost drops to roughly $3.05 per 3,000 searches. Therefore, LLM cost is roughly $3-9 per 3,000 searches/month depending on cache hits and peak-hour usage.
+
+During local development, the code also supports a local llama-server provider, which can reduce LLM cost to zero for development and offline demonstrations; production uses DeepSeek.
+
+### 6.3. Total Estimated Monthly Cost
+
+| Component | Low estimate | High estimate |
+| --- | --- | --- |
+| AWS infrastructure (EC2, EIP, EBS, S3, CloudWatch, etc.) | $24.61 | $24.61 |
+| DeepSeek API (3,000 searches/month) | ~$3.05 (cached off-peak) | ~$9.18 (peak, no cache) |
+| Total per month | ~$27.66 | ~$33.79 |
+| Estimated 12 months | ~$331.92 | ~$405.48 |
+| Domain name (optional, Matbao) | ~$15/year | ~$15/year |
+
+Budget alert: AWS Budgets currently has My Monthly Cost Budget configured at $10/month with alerts at actual 50%, 85%, 100% and forecasted 100% via SNS email.. Note that AWS Budget notifications are alerts, not a hard spending cap. However, enforcing a hard limit requires a Budget Action or service quotas. Also set a separate usage limit in the DeepSeek platform because DeepSeek charges are not part of AWS Budgets.
+
+### 6.4. Scalability Pattern
+
+Current pattern (demo / low traffic): A single EC2 t3.small instance runs `server.js` under systemd and spawns the Java CLI; `MAX_CONCURRENT_REQUESTS=2` caps concurrent requests and returns HTTP 503 when busy. The front-end is static on S3, and Cloudflare Tunnel exposes the API without inbound ports. This is simple and cheap, but capacity is limited by one instance and two concurrent Java processes. Cost is mostly fixed (~$24.61/month AWS) plus variable DeepSeek usage.
+
+| Stage | Pattern | Scaling approach | Cost implication |
+| --- | --- | --- | --- |
+| 1. Demo (current) | Single EC2 t3.small + S3 + Cloudflare Tunnel | `MAX_CONCURRENT_REQUESTS=2`; vertical resize to t3.medium if CPU/RAM is the bottleneck | ~$24.61/month fixed; t3.medium roughly doubles EC2 compute cost |
+| 2. Multiple API replicas | Two or more EC2 instances behind an Application Load Balancer (or Cloudflare Tunnel replicas) | Stateless Node API; move `pending-mappings.jsonl` and shared data to S3 or DynamoDB; health checks and target groups | Approximately linear EC2 cost plus ALB hourly charge; DeepSeek scales per request |
+| 3. Managed container scale | Container image (Node + Java jar) on ECS Fargate or EC2 Auto Scaling; S3 + CloudFront/API Gateway optional | Auto Scaling by CPU/requests; shared state in DynamoDB/S3; configuration and secrets in SSM Parameter Store; CloudWatch alarms | Pay-per-use tasks; more moving parts but scales horizontally and removes single-instance downtime |
+
+The main cost driver at scale is DeepSeek token usage rather than AWS compute: 10,000 searches/month adds roughly $10-31/month of DeepSeek cost on top of the fixed EC2 infrastructure, while horizontal scaling adds compute/load-balancer cost only when traffic grows; Scalability problems require further testing.
 
 ## 7. Risk Assessment
 
-FabricAdvisor AI may face risks related to AI accuracy, data quality, security, and scalability.
+### 7.1. Risk Matrix
 
-### a. Risk Matrix
+| Risk | Estimated likelihood | Impact |
+| --- | --- | --- |
+| AI misinterprets user requests | High | High |
+| Incomplete data catalogue | High | Medium |
+| Incorrect budget-constraint processing | Medium | High |
+| DeepSeek API interruption | Medium | High |
+| Server overload or failure | Medium | High |
+| Costs exceed estimates | Medium | Medium |
+| Exposure of configuration information or API keys | Low | High |
+| API abuse or prompt injection | Medium | High |
 
-**1. Inaccurate AI Responses (Hallucination)**
+### 7.2. Mitigation Strategies
 
-The AI model may misinterpret user requests or generate inaccurate responses when the available dataset does not contain sufficient information or relevant examples. This may lead to incorrect classifications or errors in certain parts of the generated results.
+#### AI accuracy control
 
-**2. Attacks and Data Theft**
+- Validate outputs against a JSON Schema.
+- Use independent business rules.
+- Check results against the actual catalogue.
+- Ask users to provide additional information when necessary.
 
-Attackers may use phishing techniques or exploit security weaknesses to attempt unauthorized access to data and sensitive information.
+#### Data quality improvement
 
-**3. Incomplete or Unstandardized Data**
+- Record unrecognised keywords.
+- Review data before adding it to the catalogue.
+- Improve prompts and classification rules based on testing results.
 
-The fabric catalog may lack certain fabric types, characteristics, or keywords used by real customers. This can reduce search accuracy.
+#### System security
 
-### b. Mitigation Strategies
+- Manage API keys through Parameter Store.
+- Keep API keys out of the frontend source code.
+- Apply the principle of least privilege.
+- Separate the AI model from the data access layer.
+- Limit the amount of sensitive information sent to external AI providers.
 
-**AI Output Validation:**
+#### Cost and performance management
 
-During system evaluation and improvement, AI-generated results are compared against the actual dataset to assess accuracy.
+- Monitor the system through CloudWatch.
+- Configure budget alerts.
+- Limit concurrent requests.
+- Optimise resource and token usage.
 
-When the AI cannot classify a keyword or find a corresponding entry in the catalog, the system records the phrase for further review and processing.
+### 7.3. Contingency Plans
 
-If the AI cannot classify an important keyword, the system refuses to provide an unsupported result and asks the user to re-enter or clarify the request.
-
-**Architecture and Data Access Control:**
-
-The website is designed with a separation between the AI model and the database. The AI is responsible only for analyzing user requests and returning structured keywords, while the Java backend handles database queries and result ranking.
-
-Under this design, the AI is not granted direct database access. This helps limit the potential impact if the model produces incorrect outputs or behaves unexpectedly.
-
-**Data Quality Management:**
-
-Unrecognized keywords and incorrect classifications are recorded. A tester reviews these cases, identifies classification errors, and updates the catalog when necessary.
-
-This iterative testing and improvement process helps gradually reduce classification errors and increase system reliability as the dataset grows.
-
-**Security Measures:**
-
-API keys are stored on the backend using Secrets Manager or Parameter Store and are never exposed to the frontend. AWS service access is controlled through IAM roles. Appropriate request controls, authentication, and monitoring should also be applied during production deployment.
+| Situation | Response |
+| --- | --- |
+| Request cannot be recognised | Ask the user to rephrase it |
+| No suitable fabric is found | Provide a clear notification instead of inventing data |
+| AI fails to produce a valid explanation | Use a Java rule-based summary when feasible |
+| DeepSeek API encounters a failure | Display an error and allow the user to retry |
+| Server overload | Limit requests and assess the need for an upgrade |
+| Rising costs | Review resources and token usage, and adjust consumption |
+| API key exposure | Revoke and rotate the key, and review access logs |
 
 ## 8. Expected Outcomes
 
-### a. Technical Improvements
+### 8.1. Technical Improvements:
 
-**Improved AI Accuracy**
+**Improved AI Extraction Accuracy:** The project includes an offline golden set and `--eval` mode to compare AI output against expected fields. Real failures can be added to the golden set and fixed by updating catalog descriptions, prompts, or deterministic rules. This creates a repeatable regression loop and improves accuracy without retraining or fine-tuning the model, so there is no training-data poisoning risk.
 
-Comparing AI-generated results
+**Better Dataset Quality:** `pending-mappings.jsonl` records phrases the model had to translate or could not map, and `--review` groups repeated or inconsistent phrases and prints catalog entries ready to add. Reviewing these phrases and adding correct ones to `fabric-keywords.json` makes the catalog more comprehensive over time and reduces future model calls. Because the log contains customer sentences, it should stay local and private and be reviewed before sharing.
+
+**Fewer Classification Errors:** JSON schema validation, catalog alias matching, deterministic price extraction, result rules, and a single repair retry catch invalid model output; unaccented sentences and oversized prices are rejected early. Golden-set regression testing and `PromptBudgetTest` help prevent changes from degrading accuracy. This is achieved through prompt, catalog, and test-case tuning rather than model fine-tuning
+
+### 8.2. Long-term Value
+
+**Ethical Dataset Development:** Build a reliable and ethically maintained dataset that supports responsible AI development and reduces the risk of inaccurate or misleading information.
+
+**Improved Search Experience:** Provide users with more accurate and relevant search results, making it easier and faster to find the fabric information they need.
+
+**Adaptability and Scalability:** The pipeline is modular: intent extraction, catalog translation, SQLite search/ranking, and analysis are separated, and the model provider can be switched between DeepSeek and a local llama-server. Fabrics and tags are data-driven through CSV and JSON files, so adding items is straightforward. The current single t3.small EC2 instance with `MAX_CONCURRENT_REQUESTS=2` suits a demo or low traffic; higher traffic requires the documented scaling steps (multiple replicas with shared storage, or ECS Fargate/Auto Scaling).
+
+**Business and Revenue Opportunities:** The result page already has a shop-link area and could support affiliate links, sponsored fabric listings, or supplier partnerships once real links and tracking are added. Monetization is a future opportunity, not a currently implemented billing feature in scope.

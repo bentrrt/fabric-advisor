@@ -6,247 +6,613 @@ chapter: false
 pre: "<b> 2. </b>"
 ---
 
-# Đề xuất dự án: FabricAdvisor AI
+# FabricAdvisor AI – Trợ lý AI gợi ý chất liệu vải và mẫu trang phục dành cho người dùng Việt Nam
 
-## Hệ thống AI tư vấn lựa chọn vải và gợi ý mẫu rập may dành cho người dùng Việt Nam
+## 1. Tóm tắt dự án
 
-## 1. Tóm tắt dự án (Executive Summary)
+FabricAdvisor AI là ứng dụng web tích hợp trí tuệ nhân tạo nhằm hỗ trợ người tiêu dùng, các cửa hàng vải và cơ sở may mặc lựa chọn chất liệu phù hợp với nhu cầu. Thay vì yêu cầu người dùng có kiến thức chuyên môn về dệt may, hệ thống cho phép họ mô tả nhu cầu bằng tiếng Việt tự nhiên. Ví dụ, người dùng có thể mô tả: "Mình muốn mua vải để may áo đi làm mùa hè, mặc thoáng mát, giá dưới 200 nghìn".
 
-FabricAdvisor AI là một ứng dụng web theo kiến trúc serverless, được thiết kế nhằm hỗ trợ người tiêu dùng Việt Nam và các cơ sở may mặc quy mô nhỏ lựa chọn loại vải phù hợp với nhu cầu.
+Hệ thống trích xuất ý định, điều kiện ràng buộc và sở thích, xếp hạng danh mục vải, giải thích các đề xuất bằng tiếng Việt và hiển thị ví dụ về mẫu trang phục phù hợp với loại trang phục (áo hoặc quần).
 
-Người dùng có thể mô tả mong muốn bằng ngôn ngữ tự nhiên tiếng Việt, chẳng hạn: "Mình muốn mua vải để may áo đi làm mùa hè, mặc thoáng mát, giá dưới 200 nghìn". Hệ thống sẽ phân tích ý định, trích xuất các điều kiện và sở thích, xếp hạng danh sách vải trong cơ sở dữ liệu, giải thích lý do đề xuất bằng tiếng Việt và hiển thị các hình ảnh mẫu rập phù hợp với loại trang phục được nhận diện như áo hoặc quần.
+Giải pháp kết hợp mô hình ngôn ngữ lớn (LLM), Java, các quy tắc nghiệp vụ và hạ tầng điện toán đám mây AWS.
 
-Dự án sử dụng giao diện web tĩnh và backend Java 21. Kiến trúc AWS dự kiến bao gồm Amazon S3 và Amazon CloudFront để lưu trữ và phân phối website; Amazon API Gateway và AWS Lambda để xử lý API; Amazon DynamoDB để lưu trữ danh mục vải; AWS Secrets Manager để quản lý API key; và Amazon CloudWatch để giám sát hệ thống.
+Trong giai đoạn nghiên cứu ban đầu, nhóm chúng em xem xét kiến trúc Serverless. Qua quá trình phát triển, tích hợp và triển khai, nhóm lựa chọn kiến trúc sử dụng Amazon EC2, Amazon S3, Cloudflare Tunnel và DeepSeek API để phù hợp với phạm vi và nhu cầu vận hành của dự án.
 
-Dự án hướng tới xây dựng một phiên bản MVP với thời gian triển khai dự kiến 10 tuần theo kế hoạch công việc hiện tại. Ngân sách hạ tầng mục tiêu ban đầu khoảng 10 USD/tháng, với ngưỡng cảnh báo ngân sách 20 USD/tháng. Các con số này là ước tính sơ bộ và cần được kiểm tra lại bằng AWS Pricing Calculator trước khi triển khai thực tế.
+Trong 10 tuần thực hiện, nhóm chúng em đã hoàn thành việc phát triển, tích hợp và triển khai thành công ứng dụng, tạo nền tảng để cải thiện chất lượng dữ liệu, khả năng đề xuất và khả năng mở rộng hệ thống trong tương lai.
 
-## 2. Vấn đề và giải pháp (What's the Problem?)
+## 2. Xác định vấn đề
 
-### a. Vấn đề cần giải quyết (What's the Problem?)
+### 2.1. Vấn đề hiện tại là gì?
 
-Phần lớn người mua vải hoặc đặt may quần áo tại Việt Nam không nắm rõ các thuật ngữ chuyên môn về dệt may. Họ thường mô tả nhu cầu bằng ngôn ngữ đời thường như "vải mát", "không nhăn", "vải may quần đi làm" hoặc "giá dưới 200 nghìn".
+Phần lớn những người mua vải hoặc đặt may trang phục tại Việt Nam không biết các thuật ngữ chuyên ngành dệt may. Họ mô tả nhu cầu bằng ngôn ngữ thường ngày như: "vải mát", "không nhăn", "quần đi làm", "dưới 200 nghìn". Các danh mục vải hiện có được tổ chức theo thuật ngữ của nhà cung cấp, bảng giá hoặc cửa hàng vật lý, khiến khách hàng phải đến nhiều cửa hàng, hỏi nhân viên và so sánh thủ công. Đồng thời, các tiệm may nhỏ và cửa hàng vải cũng gặp khó khăn trong việc chuyển câu mô tả của khách hàng thành danh sách ngắn các chất liệu phù hợp có giải thích rõ ràng.
 
-Trong khi đó, danh mục vải hiện nay thường được tổ chức theo tên gọi chuyên ngành, bảng giá của nhà cung cấp hoặc thông tin tại từng cửa hàng. Điều này khiến khách hàng phải đến nhiều cửa hàng, hỏi nhân viên và tự so sánh các loại vải.
+Những yêu cầu này không phải lúc nào cũng tương ứng trực tiếp với tên sản phẩm hoặc thông số kỹ thuật trong danh mục vải. Người dùng thường phải tìm kiếm thủ công, tham khảo nhiều nguồn thông tin hoặc dựa vào kinh nghiệm của nhân viên tư vấn. Với các cửa hàng vải và cơ sở may mặc nhỏ, việc chuyển đổi nhu cầu khách hàng thành danh sách sản phẩm phù hợp cũng có thể mất nhiều thời gian. Những khó khăn này tạo ra nhu cầu về một hệ thống có khả năng hiểu tiếng Việt tự nhiên, áp dụng các điều kiện tìm kiếm và đưa ra đề xuất dựa trên dữ liệu có cấu trúc.
 
-Các cửa hàng vải và cơ sở may nhỏ cũng gặp khó khăn khi chuyển đổi yêu cầu tự nhiên của khách hàng thành danh sách sản phẩm phù hợp, có giải thích rõ ràng.
+### 2.2. Giải pháp đề xuất
 
-Hiện chưa có một công cụ đơn giản có thể hiểu yêu cầu tiếng Việt, áp dụng đồng thời điều kiện về giá và loại trang phục, sau đó giải thích lý do lựa chọn từng loại vải một cách dễ hiểu.
+FabricAdvisor AI giải quyết vấn đề này thông qua quy trình xử lý gồm ba giai đoạn.
 
-Ngoài lĩnh vực vải vóc, phương pháp này còn có tiềm năng ứng dụng trong các ngành có danh mục sản phẩm hoặc dữ liệu kỹ thuật phức tạp, chẳng hạn dược phẩm và thiết bị kỹ thuật. Hệ thống có thể hỗ trợ nhân viên không chuyên về công nghệ tìm kiếm thông tin nội bộ bằng ngôn ngữ tự nhiên, với điều kiện dữ liệu và quy trình kiểm soát được thiết kế phù hợp với từng ngành.
+#### Giai đoạn 1 - Trích xuất ý định (Intent Extraction)
 
-### b. Giải pháp đề xuất (The Solution)
+Hệ thống sử dụng LLM để phân tích câu nhập của người dùng và xác định thông tin theo các nhóm sau:
 
-FabricAdvisor AI cung cấp một giao diện nhập yêu cầu bằng tiếng Việt. Phía sau giao diện là quy trình xử lý gồm ba giai đoạn chính:
+- Loại vải.
+- Loại trang phục.
+- Hoàn cảnh hoặc mục đích sử dụng.
+- Mùa và điều kiện thời tiết.
+- Đặc tính ưu tiên.
+- Giới hạn ngân sách.
+- Các đặc tính cần loại trừ.
 
-**Giai đoạn 1 – Trích xuất ý định (Intent Extraction)**
+Kết quả được chuẩn hóa và xác thực bằng JSON Schema cùng các quy tắc nghiệp vụ trước khi chuyển sang giai đoạn tìm kiếm.
 
-Hệ thống gửi câu mô tả của người dùng đến mô hình ngôn ngữ lớn (LLM), kết hợp với danh mục từ khóa tiếng Việt đã được xây dựng và kiểm soát.
+#### Giai đoạn 2 - Tìm kiếm và xếp hạng vải (Fabric Search and Ranking)
 
-Mô hình xác định các cụm từ quan trọng trong câu. Backend Java ánh xạ những cụm từ này thành các mã định danh chuẩn (canonical IDs), bao gồm loại vải, loại trang phục, dịp sử dụng, mùa và đặc tính vải.
+Hệ thống tìm kiếm trong danh mục vải, loại bỏ những sản phẩm không đáp ứng các điều kiện bắt buộc và xếp hạng các kết quả phù hợp.
 
-Hệ thống tiếp tục phân tích giá bằng tiếng Việt, kiểm tra dữ liệu đầu ra theo JSON Schema và áp dụng các quy tắc nghiệp vụ như xử lý phủ định, loại bỏ dữ liệu trùng lặp, phân loại loại tư vấn và kiểm tra giới hạn giá.
+| Tiêu chí | Điểm |
+| --- | --- |
+| Mỗi đặc tính bắt buộc phù hợp | 10 |
+| Mỗi đặc tính ưu tiên phù hợp | 3 |
+| Mức độ phù hợp với ngân sách | tối đa 5 |
+| Mức độ phù hợp với phân khúc giá | tối đa 3 |
 
-**Giai đoạn 2 – Tìm kiếm và xếp hạng vải (Fabric Ranking)**
+Hệ thống lựa chọn tối đa năm kết quả có điểm phù hợp cao nhất.
 
-Hệ thống lọc danh mục vải theo các thẻ đặc tính bắt buộc, các đặc tính bị loại trừ và ngân sách người dùng.
+#### Giai đoạn 3 - Phân tích đề xuất (Recommendation Analysis)
 
-Các loại vải phù hợp được chấm điểm theo cơ chế:
+Hệ thống chỉ gửi 5 kết quả hàng đầu đến LLM để tạo đoạn giải thích ngắn bằng tiếng Việt, với phương án dự phòng dựa trên quy tắc Java cho trường hợp không tìm được kết quả. Giao diện web hiển thị 5 loại vải đứng đầu bảng xếp hạng cùng giá tính bằng VND trên mỗi mét, điểm số, nội dung phân tích bằng tiếng Việt và hình ảnh mẫu trang phục phù hợp với loại trang phục đã nhận diện. Mục "Mua vải ở đây" cung cấp không gian để đặt liên kết cửa hàng.
 
-- 10 điểm cho mỗi thẻ đặc tính bắt buộc phù hợp.
-- 3 điểm cho mỗi thẻ đặc tính ưu tiên phù hợp.
-- Tối đa 5 điểm dựa trên mức độ gần với ngân sách.
-- Tối đa 3 điểm dựa trên phân loại mức giá.
+### 2.3. Lợi ích và hiệu quả đầu tư
 
-Sau đó, hệ thống chọn tối đa 5 kết quả có điểm cao nhất, kèm theo điểm số theo từng tiêu chí và ghi chú giải thích.
+#### Đối với người tiêu dùng
 
-**Giai đoạn 3 – Phân tích và giải thích (Analysis)**
+- Đơn giản hóa quá trình tìm kiếm chất liệu vải.
+- Giảm yêu cầu về kiến thức chuyên môn.
+- Hỗ trợ lựa chọn sản phẩm theo nhu cầu và ngân sách.
+- Cung cấp kết quả có giải thích rõ ràng.
 
-Chỉ 5 kết quả đứng đầu cùng thông tin yêu cầu ban đầu được gửi đến LLM để tạo đoạn giải thích ngắn bằng tiếng Việt.
+#### Đối với doanh nghiệp và cửa hàng vải
 
-Việc giới hạn dữ liệu đầu vào giúp giảm lượng token sử dụng và thời gian xử lý. Nếu kết quả do mô hình tạo ra không vượt qua bước kiểm tra, backend Java sẽ sử dụng nội dung giải thích dự phòng theo quy tắc xác định trước.
+- Hỗ trợ quá trình tư vấn khách hàng.
+- Giảm thời gian tìm kiếm sản phẩm thủ công.
+- Tạo thêm cơ hội kết nối khách hàng với nhà cung cấp.
+- Hỗ trợ phát triển các kênh bán hàng trực tuyến.
 
-Giao diện hiển thị danh sách tối đa 5 loại vải, giá tính theo VND/mét, điểm xếp hạng, phần giải thích bằng tiếng Việt và hình ảnh mẫu rập phù hợp với loại trang phục được nhận diện.
+#### Đối với nhóm phát triển
 
-Ngoài ra, mục "Mua vải ở đây" được thiết kế để hiển thị liên kết đến các cửa hàng hoặc nhà cung cấp phù hợp. Các liên kết này có thể được sử dụng cho hoạt động tiếp thị liên kết (affiliate marketing) khi có đối tác và chương trình phù hợp.
+- Tích lũy kinh nghiệm tích hợp AI vào ứng dụng thực tế.
+- Áp dụng kiến thức về AWS, lập trình và thiết kế hệ thống.
+- Xây dựng nền tảng để tiếp tục cải tiến.
 
-Trong các giai đoạn phát triển tiếp theo, website có thể tích hợp quảng cáo để tạo thêm nguồn doanh thu. Việc hiển thị quảng cáo cần được thiết kế hợp lý, không ảnh hưởng đáng kể đến trải nghiệm người dùng.
+Trong tương lai, dự án có thể nghiên cứu cơ hội tạo doanh thu thông qua quảng cáo, giới thiệu sản phẩm hoặc hợp tác với nhà cung cấp vải.
 
-### c. Lợi ích và lợi tức đầu tư (Benefits and Return on Investment)
+Hiệu quả đầu tư về doanh thu và thời gian tiết kiệm cần được đánh giá thêm dựa trên dữ liệu sử dụng thực tế.
 
-**Đối với khách hàng:**
+## 3. Kiến trúc giải pháp
 
-- Tiết kiệm thời gian tìm hiểu và so sánh các loại vải.
-- Có thể mô tả nhu cầu bằng tiếng Việt thông thường thay vì phải biết thuật ngữ chuyên ngành.
-- Nhận được danh sách đề xuất có thứ hạng và giải thích rõ ràng.
-- Dễ dàng tham khảo mẫu rập và tìm cửa hàng cung cấp sản phẩm phù hợp.
+### 3.1. Tổng quan kiến trúc
 
-**Đối với cửa hàng và cơ sở may:**
+FabricAdvisor AI được thiết kế theo mô hình phân tách giao diện người dùng, các dịch vụ xử lý, danh mục dữ liệu và mô hình AI.
 
-- Giảm thời gian tư vấn các yêu cầu cơ bản.
-- Hỗ trợ chuyển đổi yêu cầu của khách hàng thành danh sách sản phẩm phù hợp.
-- Tạo thêm kênh giới thiệu sản phẩm và tiếp cận khách hàng tiềm năng.
+**Luồng truy cập giao diện:**
 
-**Đối với mô hình kinh doanh:**
+Trình duyệt người dùng → Cloudflare → Amazon S3 → Giao diện web
 
-FabricAdvisor AI có thể phát triển các nguồn doanh thu như quảng cáo, liên kết tiếp thị và hợp tác với nhà cung cấp vải.
+**Luồng xử lý yêu cầu:**
 
-Kiến trúc serverless giúp hạn chế chi phí máy chủ hoạt động liên tục. Tuy nhiên, chi phí thực tế vẫn phụ thuộc vào lưu lượng truy cập, thời gian chạy Lambda, lưu trữ, truyền dữ liệu và số lượng yêu cầu đến dịch vụ LLM. Do đó, lợi tức đầu tư (ROI) cần được đánh giá sau khi có dữ liệu vận hành thực tế.
+Trình duyệt người dùng → Cloudflare Tunnel → Amazon EC2 → Node.js API → Java Backend
 
-## 3. Kiến trúc giải pháp (Solution Architecture)
+Java Backend thực hiện các chức năng sau:
 
-### a. Các dịch vụ AWS sử dụng (AWS Services Used)
+- Phân tích yêu cầu thông qua DeepSeek API.
+- Chuẩn hóa và xác thực dữ liệu đầu vào.
+- Tìm kiếm trong danh mục vải.
+- Tính điểm và xếp hạng kết quả.
+- Tạo nội dung giải thích.
+- Trả kết quả về giao diện người dùng.
 
-**Amazon S3**
+AWS Systems Manager Parameter Store hỗ trợ quản lý thông tin cấu hình nhạy cảm. Amazon CloudWatch hỗ trợ giám sát hệ thống.
 
-Lưu trữ giao diện web tĩnh gồm HTML, CSS, JavaScript, hình ảnh vải và mẫu rập. Đồng thời, S3 có thể lưu trữ các tệp build của ứng dụng.
+### 3.2. Các dịch vụ AWS được sử dụng
 
-**Amazon CloudFront**
+| Dịch vụ | Vai trò |
+| --- | --- |
+| Amazon EC2 | Vận hành Node.js API và Java Backend |
+| Amazon S3 | Lưu trữ giao diện web tĩnh và tài nguyên hình ảnh |
+| Amazon EBS | Cung cấp bộ nhớ lưu trữ cho EC2 |
+| Elastic IP | Cung cấp địa chỉ IPv4 công cộng cố định |
+| AWS IAM | Quản lý quyền truy cập các tài nguyên AWS |
+| AWS Systems Manager Parameter Store | Lưu trữ cấu hình và API key dưới dạng tham số SecureString |
+| Amazon CloudWatch | Giám sát hệ thống, nhật ký và cảnh báo |
+| Amazon SNS | Gửi thông báo cảnh báo |
+| AWS Budgets | Theo dõi chi phí và gửi cảnh báo ngân sách |
 
-Phân phối nội dung thông qua CDN, hỗ trợ HTTPS và caching cho website lưu trữ trên S3 cũng như API domain.
+#### Các dịch vụ và công nghệ bên ngoài được tích hợp với AWS
 
-**Amazon API Gateway – HTTP API**
+| Công nghệ | Vai trò |
+| --- | --- |
+| Cloudflare DNS | Quản lý tên miền |
+| Cloudflare Tunnel | Kết nối yêu cầu API đến máy chủ |
+| DeepSeek API | Phân tích ngôn ngữ và tạo nội dung giải thích |
+| Java 21 | Xử lý dữ liệu và logic nghiệp vụ |
+| Node.js | Tiếp nhận yêu cầu API và gọi Java Backend |
+| HTML, CSS, JavaScript | Xây dựng giao diện người dùng |
 
-Cung cấp endpoint công khai `POST /api/extract`, tiếp nhận yêu cầu từ frontend, hỗ trợ giới hạn lưu lượng và ghi log yêu cầu.
+### 3.3. Thiết kế thành phần
 
-**AWS Lambda – Java 21**
+#### Lớp giao diện người dùng (Frontend Layer)
 
-Chạy quy trình xử lý ba giai đoạn của FabricAdvisor AI và logic xếp hạng vải. Lambda được lựa chọn thay cho máy chủ chạy liên tục nhằm hạn chế chi phí khi không có yêu cầu.
+Cung cấp giao diện nhập yêu cầu bằng tiếng Việt và hiển thị các đề xuất, thông tin vải, điểm phù hợp và mẫu trang phục.
 
-**Amazon ECR**
+#### Lớp API (API Layer)
 
-Lưu trữ container image dùng để đóng gói backend Java và triển khai lên AWS Lambda.
+Tiếp nhận yêu cầu từ frontend, chuyển dữ liệu đến Java Backend và trả về kết quả ở định dạng JSON.
 
-**Amazon DynamoDB**
+#### Lớp xử lý AI (AI Processing Layer)
 
-Lưu trữ dữ liệu vải và các thẻ đặc tính. DynamoDB dự kiến thay thế cơ sở dữ liệu SQLite cục bộ khi triển khai trên AWS, sử dụng chế độ On-Demand Capacity.
+Phân tích ngôn ngữ tự nhiên, xác định từ khóa và tạo nội dung giải thích dựa trên kết quả tìm kiếm.
 
-**AWS Secrets Manager / AWS Systems Manager Parameter Store**
+#### Lớp logic nghiệp vụ (Business Logic Layer)
 
-Quản lý API key của dịch vụ LLM (DeepSeek) và các thông tin cấu hình. Các khóa bí mật không được đưa xuống trình duyệt hoặc frontend.
+Xác thực dữ liệu, xử lý giới hạn ngân sách, chuẩn hóa từ khóa và áp dụng các quy tắc nghiệp vụ.
 
-**Amazon CloudWatch**
+#### Lớp dữ liệu (Data Layer)
 
-Thu thập log, metrics và thiết lập cảnh báo để theo dõi tỷ lệ lỗi, độ trễ và số lần Lambda bị throttling.
+Quản lý danh mục vải, giá, đặc tính và các thông tin khác phục vụ tìm kiếm và xếp hạng.
 
-**Các dịch vụ tùy chọn trong giai đoạn 2**
+#### Lớp bảo mật và giám sát (Security and Monitoring Layer)
 
-- **Amazon Bedrock:** Có thể được xem xét như một lựa chọn thay thế cho nhà cung cấp LLM bên ngoài, nhằm hỗ trợ xử lý dữ liệu trong hệ sinh thái AWS.
-- **AWS WAF:** Bổ sung khả năng bảo vệ ứng dụng, kiểm soát và hạn chế các yêu cầu bất thường.
-- **Amazon Cognito:** Quản lý tài khoản người bán hoặc quản trị viên.
-- **Amazon Route 53:** Quản lý tên miền tùy chỉnh.
+Quản lý thông tin cấu hình nhạy cảm, quyền truy cập, nhật ký vận hành và cảnh báo chi phí.
 
-Khả năng áp dụng AWS Free Tier, điều kiện miễn phí và chi phí phát sinh của từng dịch vụ cần được kiểm tra theo khu vực triển khai và chính sách hiện hành trước khi sử dụng.
+### 3.4. Quá trình phát triển kiến trúc
 
-### b. Thiết kế thành phần (Component Design)
+Trong giai đoạn đề xuất ban đầu, nhóm chúng em xem xét kiến trúc Serverless gồm Amazon CloudFront, Amazon API Gateway, AWS Lambda, Amazon ECR và Amazon DynamoDB.
 
-**1. Trình duyệt – S3 và CloudFront**
+Sau khi nghiên cứu và triển khai, nhóm áp dụng kiến trúc EC2 kết hợp Amazon S3 và Cloudflare Tunnel cho phiên bản hiện tại.
 
-Người dùng nhập câu yêu cầu bằng tiếng Việt trên giao diện web. Frontend gửi dữ liệu JSON có cấu trúc `{ sentence, analyze }` đến endpoint `POST /api/extract`.
+Các dịch vụ Serverless và phương án mở rộng như Amazon ECS, Amazon Bedrock hoặc AWS Auto Scaling có thể được nghiên cứu thêm khi nhu cầu sử dụng tăng lên.
 
-Frontend nhận kết quả và hiển thị danh sách vải được xếp hạng, phần phân tích, hình ảnh mẫu rập và liên kết cửa hàng. API key không được lưu hoặc truyền trực tiếp đến trình duyệt.
+## 4. Triển khai kỹ thuật
 
-**2. API Gateway và Lambda**
+### 4.1. Tổng quan kiến trúc
 
-API Gateway tiếp nhận yêu cầu và chuyển tiếp đến AWS Lambda. Lambda chạy backend Java được đóng gói dưới dạng container image lưu trên ECR.
+FabricAdvisor AI được triển khai dưới dạng ứng dụng web hai tầng, phân tách frontend tĩnh với dịch vụ xử lý backend và tích hợp quy trình AI chuyên biệt phục vụ đề xuất.
 
-Backend xử lý CORS và trả về JSON envelope gồm các thành phần `extraction`, `search` và `analysis`.
+Frontend được lưu trữ trên Amazon S3 và phân phối qua Cloudflare, trong khi backend vận hành trên Amazon EC2. Cloudflare Tunnel hỗ trợ kết nối API từ bên ngoài mà không cần mở công khai các cổng ứng dụng inbound.
 
-**3. Giai đoạn 1 – Trích xuất ý định**
+Backend kết hợp máy chủ HTTP Node.js, quy trình xử lý bằng Java, dữ liệu vải có cấu trúc và DeepSeek API để đưa ra các đề xuất dựa trên tiếng Việt tự nhiên.
 
-Backend tạo prompt từ tệp `extract-intent.txt` và danh mục từ khóa. Sau đó, hệ thống gọi LLM, ánh xạ các cụm từ ít phổ biến với danh mục chuẩn, kiểm tra JSON Schema và áp dụng các quy tắc về phủ định, dữ liệu trùng lặp, loại tư vấn và phân tích giá.
+Kiến trúc sử dụng AWS Systems Manager Parameter Store để quản lý thông tin nhạy cảm, Amazon CloudWatch để giám sát, Amazon SNS để gửi thông báo và AWS Budgets để quản lý chi phí.
 
-Kết quả bao gồm ý định, sở thích, điều kiện ràng buộc và `unmapped_terms` để ghi nhận các cụm từ chưa ánh xạ được.
+### 4.2. Công nghệ sử dụng
 
-**4. Giai đoạn 2 – Tìm kiếm vải**
+Các công nghệ sau được lựa chọn để hỗ trợ phát triển, tích hợp và triển khai FabricAdvisor AI.
 
-Hệ thống tải danh mục vải từ DynamoDB, loại bỏ các sản phẩm có thẻ bị loại trừ hoặc nằm ngoài ngân sách.
+| Thành phần | Công nghệ | Chi tiết triển khai |
+| --- | --- | --- |
+| Frontend | HTML, CSS, Vanilla JavaScript | Giao diện tĩnh và tài nguyên hình ảnh được lưu trữ trên Amazon S3, phân phối qua Cloudflare. |
+| Web API | Node.js 22 | Máy chủ HTTP chạy tại `127.0.0.1:3000`, cung cấp API endpoint, xác thực yêu cầu, CORS, giới hạn xử lý đồng thời và thời gian chờ. |
+| Backend | Java 21, Maven | Tệp thực thi `fabric-advisor.jar` chứa logic xử lý AI, xác thực, tìm kiếm và xếp hạng. |
+| Nhà cung cấp AI | DeepSeek API | Sử dụng mô hình deepseek-flash với JSON mode, temperature 0.0, tối đa 4.096 token đầu ra và tắt thinking mode. |
+| Quản lý dữ liệu | JSON, CSV, SQLite trong bộ nhớ | Lưu trữ định nghĩa từ khóa, vải mẫu và thông tin có cấu trúc phục vụ tìm kiếm, xếp hạng. |
+| Hạ tầng đám mây | Amazon EC2, Amazon EBS, Elastic IP | Ubuntu 26.04 trên instance t3.small với ổ gp3 dung lượng 8 GB. |
+| Kết nối mạng | Cloudflare DNS và Tunnel | Phân phối frontend và cung cấp kết nối từ bên ngoài đến backend API thông qua đường hầm outbound. |
+| Bảo mật | AWS IAM, SSM Parameter Store | Quản lý quyền truy cập và bảo vệ các giá trị cấu hình nhạy cảm. |
+| Giám sát | Amazon CloudWatch, Amazon SNS, AWS Budgets | Thu thập nhật ký và chỉ số, gửi thông báo và theo dõi chi phí hạ tầng. |
+| Kiểm thử | JUnit, Golden-set Evaluation | Hỗ trợ xác thực tự động, kiểm thử hồi quy và đánh giá các yêu cầu tiếng Việt. |
 
-Thành phần `FabricRanker` tính điểm các kết quả còn lại và trả về tối đa 5 loại vải phù hợp nhất, kèm điểm theo từng tiêu chí và ghi chú.
+### 4.3. Quy trình AI và trích xuất dữ liệu
 
-**5. Giai đoạn 3 – Phân tích kết quả**
+FabricAdvisor AI kết hợp mô hình ngôn ngữ lớn với các quy tắc nghiệp vụ xác định và quá trình xử lý dữ liệu có cấu trúc. Thay vì phụ thuộc hoàn toàn vào đề xuất do AI tạo ra, hệ thống xác thực thông tin được trích xuất và thực hiện lựa chọn vải một cách độc lập.
 
-Chỉ thông tin của 5 kết quả đứng đầu và câu yêu cầu ban đầu được gửi đến LLM để tạo đoạn giải thích bằng tiếng Việt.
+#### Giai đoạn 1 – Trích xuất ý định (Intent Extraction)
 
-Nếu kết quả không vượt qua bước kiểm tra, backend Java sử dụng phần giải thích dự phòng theo quy tắc xác định trước.
+Java CLI gửi yêu cầu tiếng Việt của người dùng đến mô hình DeepSeek cùng hướng dẫn trong `prompts/extract-intent.txt`, JSON Schema và các gợi ý danh mục liên quan.
 
-**6. Nhà cung cấp LLM bên ngoài**
+Mô hình trích xuất các cụm từ từ câu ban đầu và phân loại theo nhóm và vai trò:
 
-Trong phiên bản hiện tại, hệ thống sử dụng DeepSeek API thông qua kết nối HTTPS từ backend. API key được đọc từ biến môi trường do Secrets Manager cung cấp.
+- Đặc tính bắt buộc.
+- Đặc tính ưu tiên.
+- Đặc tính cần loại trừ.
+- Thông tin được yêu cầu.
+- Đối tượng của yêu cầu.
+- Điều kiện giá và ngân sách.
 
-Trong môi trường phát triển, có thể sử dụng `llama-server` chạy cục bộ để thử nghiệm mà không cần gọi dịch vụ LLM bên ngoài.
+Java kiểm tra các cụm từ trích xuất có xuất hiện trong câu ban đầu và xác thực phản hồi theo JSON Schema.
 
-**7. Lớp dữ liệu (Data Layer)**
+Nếu xác thực thất bại, hệ thống thực hiện một lần thử lại kèm lỗi xác thực. Nếu phản hồi vẫn không hợp lệ, hệ thống trả về phản hồi lỗi có cấu trúc.
 
-DynamoDB dự kiến sử dụng các bảng lưu trữ dữ liệu vải và thẻ đặc tính, bao gồm các trường:
+#### Giai đoạn 2 – Ánh xạ và chuẩn hóa cụm từ (Phrase Translation and Normalisation)
 
-- Bảng vải: `id`, `name`, `price_per_meter`, `fabric_type`.
-- Bảng thẻ đặc tính: `fabric_id`, `group`, `tag`.
+Các cụm từ được trích xuất được ánh xạ sang mã định danh đã định nghĩa trong danh mục.
 
-Dữ liệu khởi tạo từ tệp `fabrics.csv` sẽ được nhập vào DynamoDB thông qua script thiết lập.
+Hệ thống kiểm tra các từ đồng nghĩa hiện có trước tiên. Các cụm từ chưa nhận diện được nhóm lại và gửi tới mô hình ngôn ngữ; mô hình chỉ được chọn mã định danh từ nhóm danh mục tương ứng hoặc trả về không có kết quả phù hợp.
 
-## 4. Triển khai kỹ thuật (Technical Implementation)
+Danh mục từ khóa bao gồm:
 
-Backend được phát triển bằng Java 21 và Maven. Các thư viện chính bao gồm:
+| Nhóm danh mục | Số lượng loại |
+| --- | --- |
+| Loại vải | 12 |
+| Đặc tính chất liệu | 13 |
+| Loại trang phục | 13 |
+| Hoàn cảnh sử dụng | 5 |
+| Mùa | 5 |
+| Tổng cộng | 48 |
 
-- **Jackson:** Xử lý dữ liệu JSON.
-- **networknt json-schema-validator:** Kiểm tra cấu trúc và tính hợp lệ của kết quả JSON.
-- **SQLite JDBC:** Sử dụng trong môi trường phát triển cục bộ.
+Mỗi kết quả ánh xạ ghi lại nguồn xử lý: từ đồng nghĩa hiện có, mô hình AI hoặc chưa ánh xạ thành công.
 
-Mã nguồn được tổ chức thành các package chính:
+Các thuật ngữ chưa được nhận diện được đưa vào `unmapped_terms`, trong khi những ánh xạ do mô hình tạo ra hoặc chưa thành công được ghi vào `pending-mappings.jsonl` để rà soát sau.
 
-- `service`: Bao gồm `IntentExtractor`, `PhraseTranslator`, `RankingAnalyzer` và `ResultRules`.
-- `search`: Bao gồm `FabricCsv`, `SqliteFabricStore`, `FabricRanker` và `FabricSearch`.
-- `catalog`: Quản lý `KeywordCatalog`.
-- `ai`: Bao gồm `LlamaCppLanguageModel` và `DeepSeekLanguageModel`.
-- `cli`: Xử lý giao tiếp và thực thi chương trình qua command line.
+Sau đó, các quy tắc Java xử lý phủ định, giá trị trùng lặp, biểu thức giá tiếng Việt, ràng buộc theo loại tư vấn và chuẩn hóa dữ liệu.
 
-Kết quả đầu ra được tổ chức theo JSON envelope, bao gồm các trạng thái `ok`, `needs_clarification`, `out_of_scope` và `failed`, cùng các trường kết quả, thông báo, ánh xạ từ khóa, tìm kiếm và phân tích.
+#### Giai đoạn 2 – Tìm kiếm và xếp hạng vải (Fabric Search and Ranking)
 
-Chương trình được thiết kế để xuất JSON hợp lệ qua standard output, trong khi các thông tin chẩn đoán được chuyển sang standard error.
+Khi loại tư vấn được xác định là `find_fabric`, hệ thống tải 26 mẫu vải trình diễn từ `fabrics.csv` vào cơ sở dữ liệu SQLite trong bộ nhớ.
 
-Theo tài liệu kỹ thuật của phiên bản dự án được cung cấp, hệ thống hiện có 180 bài kiểm thử JUnit tự động. Các bài kiểm thử sử dụng phản hồi mô hình được thiết lập trước, cho phép chạy offline mà không cần gọi LLM thực tế.
+Cơ sở dữ liệu chứa thông tin vải và các đặc tính tương ứng thông qua hai bảng fabric và `fabric_tag`.
 
-Frontend được phát triển bằng HTML, CSS và JavaScript thuần, sử dụng hình ảnh lưu trữ cục bộ. Trong môi trường phát triển, Node.js server chạy tại `localhost:3000`, phục vụ các tệp giao diện và cung cấp endpoint `/api/extract` thông qua việc gọi Java CLI.
+Bộ lọc SQL loại bỏ những mẫu vải có đặc tính cần loại trừ hoặc có giá nằm ngoài ngân sách của người dùng.
 
-Đối với triển khai AWS, backend dự kiến được đóng gói dưới dạng container image hoặc shaded JAR và triển khai lên Lambda thông qua AWS SAM hoặc AWS CDK.
+Các mẫu vải còn lại được đánh giá theo cơ chế tính điểm sau:
 
-Các biến môi trường như nhà cung cấp LLM, model và timeout sẽ được cấu hình trong Lambda. Quyền truy cập DynamoDB được cấp thông qua AWS SDK for Java v2 và IAM execution role.
+| Tiêu chí xếp hạng | Điểm |
+| --- | --- |
+| Mỗi thẻ đặc tính bắt buộc phù hợp | 10 điểm |
+| Mỗi thẻ đặc tính ưu tiên phù hợp | 3 điểm |
+| Mức độ gần với giá mục tiêu | Tối đa 5 điểm |
+| Mức độ phù hợp với phân khúc giá | 3 điểm |
 
-Quy trình CI có thể thực hiện `mvn test` và triển khai bằng SAM sau mỗi lần cập nhật mã nguồn lên Git.
+Khi các mẫu vải có cùng điểm số, hệ thống ưu tiên giá thấp hơn, sau đó sắp xếp theo thứ tự chữ cái.
 
-## 5. Tiến độ và các cột mốc (Timeline & Milestones)
+Năm kết quả xếp hạng cao nhất được trả về cùng điểm số, đặc tính phù hợp và còn thiếu, các bộ lọc đã áp dụng và ghi chú giải thích.
 
-Kế hoạch triển khai dự kiến gồm 10 tuần:
+#### Giai đoạn 3 – Phân tích đề xuất (Recommendation Analysis)
 
-| Tuần | Công việc chính | Cột mốc dự kiến |
-|---|---|---|
-| Tuần 1 | Tìm kiếm và thành lập nhóm dự án. | Thành lập nhóm, hiểu kỹ năng của từng thành viên. |
-| Tuần 2 | Lựa chọn chủ đề và viết Proposal. | Hoàn thành Proposal. |
-| Tuần 3 | Lập kế hoạch chi tiết và phân chia nhiệm vụ. | Mỗi thành viên nắm được nhiệm vụ và tiến độ dự án. |
-| Tuần 4 | Các thành viên nghiên cứu các phần được phân công. | Tiếp tục nghiên cứu và thu thập thông tin. |
-| Tuần 5 | Tiếp tục nghiên cứu và chuẩn bị tài liệu. | Hoàn thiện phần nghiên cứu ban đầu. |
-| Tuần 6 | Bắt đầu phát triển backend AI và frontend. | Hoàn thành các thành phần cơ bản. |
-| Tuần 7 | Sửa lỗi và kiểm thử từng thành phần. | Tiếp tục hoàn thiện các phần đã phát triển. |
-| Tuần 8 | Kết nối các thành phần và kiểm thử tích hợp. | Ứng dụng hoạt động trên môi trường local. |
-| Tuần 9 | Triển khai ứng dụng. | Hoàn thành triển khai theo phạm vi dự án. |
-| Tuần 10 | Chuẩn bị tài liệu và hoàn thiện dự án. | Hoàn thành tài liệu và các hạng mục còn lại. |
+Khi chức năng phân tích được kích hoạt thông qua `analyze: true`, thành phần `RankingAnalyzer` gửi yêu cầu ban đầu của người dùng và bảng thông tin ngắn gọn về năm kết quả xếp hạng cao nhất tới DeepSeek.
 
-**Phân công công việc trong giai đoạn phát triển:**
+Mô hình AI tạo một đoạn giải thích ngắn bằng tiếng Việt dựa trên dữ liệu được cung cấp.
 
-- **Phat:** Thiết kế frontend ở mức cơ bản bằng Figma và thu thập yêu cầu. Sau đó hoàn thiện giao diện và lấy phản hồi.
-- **Ben:** Nghiên cứu các dịch vụ và công cụ AWS; phối hợp hoàn thiện backend và cơ sở dữ liệu.
-- **Hoang:** Nghiên cứu script kiểm thử AI; kiểm tra đầu ra của AI trong các tuần phát triển và tích hợp.
-- **Khang:** Xây dựng bản nháp đầu tiên của hệ thống prompt AI; hoàn thiện danh sách prompt và các trường dữ liệu đầu ra.
-- **Phuc:** Phát triển backend và AI controller; phối hợp hoàn thiện backend, cơ sở dữ liệu và AI.
+Phản hồi được kiểm tra để phát hiện giá không có căn cứ và số lượng kết quả không chính xác. Nếu xác thực thất bại, hệ thống trả về nội dung tóm tắt do Java tạo theo các quy tắc xác định.
 
-## 6. Ước tính ngân sách (Budget Estimation)
+Các yêu cầu không có kết quả phù hợp hoặc thuộc loại tư vấn chưa được hỗ trợ nhận phản hồi định sẵn mà không cần gọi mô hình thêm lần nữa.
 
-### a. Chi phí hạ tầng (Infrastructure Costs)
+Cách tiếp cận này giúp giảm hiện tượng AI tạo thông tin sai lệch, duy trì tính nhất quán với danh mục thực tế và kiểm soát lượng token sử dụng.
 
-Dự toán ban đầu được xây dựng cho môi trường demo với khoảng 3.000 lượt tìm kiếm mỗi tháng, tại khu vực AWS `ap-southeast-1`.
+### 4.4. Triển khai Web API và giao diện
 
-Các mức giá dưới đây là số liệu ước tính tham khảo từ bản Proposal gốc, không phải báo giá đã được xác nhận. Chi phí thực tế phụ thuộc vào cấu hình, mức sử dụng, chính sách Free Tier và giá dịch vụ tại thời điểm triển khai.
+#### Web API
 
-| Dịch vụ | Giả định sử dụng | Chi phí ước tính/tháng |
-|---|---|---:|
-| Amazon S3 | 1 GB lưu trữ tệp
+Máy chủ Node.js đóng vai trò là lớp giao tiếp giữa frontend và quy trình xử lý bằng Java.
+
+Hệ thống cung cấp các endpoint sau:
+
+| Endpoint | Mục đích |
+| --- | --- |
+| `/api/health` | Kiểm tra cấu hình nhà cung cấp API và trạng thái API key. |
+| `/api/demo` | Cung cấp kết quả trình diễn bằng dữ liệu tích hợp mà không gọi AI bên ngoài. |
+| `/api/extract` | Xử lý yêu cầu tiếng Việt và trả về các đề xuất có cấu trúc. |
+
+Máy chủ xác thực câu nhập, chuẩn bị các tham số CLI tương ứng và truyền nội dung người dùng cho tiến trình Java thông qua standard input.
+
+Để bảo vệ tài nguyên hệ thống và kiểm soát mức sử dụng AI, các giới hạn vận hành được cấu hình như sau:
+
+| Cấu hình | Giá trị |
+| --- | --- |
+| Kích thước request body tối đa | 20 KB |
+| Số tiến trình Java đồng thời tối đa | 2 |
+| Thời gian chờ Java CLI | 90 giây |
+| Thời gian chờ DeepSeek API | 40 giây |
+| Địa chỉ máy chủ lắng nghe | `127.0.0.1:3000` |
+| Phản hồi khi quá tải | HTTP 503 |
+
+Các cấu hình thời gian chờ này nhằm giảm khả năng yêu cầu vượt quá thời gian chờ của Cloudflare proxy.
+
+CORS được giới hạn ở tên miền frontend chính thức của ứng dụng. Các yêu cầu preflight trả về HTTP 204 và các header CORS cũng được đưa vào phản hồi lỗi.
+
+#### Frontend
+
+Frontend được phát triển bằng HTML, CSS và Vanilla JavaScript.
+
+Người dùng nhập yêu cầu bằng tiếng Việt, sau đó ứng dụng gửi yêu cầu đến:
+
+`https://api.aihoc.ai.vn/api/extract`
+
+Phản hồi được xử lý và hiển thị thông qua các thành phần giao diện sau:
+
+- Các đề xuất vải đã được xếp hạng.
+- Giá vải và điểm phù hợp.
+- Hình ảnh mẫu trang phục tương ứng.
+- Liên kết nhà cung cấp và cửa hàng.
+- Nội dung giải thích bằng tiếng Việt do AI tạo ra.
+
+Frontend hỗ trợ cả môi trường phát triển local và môi trường triển khai chính thức bằng cách lựa chọn địa chỉ API thích hợp.
+
+### 4.5. Triển khai và bảo mật
+
+#### Đóng gói ứng dụng
+
+Java backend được đóng gói thành shaded JAR có thể thực thi bằng Maven.
+
+`mvn -q clean package`
+
+Khi sửa mã nguồn Java, cần xây dựng lại JAR; các thay đổi Node.js có thể triển khai bằng cách cập nhật `server.js`.
+
+#### Triển khai Amazon EC2
+
+Backend được triển khai trên Amazon EC2 t3.small chạy Ubuntu 26.04.
+
+Các tệp ứng dụng được lưu tại:
+
+`/home/ubuntu/fabric-advisor/`
+
+Dịch vụ systemd quản lý ứng dụng Node.js và cung cấp cấu hình khi chạy, bao gồm giới hạn xử lý đồng thời, thiết lập CORS và thời gian chờ yêu cầu.
+
+DeepSeek API key được lấy từ AWS Systems Manager Parameter Store khi dịch vụ khởi động.
+
+#### Triển khai Amazon S3
+
+Frontend tĩnh được triển khai trên Amazon S3 bucket fabric-advisor.aihoc.ai.vn.
+
+Static website hosting được bật, với quyền truy cập công khai giới hạn ở việc đọc đối tượng.
+
+Chỉ các tệp frontend và hình ảnh cần thiết được tải lên thông qua đồng bộ bằng AWS CLI.
+
+#### Tích hợp Cloudflare
+
+Cloudflare DNS cung cấp quyền truy cập frontend thông qua bản ghi CNAME có proxy, với Flexible SSL và chuyển hướng HTTPS được bật.
+
+Backend được công khai thông qua Cloudflare Tunnel riêng sử dụng api.aihoc.ai.vn, chuyển tiếp các yêu cầu từ bên ngoài tới máy chủ Node.js nội bộ.
+
+Security Group của EC2 chỉ cho phép SSH từ các địa chỉ IP đáng tin cậy và không mở inbound HTTP, HTTPS hoặc cổng 3000.
+
+#### Quản lý thông tin nhạy cảm và quyền truy cập
+
+Thông tin xác thực nhạy cảm được quản lý qua AWS Systems Manager Parameter Store dưới dạng tham số SecureString.
+
+EC2 instance sử dụng IAM Role `fabric-advisor-ec2-role` với các quyền phục vụ:
+
+- Các hoạt động AWS Systems Manager.
+- Các hoạt động CloudWatch Agent.
+- Đọc tham số chứa DeepSeek API key cần thiết.
+
+Không có AWS access key hoặc DeepSeek API key lâu dài được lưu trên ổ đĩa của EC2 instance.
+
+AWS Lambda, API Gateway, CloudFront, Amazon ECR, DynamoDB, MongoDB, Secrets Manager và nginx không được sử dụng trong kiến trúc triển khai hiện tại.
+
+#### Giám sát và thu thập nhật ký
+
+Amazon CloudWatch Agent thu thập nhật ký ứng dụng và Cloudflare Tunnel từ systemd journald vào log group `/fabric-advisor/app`.
+
+Nhật ký được lưu giữ trong 14 ngày.
+
+Bốn cảnh báo CloudWatch giám sát:
+
+- Kiểm tra trạng thái EC2 instance.
+- Mức sử dụng CPU.
+- Mức sử dụng bộ nhớ.
+- Mức sử dụng ổ đĩa gốc.
+
+Amazon SNS gửi thông báo qua email, trong khi AWS Budgets theo dõi chi phí hạ tầng hàng tháng và gửi cảnh báo ngân sách.
+
+### 4.6. Kiểm thử và đảm bảo chất lượng
+
+Dự án kết hợp kiểm thử tự động, đánh giá có cấu trúc và xác thực toàn bộ hệ thống nhằm nâng cao độ tin cậy.
+
+| Phương pháp kiểm thử | Triển khai |
+| --- | --- |
+| Kiểm thử JUnit tự động | 166 test annotations trong 22 test classes. |
+| Đánh giá Golden Set | 38 câu kiểm thử tiếng Việt với các trường JSON kỳ vọng. |
+| Kiểm thử giới hạn prompt | Xác thực đầu vào tối đa được hỗ trợ với giới hạn ngữ cảnh local 8.192 token. |
+| Trình diễn offline | Sử dụng dữ liệu tích hợp mà không gọi mô hình bên ngoài. |
+| Kiểm thử API | Xác thực endpoint, CORS, xử lý yêu cầu và phản hồi có cấu trúc. |
+| Kiểm thử end-to-end | Kiểm tra frontend, backend, tích hợp AI và triển khai đám mây. |
+| Xác thực giám sát | Kiểm tra nhật ký CloudWatch, cảnh báo, email SNS và thông báo ngân sách. |
+
+Bộ kiểm thử tự động bao gồm xác thực danh mục, phân tích giá, trích xuất ý định, ánh xạ cụm từ, xếp hạng, rà soát ánh xạ và hoạt động CLI.
+
+Đánh giá Golden Set hỗ trợ kiểm thử hồi quy bằng cách so sánh các trường trích xuất với kết quả kỳ vọng và nhận diện những cụm từ được ánh xạ sai hoặc chưa được ánh xạ.
+
+Chế độ trình diễn offline cung cấp cách thức kiểm tra lặp lại giao diện và quy trình đề xuất mà không tiêu tốn token DeepSeek API.
+
+Các bước kiểm tra end-to-end được thực hiện sau khi triển khai nhằm xác nhận hoạt động của ứng dụng và các dịch vụ AWS hỗ trợ.
+
+### 4.7. Khả năng mở rộng và giới hạn hiện tại
+
+Kiến trúc hiện tại được thiết kế phục vụ mục đích trình diễn và môi trường có lưu lượng truy cập thấp.
+
+Một EC2 t3.small với giới hạn hai tiến trình Java đồng thời tạo nền tảng phù hợp cho phạm vi hiện tại của dự án.
+
+Tuy nhiên, một số khía cạnh cần tiếp tục phát triển.
+
+| Giới hạn hiện tại | Định hướng cải thiện |
+| --- | --- |
+| Một EC2 instance | Triển khai nhiều bản sao API hoặc triển khai bằng container. |
+| Hai tiến trình Java đồng thời | Tăng khả năng xử lý dựa trên kiểm thử tải. |
+| Tệp rà soát ánh xạ lưu trữ local | Xem xét lưu trữ dùng chung như Amazon S3 hoặc DynamoDB. |
+| Giới hạn loại tư vấn có thể xếp hạng | Mở rộng xếp hạng cho yêu cầu so sánh và tra cứu thông tin vải. |
+| Phụ thuộc LLM bên ngoài | Cải thiện khả năng phục hồi và cơ chế dự phòng của nhà cung cấp. |
+| Danh mục vải trình diễn | Mở rộng và xác thực tập dữ liệu. |
+
+Hiện tại, chỉ loại tư vấn `find_fabric` hỗ trợ đầy đủ quy trình tìm kiếm và xếp hạng. Các loại tư vấn khác, gồm `compare_fabrics` và `ask_fabric_details`, có thể được trích xuất nhưng cần phát triển thêm khả năng hỗ trợ xếp hạng.
+
+Các yêu cầu trên môi trường triển khai chính thức được xử lý bằng dịch vụ đám mây DeepSeek bên ngoài. Do đó, người dùng nên tránh gửi thông tin nhạy cảm khi chưa có sự cho phép phù hợp. Các tệp rà soát ánh xạ local và nhật ký ứng dụng cũng có thể chứa nội dung do người dùng cung cấp.
+
+Dự án không fine-tuning trọng số mô hình. Thay vào đó, quá trình cải thiện liên tục được thực hiện thông qua dữ liệu danh mục đã được tuyển chọn, điều chỉnh prompt, quy tắc nghiệp vụ xác định, kiểm thử hồi quy Golden Set và rà soát có hệ thống những ánh xạ chưa được nhận diện.
+
+Các phương án mở rộng trong tương lai bao gồm Application Load Balancer, Amazon ECS Fargate và EC2 Auto Scaling, tùy thuộc vào khối lượng công việc thực tế, yêu cầu hiệu năng và chi phí vận hành.
+
+## 5. Tiến độ và các cột mốc
+
+Dự án được thực hiện trong 10 tuần với sự phối hợp của năm thành viên.
+
+| Tuần | Hoạt động chính | Cột mốc |
+| --- | --- | --- |
+| 1 | Thành lập nhóm và tìm hiểu năng lực từng thành viên | Hoàn thành tổ chức nhóm |
+| 2 | Nghiên cứu chủ đề và chuẩn bị Proposal | Xác định đề tài dự án |
+| 3 | Lập kế hoạch và phân chia trách nhiệm | Thống nhất phạm vi dự án |
+| 4 | Nghiên cứu AI, AWS và công nghệ phát triển | Xác định hướng tiếp cận kỹ thuật |
+| 5 | Nghiên cứu chi tiết kiến trúc và các thành phần | Chuẩn bị triển khai |
+| 6 | Bắt đầu phát triển frontend, backend và hệ thống AI | Xây dựng các thành phần cơ bản |
+| 7 | Kiểm thử, điều chỉnh prompt và xử lý lỗi | Cải thiện các thành phần |
+| 8 | Tích hợp hệ thống và kiểm thử end-to-end | Ứng dụng hoạt động trên môi trường local |
+| 9 | Triển khai ứng dụng lên AWS | Hoàn thành triển khai |
+| 10 | Rà soát kết quả, hoàn thiện tài liệu và Workshop | Hoàn thành dự án |
+
+### Đóng góp cá nhân
+
+Trong quá trình thực hiện dự án, em tập trung vào các nhiệm vụ liên quan đến hệ thống AI, bao gồm:
+
+- Nghiên cứu và chuẩn bị bản nháp prompt ban đầu.
+- Hoàn thiện danh sách prompt và các trường dữ liệu đầu ra.
+- Hỗ trợ chuẩn bị dữ liệu SQLite mẫu.
+- Kiểm thử và phân tích các trường hợp AI tạo ra kết quả chưa chính xác.
+- Phối hợp với các thành viên khác trong quá trình tích hợp.
+- Đóng góp vào tài liệu kỹ thuật và báo cáo dự án.
+
+Thông qua các nhiệm vụ này, em hiểu rõ hơn cách kết hợp mô hình AI với các quy tắc nghiệp vụ và dữ liệu có cấu trúc trong một ứng dụng thực tế.
+
+## 6. Ước tính ngân sách
+
+Chi phí hàng tháng ước tính cho khối lượng trình diễn khoảng 3.000 lượt tìm kiếm mỗi tháng tại khu vực Asia Pacific (Sydney), ap-southeast-2, tính bằng USD. Giá AWS giả định sử dụng theo nhu cầu sau khi hết thời hạn Free Tier 12 tháng, nếu có. Kiến trúc Fabric Advisor hiện tại sử dụng EC2 + S3 + Cloudflare Tunnel + SSM Parameter Store + DeepSeek API
+
+### 6.1. Chi phí hạ tầng
+
+| Tài nguyên AWS / bên ngoài | Cấu hình / mức sử dụng | Chi phí hàng tháng ước tính |
+| --- | --- | --- |
+| Amazon EC2 | t3.small theo nhu cầu, 730 giờ ($0.0264/giờ), Ubuntu 26.04, chạy Node.js API và `fabric-advisor.jar` | $19.27 |
+| Public IPv4 / Elastic IP | 1 địa chỉ, 730 giờ (~$0.005/giờ), dùng cho SSH và kết nối Internet outbound | ~$3.65 |
+| Amazon EBS | Ổ đĩa gốc gp3 dung lượng 8 GB | ~$0.64 |
+| Amazon S3 | Bucket frontend tĩnh fabric-advisor.aihoc.ai.vn, khoảng 1 MB lưu trữ và lưu lượng yêu cầu thấp | ~$0.05 |
+| AWS Systems Manager Parameter Store | 1 tham số SecureString `/fabric-advisor/DEEPSEEK_API_KEY`; tham số standard không có phí hàng tháng (không sử dụng Secrets Manager) | $0.00 |
+| Amazon CloudWatch | Log group `/fabric-advisor/app` lưu giữ 14 ngày, 2 chỉ số tùy chỉnh, 4 cảnh báo, lượng nhật ký nhỏ | ~$1.00 |
+| Amazon SNS | Thông báo email cho CloudWatch alarms và AWS Budgets | $0.00 |
+| AWS Budgets | 1 ngân sách chi phí hàng tháng với cảnh báo | $0.00 |
+| Cloudflare DNS và Tunnel | Gói miễn phí; DNS có proxy cho frontend và đường hầm outbound cho API (không dùng CloudFront hoặc API Gateway) | $0.00 |
+| Tổng chi phí hạ tầng AWS |  | ~$24.61/tháng |
+| Tên miền (tùy chọn) | aihoc.ai.vn tại Matbao | ~1.25/tháng tương đương) |
+
+Khoản tín dụng tài khoản có thể tạm thời bù trừ chi phí AWS trong Billing console, nhưng tổng chi phí vận hành theo mức hiện tại khoảng $24-25/tháng trước khi tính sử dụng DeepSeek.
+
+### 6.2. Chi phí LLM API (DeepSeek)
+
+Fabric Advisor sử dụng deepseek-flash (DeepSeek-V4.1-Flash-1214) với thinking mode được tắt. Giá DeepSeek tính trên 1 triệu token:
+
+| Mô hình | Khung giờ | Đầu vào: cache hit | Đầu vào: cache miss | Đầu ra |
+| --- | --- | --- | --- | --- |
+| deepseek-flash | Ngoài giờ cao điểm | $0.003 | $0.15 | $0.60 |
+| deepseek-flash | Giờ cao điểm | $0.006 | $0.30 | $1.20 |
+
+Giờ cao điểm là 01:00-04:00 và 06:00-10:00 UTC, từ thứ Hai đến thứ Sáu, tương ứng 08:00-11:00 và 13:00-17:00 tại Việt Nam (UTC+7). Cuối tuần và các khung giờ còn lại là ngoài giờ cao điểm.
+
+Mỗi yêu cầu POST `/api/extract` với `analyze: true` thực hiện 2-3 lần gọi DeepSeek (trích xuất ý định, ánh xạ cụm từ tùy chọn, phân tích xếp hạng). Dự toán: khoảng 7.000 token đầu vào và 800 token đầu ra mỗi lượt tìm kiếm, theo giả định thận trọng (không có cache hit).
+
+| Khối lượng sử dụng | Ngoài giờ cao điểm | Giờ cao điểm |
+| --- | --- | --- |
+| Chi phí mỗi lượt tìm kiếm | ~$0.00153 | ~$0.00306 |
+| 3.000 lượt tìm kiếm/tháng | ~$4.59 | ~$9.18 |
+
+Với cơ chế automatic prefix caching và khoảng 50% token đầu vào có cache hit, chi phí ngoài giờ cao điểm giảm còn khoảng $3.05 cho 3.000 lượt tìm kiếm. Do đó, chi phí LLM khoảng $3-9 cho 3.000 lượt tìm kiếm/tháng, tùy vào tỷ lệ cache hit và việc sử dụng trong giờ cao điểm.
+
+Trong quá trình phát triển local, mã nguồn cũng hỗ trợ nhà cung cấp llama-server chạy cục bộ, có thể giảm chi phí LLM xuống 0 cho mục đích phát triển và trình diễn offline; môi trường triển khai chính thức sử dụng DeepSeek.
+
+### 6.3. Tổng chi phí hàng tháng ước tính
+
+| Thành phần | Ước tính thấp | Ước tính cao |
+| --- | --- | --- |
+| Hạ tầng AWS (EC2, EIP, EBS, S3, CloudWatch, v.v.) | $24.61 | $24.61 |
+| DeepSeek API (3.000 lượt tìm kiếm/tháng) | ~$3.05 (ngoài giờ cao điểm có cache) | ~$9.18 (giờ cao điểm, không cache) |
+| Tổng mỗi tháng | ~$27.66 | ~$33.79 |
+| Ước tính 12 tháng | ~$331.92 | ~$405.48 |
+| Tên miền (tùy chọn, Matbao) | ~$15/năm | ~$15/năm |
+
+Cảnh báo ngân sách: AWS Budgets hiện thiết lập My Monthly Cost Budget ở mức $10/tháng với cảnh báo khi chi phí thực tế đạt 50%, 85%, 100% và dự báo đạt 100%, thông qua email SNS. Lưu ý thông báo AWS Budget chỉ là cảnh báo, không phải giới hạn chi tiêu cứng. Tuy nhiên, việc áp dụng giới hạn cứng cần Budget Action hoặc service quotas. Cũng cần đặt giới hạn sử dụng riêng trên nền tảng DeepSeek vì chi phí DeepSeek không nằm trong AWS Budgets.
+
+### 6.4. Mô hình mở rộng
+
+Mô hình hiện tại (trình diễn / lưu lượng thấp): Một EC2 t3.small chạy `server.js` thông qua systemd và khởi tạo Java CLI; `MAX_CONCURRENT_REQUESTS=2` giới hạn số yêu cầu đồng thời và trả về HTTP 503 khi bận. Frontend tĩnh nằm trên S3 và Cloudflare Tunnel công khai API mà không mở cổng inbound. Mô hình này đơn giản và chi phí thấp, nhưng khả năng xử lý bị giới hạn bởi một instance và hai tiến trình Java đồng thời. Chi phí chủ yếu là cố định (~$24.61/tháng AWS) cộng với chi phí DeepSeek thay đổi theo mức sử dụng.
+
+| Giai đoạn | Kiến trúc | Phương án mở rộng | Ảnh hưởng chi phí |
+| --- | --- | --- | --- |
+| 1. Demo (hiện tại) | Một EC2 t3.small + S3 + Cloudflare Tunnel | `MAX_CONCURRENT_REQUESTS=2`; nâng cấp theo chiều dọc lên t3.medium nếu CPU/RAM là điểm nghẽn | Cố định khoảng $24.61/tháng; t3.medium làm chi phí tính toán EC2 tăng khoảng gấp đôi |
+| 2. Nhiều bản sao API | Hai hoặc nhiều EC2 instance phía sau Application Load Balancer (hoặc nhiều bản sao Cloudflare Tunnel) | Node API không lưu trạng thái; chuyển `pending-mappings.jsonl` và dữ liệu dùng chung sang S3 hoặc DynamoDB; health checks và target groups | Chi phí EC2 tăng gần tuyến tính cộng phí ALB theo giờ; DeepSeek tăng theo số yêu cầu |
+| 3. Mở rộng bằng container được quản lý | Container image (Node + Java jar) chạy trên ECS Fargate hoặc EC2 Auto Scaling; S3 + CloudFront/API Gateway tùy chọn | Auto Scaling theo CPU/yêu cầu; dữ liệu trạng thái dùng chung trong DynamoDB/S3; cấu hình và thông tin nhạy cảm trong SSM Parameter Store; CloudWatch alarms | Chi phí task theo mức sử dụng; nhiều thành phần hơn nhưng mở rộng theo chiều ngang và loại bỏ tình trạng gián đoạn do chỉ có một instance |
+
+Yếu tố chi phí chính khi mở rộng là lượng token DeepSeek thay vì tài nguyên tính toán AWS: 10.000 lượt tìm kiếm/tháng làm tăng khoảng $10-31/tháng chi phí DeepSeek bên cạnh hạ tầng EC2 cố định, trong khi mở rộng theo chiều ngang chỉ tăng chi phí tính toán và load balancer khi lưu lượng tăng; các vấn đề về khả năng mở rộng cần được kiểm thử thêm.
+
+## 7. Đánh giá rủi ro
+
+### 7.1. Ma trận rủi ro
+
+| Rủi ro | Khả năng xảy ra dự kiến | Mức ảnh hưởng |
+| --- | --- | --- |
+| AI hiểu sai yêu cầu người dùng | Cao | Cao |
+| Danh mục dữ liệu chưa đầy đủ | Cao | Trung bình |
+| Xử lý sai điều kiện ngân sách | Trung bình | Cao |
+| DeepSeek API bị gián đoạn | Trung bình | Cao |
+| Máy chủ quá tải hoặc gặp sự cố | Trung bình | Cao |
+| Chi phí vượt dự kiến | Trung bình | Trung bình |
+| Lộ thông tin cấu hình hoặc API key | Thấp | Cao |
+| Lạm dụng API hoặc prompt injection | Trung bình | Cao |
+
+### 7.2. Biện pháp giảm thiểu rủi ro
+
+#### Kiểm soát độ chính xác của AI
+
+- Xác thực đầu ra bằng JSON Schema.
+- Sử dụng các quy tắc nghiệp vụ độc lập.
+- Đối chiếu kết quả với danh mục thực tế.
+- Yêu cầu người dùng cung cấp thêm thông tin khi cần thiết.
+
+#### Cải thiện chất lượng dữ liệu
+
+- Ghi nhận các từ khóa chưa được nhận diện.
+- Kiểm tra dữ liệu trước khi bổ sung vào danh mục.
+- Cải thiện prompt và quy tắc phân loại dựa trên kết quả kiểm thử.
+
+#### Bảo mật hệ thống
+
+- Quản lý API key qua Parameter Store.
+- Không đưa API key vào mã nguồn frontend.
+- Áp dụng nguyên tắc cấp quyền tối thiểu.
+- Tách biệt mô hình AI và lớp truy cập dữ liệu.
+- Hạn chế lượng thông tin nhạy cảm gửi tới nhà cung cấp AI bên ngoài.
+
+#### Kiểm soát chi phí và hiệu năng
+
+- Giám sát hệ thống thông qua CloudWatch.
+- Cấu hình cảnh báo ngân sách.
+- Giới hạn các yêu cầu đồng thời.
+- Tối ưu mức sử dụng tài nguyên và token.
+
+### 7.3. Phương án dự phòng
+
+| Tình huống | Phương án xử lý |
+| --- | --- |
+| Không nhận diện được yêu cầu | Đề nghị người dùng diễn đạt lại |
+| Không tìm thấy mẫu vải phù hợp | Thông báo rõ ràng thay vì tạo dữ liệu không có thật |
+| AI không tạo được giải thích hợp lệ | Sử dụng nội dung tóm tắt dựa trên quy tắc Java khi khả thi |
+| DeepSeek API gặp sự cố | Hiển thị lỗi và cho phép người dùng thử lại |
+| Máy chủ quá tải | Giới hạn yêu cầu và đánh giá nhu cầu nâng cấp |
+| Chi phí tăng cao | Rà soát tài nguyên, token và điều chỉnh mức sử dụng |
+| Lộ API key | Thu hồi, thay thế key và rà soát nhật ký truy cập |
+
+## 8. Kết quả kỳ vọng
+
+### 8.1. Cải thiện kỹ thuật:
+
+**Nâng cao độ chính xác khi trích xuất bằng AI:** Dự án có Golden Set offline và chế độ `--eval` để so sánh đầu ra AI với các trường kỳ vọng. Những trường hợp lỗi thực tế có thể được bổ sung vào Golden Set và xử lý bằng cách cập nhật mô tả danh mục, prompt hoặc các quy tắc xác định. Điều này tạo ra quy trình kiểm thử hồi quy có thể lặp lại và cải thiện độ chính xác mà không cần huấn luyện lại hoặc fine-tuning mô hình, do đó không có rủi ro đầu độc dữ liệu huấn luyện.
+
+**Nâng cao chất lượng tập dữ liệu:** `pending-mappings.jsonl` ghi nhận các cụm từ mô hình phải ánh xạ hoặc không ánh xạ được; `--review` nhóm các cụm từ lặp lại hoặc không nhất quán và in ra các mục danh mục sẵn sàng để bổ sung. Rà soát các cụm từ này và bổ sung các mục đúng vào `fabric-keywords.json` giúp danh mục ngày càng đầy đủ hơn và giảm số lần gọi mô hình trong tương lai. Vì nhật ký chứa câu nhập của khách hàng, cần giữ nhật ký ở môi trường local, bảo mật và rà soát trước khi chia sẻ.
+
+**Giảm lỗi phân loại:** Xác thực JSON Schema, đối chiếu từ đồng nghĩa trong danh mục, trích xuất giá theo quy tắc xác định, quy tắc xử lý kết quả và một lần thử sửa lỗi giúp phát hiện đầu ra mô hình không hợp lệ; câu không dấu và mức giá quá lớn được từ chối sớm. Kiểm thử hồi quy Golden Set và `PromptBudgetTest` giúp ngăn các thay đổi làm suy giảm độ chính xác. Điều này được thực hiện thông qua điều chỉnh prompt, danh mục và ca kiểm thử thay vì fine-tuning mô hình
+
+### 8.2. Giá trị lâu dài
+
+**Phát triển tập dữ liệu có trách nhiệm:** Xây dựng tập dữ liệu đáng tin cậy, được duy trì theo các nguyên tắc đạo đức, hỗ trợ phát triển AI có trách nhiệm và giảm nguy cơ thông tin sai lệch hoặc gây hiểu nhầm.
+
+**Cải thiện trải nghiệm tìm kiếm:** Cung cấp kết quả tìm kiếm chính xác và phù hợp hơn, giúp người dùng tìm thông tin vải cần thiết dễ dàng và nhanh chóng hơn.
+
+**Khả năng thích ứng và mở rộng:** Quy trình xử lý được thiết kế theo module: trích xuất ý định, ánh xạ danh mục, tìm kiếm/xếp hạng bằng SQLite và phân tích được tách biệt; nhà cung cấp mô hình có thể chuyển đổi giữa DeepSeek và llama-server chạy local. Vải và thẻ đặc tính được quản lý bằng các tệp CSV và JSON nên việc bổ sung mục mới tương đối đơn giản. EC2 t3.small hiện tại với `MAX_CONCURRENT_REQUESTS=2` phù hợp cho trình diễn hoặc lưu lượng thấp; lưu lượng cao hơn cần các bước mở rộng đã nêu trong tài liệu (nhiều bản sao với lưu trữ dùng chung hoặc ECS Fargate/Auto Scaling).
+
+**Cơ hội kinh doanh và doanh thu:** Trang kết quả đã có khu vực liên kết cửa hàng và có thể hỗ trợ liên kết affiliate, danh sách vải được tài trợ hoặc hợp tác với nhà cung cấp khi bổ sung liên kết thực tế và tính năng theo dõi. Kiếm tiền là cơ hội trong tương lai, không phải tính năng thanh toán đã được triển khai trong phạm vi dự án hiện tại.
