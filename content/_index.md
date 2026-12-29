@@ -16,7 +16,7 @@ chapter: false
 
 &emsp; **Major:** Information Technology (IT)
 
-&emsp; **Class:** IT
+&emsp; **Class:** Computing
 
 &emsp; **Internship Company:** Amazon Web Services (AWS)
 
