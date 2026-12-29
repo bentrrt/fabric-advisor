@@ -22,4 +22,4 @@ Rà soát kết quả thực tập, tổng hợp tài liệu song ngữ và ph�
 | Thứ Năm, 31/12/2026 | Rà soát tính chính xác và nhất quán của tài liệu trước khi hoàn tất. | 31/12/2026 | 31/12/2026 | Final internship report materials |
 
 ## Kết quả đạt được trong tuần 10
-Tổng hợp nội dung nghiên cứu và tài liệu thực tập, rà soát Worklog song ngữ và phối hợp cùng nhóm chuẩn bị báo cáo cuối kỳ. Báo cáo ghi nhận quá trình nghiên cứu, học hỏi và công việc đã thực hiện, không hàm ý toàn bộ sản phẩm FabricAdvisor AI được đề xuất đã triển khai hoặc bàn giao hoàn chỉnh.
+Tổng hợp nội dung nghiên cứu và tài liệu thực tập, rà soát Worklog song ngữ và phối hợp cùng nhóm chuẩn bị báo cáo cuối kỳ. Nhóm đã triển khai thành công FabricAdvisor AI trên AWS, đánh dấu việc hoàn thành giải pháp trong phạm vi triển khai thực tế được trình bày tại phần Workshop. Những đóng góp của tôi vào kết quả chung tập trung vào việc xây dựng bản nháp hệ thống prompt AI, hoàn thiện danh sách prompt và các trường dữ liệu đầu ra, chuẩn bị dữ liệu mẫu và hỗ trợ tổng hợp tài liệu dự án.

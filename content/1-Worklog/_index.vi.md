@@ -20,6 +20,8 @@ Tôi cũng tìm hiểu dự án trích xuất ý định người dùng sử d�
 
 Trong tháng cuối, tôi tiếp tục nghiên cứu các nội dung liên quan đến prompt và xử lý dữ liệu, đồng thời phối hợp cùng các thành viên trong nhóm tổng hợp tài liệu, rà soát nội dung và hoàn thiện báo cáo thực tập.
 
+Trong giai đoạn cuối của kỳ thực tập, nhóm đã triển khai thành công dự án FabricAdvisor AI trên AWS theo phạm vi giải pháp thực tế được trình bày trong phần Workshop. Đây là kết quả của quá trình nghiên cứu, phát triển và phối hợp giữa các thành viên trong nhóm, trong đó có những đóng góp của tôi về thiết kế prompt AI, dữ liệu đầu ra có cấu trúc và chuẩn bị dữ liệu mẫu.
+
 ## Nội dung công việc theo tuần
 
 **Tuần 1:** [Làm quen với môi trường thực tập và AWS](1.1-week1/)

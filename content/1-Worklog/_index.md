@@ -20,6 +20,8 @@ I also explored a user intent extraction project using Java and a locally runnin
 
 During the final month, I continued researching prompt design and data processing while collaborating with team members to consolidate documentation, review project materials, and complete the internship report.
 
+By the final stage of the internship, the team had successfully deployed FabricAdvisor AI on AWS within the scope of the implemented solution documented in the Workshop section. This achievement reflected the collective research, development, and collaboration of team members, including my contributions to AI prompt design, structured output fields, and sample data preparation.
+
 ## Weekly Worklog
 
 **Week 1:** [Getting Familiar with the Internship and AWS](1.1-week1/)
