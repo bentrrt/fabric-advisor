@@ -10,7 +10,7 @@ pre: " <b> 1. </b> "
 
 Internship period: **03 October 2026 – 31 December 2026**.
 
-During my internship at AWS First Cloud Journey VN, I participated in AWS technology research and supported research activities for **FabricAdvisor AI – An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users**.
+During my internship in the First Cloud AI Journey (FCAJ) program at AWS, I participated in AWS technology research and supported research activities for **FabricAdvisor AI – An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users**.
 
 In the initial stage, I focused on understanding the internship environment, fundamental Cloud Computing concepts, and AWS services such as IAM, EC2, S3, and VPC. I also explored cloud networking, resource management, and practical applications of AWS.
 

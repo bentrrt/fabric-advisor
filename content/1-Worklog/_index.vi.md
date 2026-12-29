@@ -10,7 +10,7 @@ pre: " <b> 1. </b> "
 
 Thời gian thực tập: **03/10/2026 – 31/12/2026**.
 
-Trong thời gian thực tập tại AWS First Cloud Journey VN, em tham gia các hoạt động nghiên cứu công nghệ AWS và hỗ trợ nghiên cứu dự án **FabricAdvisor AI – An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users**.
+Trong thời gian thực tập thuộc chương trình First Cloud AI Journey (FCAJ) tại AWS, em tham gia các hoạt động nghiên cứu công nghệ AWS và hỗ trợ nghiên cứu dự án **FabricAdvisor AI – An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users**.
 
 Ở giai đoạn đầu, em tập trung tìm hiểu môi trường thực tập, kiến thức nền tảng về Cloud Computing và các dịch vụ AWS như IAM, EC2, S3, VPC. Em cũng nghiên cứu thêm về kết nối mạng Cloud, quản lý tài nguyên và các ứng dụng thực tế của AWS.
 
