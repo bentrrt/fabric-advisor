@@ -1,5 +1,5 @@
 ---
-title: "Sharing and Feedback"
+title: "Chia sẻ, đóng góp ý kiến"
 date: 2026-12-24
 weight: 7
 chapter: false
