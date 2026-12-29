@@ -114,6 +114,8 @@ Java Backend thực hiện các chức năng sau:
 
 AWS Systems Manager Parameter Store hỗ trợ quản lý thông tin cấu hình nhạy cảm. Amazon CloudWatch hỗ trợ giám sát hệ thống.
 
+![Sơ đồ kiến trúc hệ thống FabricAdvisor AI](../../images/fabricadvisor-architecture.png)
+
 ### 3.2. Các dịch vụ AWS được sử dụng
 
 | Dịch vụ | Vai trò |

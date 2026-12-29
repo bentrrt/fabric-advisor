@@ -114,6 +114,8 @@ The Java Backend performs the following functions:
 
 AWS Systems Manager Parameter Store supports the management of sensitive configuration information. Amazon CloudWatch supports system monitoring.
 
+![FabricAdvisor AI system architecture](../images/fabricadvisor-architecture.png)
+
 ### 3.2. AWS Services Used
 
 | Service | Role |

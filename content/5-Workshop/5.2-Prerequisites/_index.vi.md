@@ -27,6 +27,8 @@ Trước khi triển khai ứng dụng, môi trường AWS và các tài nguyên
 
 Các tài nguyên AWS trên đã được cấp phát sẵn cho triển khai Fabric Advisor. Vì vậy, phần này tập trung vào việc kiểm tra môi trường hiện có thay vì tạo trùng tài nguyên.
 
+![Sơ đồ kiến trúc triển khai FabricAdvisor AI trên AWS](../../../images/fabricadvisor-architecture.png)
+
 #### Các bước chuẩn bị
 
 - Tài khoản AWS có quyền với EC2, IAM, S3, SSM, CloudWatch, SNS và AWS Budgets

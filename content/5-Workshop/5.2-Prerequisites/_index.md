@@ -27,6 +27,8 @@ Before deploying the application, the AWS environment and required resources mus
 
 The AWS resources above have already been provisioned for the Fabric Advisor deployment. Therefore, this section focuses on verifying the existing environment rather than creating duplicate resources.
 
+![FabricAdvisor AI deployment architecture on AWS](../../images/fabricadvisor-architecture.png)
+
 #### Prerequisites
 
 - An AWS account with permissions for EC2, IAM, S3, SSM, CloudWatch, SNS and AWS Budgets
