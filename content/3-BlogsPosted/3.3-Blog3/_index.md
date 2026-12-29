@@ -16,8 +16,6 @@ pre: " <b> 3.3. </b> "
 
 **Team contribution:** I participated in researching the topic and developing the article content together with my team members. Hoàng Nguyễn, a member of our team, published the completed post on AWS Study Group.
 
-**Facebook post:** [Read the published article](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2382637115834580/?rdid=xX9qRZb0GC2zrAcl&_rdc=1&_rdr#)
-
 ## 1. Introduction
 
 Quantum computing is often associated with specialized laboratories and expensive hardware infrastructure. However, becoming familiar with this field does not necessarily require owning a quantum computer.
@@ -76,4 +74,10 @@ Several considerations should be taken into account when implementing experiment
 
 Amazon Braket provides a practical way to explore quantum computing without having to bear the initial cost of building dedicated hardware infrastructure. Starting with small circuits on simulators, understanding result distributions, and then moving to experiments on real quantum hardware can help teams establish a solid foundation while the technology continues to mature.
 
-**Reference:** [How Amazon Braket works - AWS Documentation](https://docs.aws.amazon.com/braket/latest/developerguide/braket-how-it-works.html)
+## Publication
+
+[Read the published article](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2382637115834580/?rdid=xX9qRZb0GC2zrAcl&_rdc=1&_rdr#)
+
+## Reference
+
+- [How Amazon Braket works - AWS Documentation](https://docs.aws.amazon.com/braket/latest/developerguide/braket-how-it-works.html)

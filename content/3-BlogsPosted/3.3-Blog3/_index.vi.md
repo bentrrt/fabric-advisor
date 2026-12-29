@@ -16,8 +16,6 @@ pre: " <b> 3.3. </b> "
 
 **Đóng góp của nhóm:** Em tham gia nghiên cứu chủ đề và xây dựng nội dung bài viết cùng các thành viên trong nhóm. Hoàng Nguyễn, một thành viên trong nhóm, là người đăng bài viết hoàn chỉnh lên AWS Study Group.
 
-**Bài đăng Facebook:** [Xem bài viết đã đăng](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2382637115834580/?rdid=xX9qRZb0GC2zrAcl&_rdc=1&_rdr#)
-
 ## 1. Giới thiệu
 
 Tính toán lượng tử thường được gắn với hình ảnh phòng thí nghiệm chuyên sâu và hạ tầng phần cứng có chi phí rất cao. Trong thực tế, việc làm quen với lĩnh vực này không nhất thiết đòi hỏi phải sở hữu máy tính lượng tử riêng.
@@ -76,4 +74,10 @@ Khi triển khai thử nghiệm, cần lưu ý các điểm sau:
 
 Amazon Braket mang lại lộ trình thực tế để tiếp cận điện toán lượng tử mà không phải gánh chi phí hạ tầng ban đầu. Bắt đầu với các mạch nhỏ trên simulator, tìm hiểu phân bố kết quả rồi mới thử nghiệm trên phần cứng thật sẽ giúp đội ngũ tích lũy nền tảng vững chắc trong khi công nghệ tiếp tục phát triển.
 
-**Nguồn tham khảo:** [How Amazon Braket works - AWS Documentation](https://docs.aws.amazon.com/braket/latest/developerguide/braket-how-it-works.html)
+## Bài viết đã đăng
+
+[Xem bài viết đã đăng](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2382637115834580/?rdid=xX9qRZb0GC2zrAcl&_rdc=1&_rdr#)
+
+## Tài liệu tham khảo
+
+- [How Amazon Braket works - AWS Documentation](https://docs.aws.amazon.com/braket/latest/developerguide/braket-how-it-works.html)
