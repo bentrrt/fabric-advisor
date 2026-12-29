@@ -33,10 +33,10 @@ EC2 instance cần đọc DeepSeek key từ SSM Parameter Store và gửi log/me
 
 Giữ role ở quyền tối thiểu: hai managed policy trên và quyền inline `ssm:GetParameter` mà thôi. Không tạo access key cho instance.
 
-![](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/create-iam-role.png)
+![Tạo IAM role cho EC2](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/create-iam-role.png)
 
-![](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/iam-policy.png)
+![Cấu hình chính sách quyền truy cập IAM](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/iam-policy.png)
 
-![](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/iam-role-attached.png)
+![IAM role và các quyền đã được gắn](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/iam-role-attached.png)
 
-![](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/attach-iam-role.png)
+![Gắn IAM role vào EC2 instance](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/attach-iam-role.png)

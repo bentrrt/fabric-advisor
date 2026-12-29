@@ -33,10 +33,10 @@ The EC2 instance must read the DeepSeek key from SSM Parameter Store and send lo
 
 Keep the role minimal: the two managed policies above and the inline `ssm:GetParameter` permission only. Do not create access keys for the instance.
 
-![](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/create-iam-role.png)
+![Creating an IAM role for EC2](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/create-iam-role.png)
 
-![](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/iam-policy.png)
+![IAM permissions policy configuration](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/iam-policy.png)
 
-![](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/iam-role-attached.png)
+![IAM role and attached permissions](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/iam-role-attached.png)
 
-![](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/attach-iam-role.png)
+![Attaching the IAM role to an EC2 instance](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.2-Attach-the-IAM-instance-profile/attach-iam-role.png)

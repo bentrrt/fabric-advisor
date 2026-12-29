@@ -8,7 +8,7 @@ pre: " <b> 5.7.1. </b> "
 
 Ban đầu chúng em thử dùng CloudFront phía trước triển khai, nhưng tạo distribution thất bại vì tài khoản AWS phải được xác minh trước khi thêm tài nguyên CloudFront. Chúng em chuyển sang Cloudflare Tunnel - phù hợp hơn với kiến trúc này: TLS miễn phí, không cần cổng inbound và định tuyến trực tiếp tới API tại `127.0.0.1:3000`.
 
-![](../../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudfront-error.png)
+![Lỗi khi tạo CloudFront distribution](../../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudfront-error.png)
 
 Cài `cloudflared` trên EC2:
 
@@ -28,9 +28,9 @@ sudo cloudflared service install <TUNNEL_TOKEN>
 sudo systemctl status cloudflared --no-pager
 ```
 
-![](../../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/install-cloudflared.png)
+![Cài đặt cloudflared trên EC2](../../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/install-cloudflared.png)
 
-![](../../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudflared-status.png)
+![Trạng thái dịch vụ cloudflared](../../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudflared-status.png)
 
 Trong tunnel, mở **Public Hostname → Add a public hostname**:
 
@@ -40,7 +40,7 @@ Trong tunnel, mở **Public Hostname → Add a public hostname**:
 
 Lưu route. Cloudflare tự tạo bản ghi DNS proxied `api` → `<tunnel-id>.cfargotunnel.com`.
 
-![](../../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudflare-public-hostname.png)
+![Cấu hình public hostname của Cloudflare Tunnel](../../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudflare-public-hostname.png)
 
 Kiểm tra API qua tunnel:
 

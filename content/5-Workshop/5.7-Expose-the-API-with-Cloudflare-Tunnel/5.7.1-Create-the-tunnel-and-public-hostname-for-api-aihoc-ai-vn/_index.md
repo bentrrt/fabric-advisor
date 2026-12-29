@@ -8,7 +8,7 @@ pre: " <b> 5.7.1. </b> "
 
 We first tried CloudFront in front of the deployment, but creating a distribution failed because the AWS account must be verified before adding CloudFront resources. We switched to Cloudflare Tunnel, which fits this architecture better: free TLS, no inbound ports, and direct routing to the API on `127.0.0.1:3000`.
 
-![](../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudfront-error.png)
+![CloudFront distribution creation error](../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudfront-error.png)
 
 Install `cloudflared` on EC2:
 
@@ -28,9 +28,9 @@ sudo cloudflared service install <TUNNEL_TOKEN>
 sudo systemctl status cloudflared --no-pager
 ```
 
-![](../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/install-cloudflared.png)
+![Installing cloudflared on EC2](../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/install-cloudflared.png)
 
-![](../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudflared-status.png)
+![Cloudflared service status](../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudflared-status.png)
 
 In the tunnel, open **Public Hostname → Add a public hostname**:
 
@@ -40,7 +40,7 @@ In the tunnel, open **Public Hostname → Add a public hostname**:
 
 Save the route. Cloudflare automatically creates the proxied DNS record `api` → `<tunnel-id>.cfargotunnel.com`.
 
-![](../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudflare-public-hostname.png)
+![Cloudflare Tunnel public hostname configuration](../../../images/5-Workshop/5.7-Expose-the-API-with-Cloudflare-Tunnel/5.7.1-Create-the-tunnel-and-public-hostname-for-api-aihoc-ai-vn/cloudflare-public-hostname.png)
 
 Verify the API through the tunnel:
 

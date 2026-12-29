@@ -17,9 +17,9 @@ pre: " <b> 5.3.1. </b> "
 7. **Storage**: 8 GB gp3 is sufficient.
 8. Launch the instance and wait for **Instance state = Running** and **Status check = 3/3 passed**.
 
-![](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.1-Launch-EC2-and-configure-the-security-group/launch-instance.png)
+![EC2 instance launch screen](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.1-Launch-EC2-and-configure-the-security-group/launch-instance.png)
 
-![](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.1-Launch-EC2-and-configure-the-security-group/instances-created.png)
+![EC2 instances after launch](../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.1-Launch-EC2-and-configure-the-security-group/instances-created.png)
 
 Note the **Instance ID** and **Public IPv4 address**. Connect from your local machine to confirm SSH access:
 

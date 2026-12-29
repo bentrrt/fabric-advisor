@@ -52,4 +52,4 @@ curl -sS http://127.0.0.1:3000/api/health
 
 Expected: the service is `active (running)`, Node listens on `127.0.0.1:3000`, and `/api/health` returns JSON with `"provider":"deepseek"` and `"deepseekKeySet":true`. `SERVE_STATIC=off` means EC2 serves only the API; the UI is on S3.
 
-![](../../../images/5-Workshop/5.4-Build-and-deploy-the-API/5.4.3-Automate-startup-with-a-systemd-service/systemd-service-status.png)
+![Fabric Advisor systemd service status](../../../images/5-Workshop/5.4-Build-and-deploy-the-API/5.4.3-Automate-startup-with-a-systemd-service/systemd-service-status.png)

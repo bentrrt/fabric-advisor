@@ -32,6 +32,6 @@ curl -s https://api.deepseek.com/user/balance \
 
 Kết quả mong đợi: độ dài key khác 0 và JSON có `"is_available":true`. Tránh để lộ giá trị key thật trong ảnh chụp màn hình hoặc báo cáo; ảnh Parameter Store bên dưới đã che giá trị.
 
-![](../../../images/5-Workshop/5.5-Store-the-API-key-in-SSM-Parameter-Store/parameter-store.png)
+![Cấu hình API key trong SSM Parameter Store](../../../images/5-Workshop/5.5-Store-the-API-key-in-SSM-Parameter-Store/parameter-store.png)
 
-![](../../../images/5-Workshop/5.5-Store-the-API-key-in-SSM-Parameter-Store/verify-api-key.png)
+![Kết quả kiểm tra cấu hình API key](../../../images/5-Workshop/5.5-Store-the-API-key-in-SSM-Parameter-Store/verify-api-key.png)

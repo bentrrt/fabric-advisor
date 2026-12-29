@@ -57,13 +57,13 @@ aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol email \
 
 Open the confirmation email and click **Confirm subscription**:
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/sns-subscription-confirmed.png)
+![Amazon SNS subscription confirmation](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/sns-subscription-confirmed.png)
 
 Create four CloudWatch alarms: EC2 status check, CPU > 80%, memory > 85% and root disk > 80%. You can create them in the console (CloudWatch → Alarms → Create alarm) using the metric and condition screens below, or with the CLI commands that follow.
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarm-select-metric.png)
+![CloudWatch alarm metric selection](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarm-select-metric.png)
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarm-conditions.png)
+![CloudWatch alarm conditions and thresholds](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarm-conditions.png)
 
 ```bash
 REGION=ap-southeast-2
@@ -110,13 +110,13 @@ aws cloudwatch describe-alarms --region ap-southeast-2 \
   --query 'MetricAlarms[].{Name:AlarmName,State:StateValue,Metric:MetricName}'
 ```
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarms-created.png)
+![Configured CloudWatch alarms](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarms-created.png)
 
 Open **Billing and Cost Management → Budgets**, select **My Monthly Cost Budget**, and edit the alerts. Notifications are configured at actual > 50%, 85% and 100%, and forecasted > 100%, with your SNS topic or email as the subscriber. The budget monitors gross usage; account credits may mask charges in the console.
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/budgets-panel.png)
+![AWS Budgets dashboard](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/budgets-panel.png)
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/budget-notifications.png)
+![AWS Budgets notification configuration](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/budget-notifications.png)
 
 Send a test notification to confirm delivery:
 
@@ -128,7 +128,7 @@ aws sns publish \
   --region ap-southeast-2
 ```
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alert-email.png)
+![Amazon SNS alert notification email](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alert-email.png)
 
 Cost notes:
 

@@ -37,8 +37,8 @@ Expected results:
 
 Open `https://fabric-advisor.aihoc.ai.vn` in a browser, enter a Vietnamese request such as “Mình muốn mua vải để may áo đi làm mùa hè, mặc thoáng mát, giá dưới 200 nghìn”, and click **Find fabrics**.
 
-![](../../images/5-Workshop/5.9-Verify-the-deployment-end-to-end/verify-input.png)
+![Vietnamese fabric request entered into FabricAdvisor AI](../../images/5-Workshop/5.9-Verify-the-deployment-end-to-end/verify-input.png)
 
 The result panel should show the pattern/fabric matches, scores, prices, shop links, and the AI analysis paragraph.
 
-![](../../images/5-Workshop/5.9-Verify-the-deployment-end-to-end/verify-results.png)
+![FabricAdvisor AI fabric recommendation results](../../images/5-Workshop/5.9-Verify-the-deployment-end-to-end/verify-results.png)

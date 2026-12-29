@@ -52,4 +52,4 @@ curl -sS http://127.0.0.1:3000/api/health
 
 Kết quả mong đợi: service `active (running)`, Node lắng nghe trên `127.0.0.1:3000`, và `/api/health` trả JSON có `"provider":"deepseek"` và `"deepseekKeySet":true`. `SERVE_STATIC=off` nghĩa là EC2 chỉ phục vụ API; giao diện nằm trên S3.
 
-![](../../../../images/5-Workshop/5.4-Build-and-deploy-the-API/5.4.3-Automate-startup-with-a-systemd-service/systemd-service-status.png)
+![Trạng thái systemd service của Fabric Advisor](../../../../images/5-Workshop/5.4-Build-and-deploy-the-API/5.4.3-Automate-startup-with-a-systemd-service/systemd-service-status.png)

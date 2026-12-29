@@ -17,9 +17,9 @@ pre: " <b> 5.3.1. </b> "
 7. **Storage**: 8 GB gp3 là đủ.
 8. Launch instance và chờ **Instance state = Running**, **Status check = 3/3 passed**.
 
-![](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.1-Launch-EC2-and-configure-the-security-group/launch-instance.png)
+![Màn hình khởi chạy EC2 instance](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.1-Launch-EC2-and-configure-the-security-group/launch-instance.png)
 
-![](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.1-Launch-EC2-and-configure-the-security-group/instances-created.png)
+![Danh sách EC2 instance sau khi khởi chạy](../../../../images/5-Workshop/5.3-Create-the-EC2-instance/5.3.1-Launch-EC2-and-configure-the-security-group/instances-created.png)
 
 Ghi lại **Instance ID** và **Public IPv4 address**. Kết nối từ máy local để kiểm tra SSH:
 

@@ -37,8 +37,8 @@ Kết quả mong đợi:
 
 Mở `https://fabric-advisor.aihoc.ai.vn` trên trình duyệt, nhập câu tiếng Việt như “Mình muốn mua vải để may áo đi làm mùa hè, mặc thoáng mát, giá dưới 200 nghìn”, và nhấn **Find fabrics**.
 
-![](../../../images/5-Workshop/5.9-Verify-the-deployment-end-to-end/verify-input.png)
+![Nhập yêu cầu tìm vải bằng tiếng Việt vào FabricAdvisor AI](../../../images/5-Workshop/5.9-Verify-the-deployment-end-to-end/verify-input.png)
 
 Panel kết quả sẽ hiển thị các gợi ý vải/pattern, điểm số, giá, link mua hàng và đoạn phân tích AI.
 
-![](../../../images/5-Workshop/5.9-Verify-the-deployment-end-to-end/verify-results.png)
+![Kết quả đề xuất vải của FabricAdvisor AI](../../../images/5-Workshop/5.9-Verify-the-deployment-end-to-end/verify-results.png)

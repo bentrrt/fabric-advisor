@@ -32,6 +32,6 @@ curl -s https://api.deepseek.com/user/balance \
 
 Expected: a non-zero key length and JSON with `"is_available":true`. Avoid showing the real key value in screenshots or your report; the Parameter Store screenshot below masks it.
 
-![](../../images/5-Workshop/5.5-Store-the-API-key-in-SSM-Parameter-Store/parameter-store.png)
+![API key configuration in SSM Parameter Store](../../images/5-Workshop/5.5-Store-the-API-key-in-SSM-Parameter-Store/parameter-store.png)
 
-![](../../images/5-Workshop/5.5-Store-the-API-key-in-SSM-Parameter-Store/verify-api-key.png)
+![API key verification output](../../images/5-Workshop/5.5-Store-the-API-key-in-SSM-Parameter-Store/verify-api-key.png)

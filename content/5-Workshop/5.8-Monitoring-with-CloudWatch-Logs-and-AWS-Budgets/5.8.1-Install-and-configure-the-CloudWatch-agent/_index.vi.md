@@ -16,9 +16,9 @@ sudo apt install -y amazon-cloudwatch-agent
 
 Bạn cũng có thể cài và cấu hình agent từ CloudWatch console (**CloudWatch → Getting Started → CloudWatch Agent → Install and configure agent**), chọn instance và cho phép gắn `CloudWatchAgentServerPolicy`.
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-agent.png)
+![Màn hình cài đặt Amazon CloudWatch agent](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-agent.png)
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-agent-setup.png)
+![Thiết lập và cấu hình CloudWatch agent](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-agent-setup.png)
 
 Tạo file `/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json`:
 
@@ -87,4 +87,4 @@ aws cloudwatch list-metrics --namespace FabricAdvisor --region ap-southeast-2
 
 Agent tự tạo log group `/fabric-advisor/app` khi có event đầu tiên và áp dụng retention 14 ngày. Bộ thu `journald` bắt đầu từ thời điểm hiện tại, nên nếu chưa thấy log hãy restart `fabric-advisor` (`sudo systemctl restart fabric-advisor`). Metric cần khoảng một phút để xuất hiện.
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-log-group.png)
+![CloudWatch log group của Fabric Advisor](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-log-group.png)

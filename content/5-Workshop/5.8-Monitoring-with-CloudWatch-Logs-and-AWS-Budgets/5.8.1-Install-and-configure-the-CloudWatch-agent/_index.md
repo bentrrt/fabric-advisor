@@ -16,9 +16,9 @@ sudo apt install -y amazon-cloudwatch-agent
 
 You can also install and configure the agent from the CloudWatch console (**CloudWatch → Getting Started → CloudWatch Agent → Install and configure agent**), selecting the instance and allowing it to attach `CloudWatchAgentServerPolicy`.
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-agent.png)
+![Amazon CloudWatch agent installation screen](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-agent.png)
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-agent-setup.png)
+![CloudWatch agent setup and configuration](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-agent-setup.png)
 
 Create `/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json`:
 
@@ -87,4 +87,4 @@ aws cloudwatch list-metrics --namespace FabricAdvisor --region ap-southeast-2
 
 The agent creates `/fabric-advisor/app` automatically on the first pushed event and applies 14-day retention. The `journald` collector starts from the current time, so restart `fabric-advisor` if no events appear yet (`sudo systemctl restart fabric-advisor`). Metrics take about one minute to appear.
 
-![](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-log-group.png)
+![CloudWatch log group for Fabric Advisor](../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.1-Install-and-configure-the-CloudWatch-agent/cloudwatch-log-group.png)

@@ -57,13 +57,13 @@ aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol email \
 
 Mở email xác nhận và nhấn **Confirm subscription**:
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/sns-subscription-confirmed.png)
+![Xác nhận đăng ký nhận thông báo Amazon SNS](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/sns-subscription-confirmed.png)
 
 Tạo bốn CloudWatch alarm: kiểm tra trạng thái EC2, CPU > 80%, bộ nhớ > 85% và ổ đĩa root > 80%. Có thể tạo trên console (CloudWatch → Alarms → Create alarm) theo các màn hình metric và điều kiện bên dưới, hoặc dùng lệnh CLI sau.
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarm-select-metric.png)
+![Chọn metric cho cảnh báo CloudWatch](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarm-select-metric.png)
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarm-conditions.png)
+![Cấu hình điều kiện và ngưỡng cảnh báo CloudWatch](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarm-conditions.png)
 
 ```bash
 REGION=ap-southeast-2
@@ -110,13 +110,13 @@ aws cloudwatch describe-alarms --region ap-southeast-2 \
   --query 'MetricAlarms[].{Name:AlarmName,State:StateValue,Metric:MetricName}'
 ```
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarms-created.png)
+![Danh sách cảnh báo CloudWatch đã cấu hình](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alarms-created.png)
 
 Mở **Billing and Cost Management → Budgets**, chọn **My Monthly Cost Budget**, và chỉnh sửa cảnh báo. Các thông báo được cấu hình ở mức thực tế > 50%, 85%, 100% và dự báo > 100%, với subscriber là SNS topic hoặc email của bạn. Budget theo dõi mức dùng gộp; credit tài khoản có thể che khoản phí trên console.
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/budgets-panel.png)
+![Giao diện quản lý ngân sách AWS Budgets](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/budgets-panel.png)
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/budget-notifications.png)
+![Cấu hình thông báo ngân sách AWS Budgets](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/budget-notifications.png)
 
 Gửi thông báo test để xác nhận nhận được mail:
 
@@ -128,7 +128,7 @@ aws sns publish \
   --region ap-southeast-2
 ```
 
-![](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alert-email.png)
+![Email thông báo cảnh báo từ Amazon SNS](../../../../images/5-Workshop/5.8-Monitoring-with-CloudWatch-Logs-and-AWS-Budgets/5.8.2-Create-SNS-alarms-and-budget-notifications/alert-email.png)
 
 Lưu ý chi phí:
 
