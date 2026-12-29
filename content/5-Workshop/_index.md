@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
+# Deploying FabricAdvisor AI on AWS
+
 #### Overview
 
 **Fabric Advisor** is an AI-powered fabric recommendation assistant. Users describe the fabric they need in Vietnamese - for example, “Tìm vải may áo sơ mi mùa hè, giá dưới 200k” - and the application extracts the intent, searches the fabric catalogue, ranks matching fabrics, and explains the best choices.

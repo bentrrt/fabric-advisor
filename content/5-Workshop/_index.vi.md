@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
+# Triển khai FabricAdvisor AI trên AWS
+
 #### Tổng quan
 
 **Fabric Advisor** là trợ lý AI gợi ý vải. Người dùng mô tả loại vải cần tìm bằng tiếng Việt - ví dụ: “Tìm vải may áo sơ mi mùa hè, giá dưới 200k” - ứng dụng sẽ trích xuất ý định, tìm kiếm trong danh mục vải, xếp hạng các loại vải phù hợp và giải thích lựa chọn tốt nhất.
