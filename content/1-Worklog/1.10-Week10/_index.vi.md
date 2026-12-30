@@ -1,25 +1,27 @@
 ---
 title: "Worklog Tuần 10"
-date: 2026-12-23
+date: 2026-12-10
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
 ## Mục tiêu tuần 10
-Rà soát kết quả thực tập, tổng hợp tài liệu song ngữ và phối hợp cùng nhóm hoàn thiện nội dung báo cáo cuối kỳ.
+Thiết lập cảnh báo, alarm và logging trên AWS để giám sát, quan sát hệ thống, đồng thời tham gia workshop Cloud Mastery x FCAJ CloudOps.
 
 ## Công việc cần thực hiện trong tuần
 
 | Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 |---|---|---|---|---|
-| Thứ Tư, 23/12/2026 | Tiếp tục rà soát kết quả nghiên cứu và ghi chú kỹ thuật liên quan đến FabricAdvisor AI. | 23/12/2026 | 23/12/2026 | FabricAdvisor AI project documentation |
-| Thứ Năm, 24/12/2026 | Phối hợp với các thành viên trong nhóm tổng hợp tài liệu dự án và tóm tắt hoạt động thực tập. | 24/12/2026 | 24/12/2026 | Team report materials |
-| Thứ Sáu, 25/12/2026 | Rà soát sự khác biệt giữa tài liệu đã chuẩn bị, kết quả chạy thử cục bộ, vấn đề chưa giải quyết và định hướng công việc tiếp theo. *(Làm việc tại nhà)* | 25/12/2026 | 25/12/2026 | Project review notes |
-| Thứ Hai, 28/12/2026 | Sắp xếp Worklog và các nội dung hỗ trợ trên website Hugo bằng tiếng Việt và tiếng Anh. | 28/12/2026 | 28/12/2026 | FCJ internship report website |
-| Thứ Ba, 29/12/2026 | Kiểm tra cấu trúc báo cáo, mốc thời gian từng tuần, mô tả dự án và tính nhất quán với hai báo cáo tháng đầu. | 29/12/2026 | 29/12/2026 | Monthly internship reports and Worklog |
-| Thứ Tư, 30/12/2026 | Phối hợp cùng nhóm chuẩn bị và hoàn thiện tài liệu báo cáo thực tập. | 30/12/2026 | 30/12/2026 | Final internship report materials |
-| Thứ Năm, 31/12/2026 | Rà soát tính chính xác và nhất quán của tài liệu trước khi hoàn tất. | 31/12/2026 | 31/12/2026 | Final internship report materials |
+| Thứ Năm, 10/12/2026 | Rà soát khái niệm giám sát và quan sát trên AWS cho ứng dụng. | 10/12/2026 | 10/12/2026 | [Tài liệu Amazon CloudWatch](https://docs.aws.amazon.com/cloudwatch/) và ghi chú làm việc nhóm |
+| Thứ Sáu, 11/12/2026 | Thiết lập logging cho ứng dụng và rà soát log để xử lý sự cố. | 11/12/2026 | 11/12/2026 | [Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html) và repository dự án |
+| Thứ Bảy, 12/12/2026 | Tham gia workshop Cloud Mastery x FCAJ CloudOps. | 12/12/2026 | 12/12/2026 | Ghi chú workshop, slide sự kiện và blog AWS Study Group |
+| Thứ Hai, 14/12/2026 | Cấu hình cảnh báo và alarm trên AWS để giám sát ứng dụng. | 14/12/2026 | 14/12/2026 | [Amazon CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html) và ghi chú dự án |
+| Thứ Ba, 15/12/2026 | Rà soát ngưỡng cảnh báo và cấu hình logging để phát hiện sự cố sớm. | 15/12/2026 | 15/12/2026 | Ghi chú giám sát dự án và ghi chú làm việc nhóm |
+| Thứ Tư, 16/12/2026 | Kiểm tra thiết lập cảnh báo, alarm và logging, đồng thời ghi lại ghi chú vận hành. | 16/12/2026 | 16/12/2026 | Tài liệu dự án, ghi chú họp nhóm và blog AWS Study Group |
 
 ## Kết quả đạt được trong tuần 10
-Tổng hợp nội dung nghiên cứu và tài liệu thực tập, rà soát Worklog song ngữ và phối hợp cùng nhóm chuẩn bị báo cáo cuối kỳ. Nhóm đã triển khai thành công FabricAdvisor AI trên AWS, đánh dấu việc hoàn thành giải pháp trong phạm vi triển khai thực tế được trình bày tại phần Workshop. Những đóng góp của em vào kết quả chung tập trung vào việc xây dựng bản nháp hệ thống prompt AI, hoàn thiện danh sách prompt và các trường dữ liệu đầu ra, chuẩn bị dữ liệu mẫu và hỗ trợ tổng hợp tài liệu dự án.
+Thiết lập cảnh báo, alarm và logging trên AWS cho ứng dụng. Học về giám sát và quan sát trên AWS, cách phát hiện sự cố sớm và xử lý từ log. Đồng thời tham gia workshop Cloud Mastery x FCAJ CloudOps vào ngày 12/12/2026.
+
+## Điểm cần cải thiện
+Không ghi nhận điểm yếu đáng kể trong tuần này.

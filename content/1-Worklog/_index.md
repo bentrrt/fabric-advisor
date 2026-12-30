@@ -40,6 +40,10 @@ By the final stage of the internship, the team had successfully deployed FabricA
 
 **Week 8:** [Checking Repository Alignment with the Project Proposal](1.8-week8/)
 
-**Week 9:** [Consolidating Project Research and Reviewing Documentation](1.9-week9/)
+**Week 9:** [Wiring Cloudflare to Deploy the Project Website](1.9-week9/)
 
-**Week 10:** [Final Documentation and Internship Report Completion](1.10-week10/)
+**Week 10:** [Setting Up AWS Alerts, Alarms, and Logging](1.10-week10/)
+
+**Week 11:** [Setting Up an S3 Bucket and Application Parameters](1.11-week11/)
+
+**Week 12:** [Handling API Secrets Securely and Verifying the Setup](1.12-week12/)

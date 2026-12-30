@@ -40,6 +40,10 @@ Trong giai đoạn cuối của kỳ thực tập, nhóm đã triển khai thàn
 
 **Tuần 8:** [Rà soát mức độ khớp giữa repository và đề xuất dự án](1.8-week8/)
 
-**Tuần 9:** [Tổng hợp nghiên cứu dự án và rà soát tài liệu](1.9-week9/)
+**Tuần 9:** [Kết nối Cloudflare để triển khai website dự án](1.9-week9/)
 
-**Tuần 10:** [Hoàn thiện tài liệu và báo cáo thực tập](1.10-week10/)
+**Tuần 10:** [Thiết lập cảnh báo, alarm và logging trên AWS](1.10-week10/)
+
+**Tuần 11:** [Thiết lập S3 bucket và tham số cho ứng dụng](1.11-week11/)
+
+**Tuần 12:** [Xử lý API secret an toàn và kiểm tra toàn bộ thiết lập](1.12-week12/)
