@@ -18,7 +18,7 @@ During my internship, I participated in three events related to AWS Cloud, Artif
 
 &emsp;**Role:** Attendee
 
-&emsp;**Main Activities:** Participated in discussions and knowledge-sharing sessions about AWS Cloud and Artificial Intelligence, including practical applications of cloud technologies, Voice AI, Amazon Bedrock AgentCore, AWS Resource Access Manager, Cloud Security, and AI Agents.
+&emsp;**Main Activities:** Participated in the meetup regarding the Vietnamese voice-AI contact center on AWS presented by Anh Kiệt Trần (Revve AI), along with knowledge-sharing sessions on AWS Resource Access Manager, Cloud Security, Amazon Bedrock AgentCore, and AI Agents.
 
 &emsp;**Outcomes:** Gained practical insights into AWS Cloud and AI technologies, improved my understanding of their real-world applications, and learned about emerging approaches to building AI-powered solutions.
 
@@ -55,11 +55,3 @@ During my internship, I participated in three events related to AWS Cloud, Artif
 &emsp;**Outcomes:** Improved my understanding of enterprise CloudOps, secure deployment, automation, system reliability, AWS networking, and future improvement opportunities for FabricAdvisor AI.
 
 These three events provided valuable opportunities to strengthen my technical knowledge, improve my understanding of industry practices, and develop professional skills. The knowledge and experiences gained from these activities will support my ongoing internship work and future career development.
-
----
-
-### Post-shift Office Cleaning
-
-![Post-shift office cleaning on 16/10/2026](../images/post-shift-cleaning16-10.jpg)
-
-![Post-shift office cleaning on 23/10/2026](../images/post-shift-cleaning23-10.jpg)

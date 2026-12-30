@@ -18,7 +18,7 @@ Trong quá trình thực tập, em đã tham gia ba sự kiện liên quan đế
 
 &emsp;**Vai trò:** Người tham dự
 
-&emsp;**Nội dung và hoạt động chính:** Tham gia các buổi chia sẻ và trao đổi kiến thức về AWS Cloud và Trí tuệ nhân tạo, bao gồm các ứng dụng thực tiễn của công nghệ đám mây, Voice AI, Amazon Bedrock AgentCore, AWS Resource Access Manager, Cloud Security và AI Agents.
+&emsp;**Nội dung và hoạt động chính:** Tham gia buổi meet-up về tổng đài Voice AI tiếng Việt trên AWS do Anh Kiệt Trần (Revve AI) trình bày, cùng các phiên chia sẻ về AWS Resource Access Manager, Cloud Security, Amazon Bedrock AgentCore và AI Agents.
 
 &emsp;**Kết quả đạt được:** Tiếp thu thêm kiến thức thực tiễn về AWS Cloud và các công nghệ AI, hiểu rõ hơn về khả năng ứng dụng của những công nghệ này trong thực tế, đồng thời tìm hiểu các phương pháp mới trong việc xây dựng giải pháp ứng dụng trí tuệ nhân tạo.
 
@@ -55,11 +55,3 @@ Trong quá trình thực tập, em đã tham gia ba sự kiện liên quan đế
 &emsp;**Kết quả đạt được:** Nâng cao hiểu biết về CloudOps trong doanh nghiệp, triển khai an toàn, tự động hóa, độ tin cậy của hệ thống, mạng AWS và các hướng cải tiến FabricAdvisor AI trong tương lai.
 
 Ba sự kiện trên đã mang đến cho em nhiều cơ hội quý báu để củng cố kiến thức chuyên môn, tìm hiểu thực tiễn ngành công nghệ và phát triển các kỹ năng nghề nghiệp. Những kiến thức và trải nghiệm tích lũy được sẽ hỗ trợ em trong quá trình thực tập hiện tại cũng như định hướng phát triển sự nghiệp trong tương lai.
-
----
-
-### Dọn dẹp văn phòng sau ca làm việc
-
-![Dọn dẹp văn phòng ngày 16/10/2026](../images/post-shift-cleaning16-10.jpg)
-
-![Dọn dẹp văn phòng ngày 23/10/2026](../images/post-shift-cleaning23-10.jpg)
