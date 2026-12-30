@@ -13,10 +13,10 @@ home = [ "HTML", "RSS", "JSON"]
 [params]
   # Change default color scheme with a variant one. Can be "red", "blue", "green".
   themeVariant = "workshop"
-  # Git hub repo link
-  editURL = ""
+  # GitHub repo link
+  editURL = "https://github.com/bentrrt/fabric-advisor/edit/main/content/"
   description = ""
-  author = "thienlh@thienlu.com"
+  author = "giabao100705@gmail.com"
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false
