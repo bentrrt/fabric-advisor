@@ -6,62 +6,38 @@ chapter: false
 pre: "<b> 4.2. </b>"
 ---
 
-# Event Report: The Software Factory – What Will Future Engineers Do When AI Writes Code for You?
+# Summary Report: The Software Factory - What Will Future Engineers Do When AI Writes Code for You?
 
-### Event Objectives
+**Date:** December 19, 2026
 
-The event aimed to help technology students understand how the software development industry is evolving in the age of AI Agents. Through professional discussions, participants could explore how AI is transforming software engineering workflows and identify the essential skills engineers need to develop to adapt to these changes.
+**Organizers:** Durrow Jones and First Cloud AI Journey (FCAJ)
 
-### Organizers and Speakers
+**Role:** Attendee
 
-- **Durrow Jones**
-- **First Cloud AI Journey (FCAJ)**
+## Event Overview
+The Software Factory event explored how AI agents are changing software engineering and what skills future engineers need to remain effective.
 
-### Key Highlights
+## Highlight 1: The Software Factory Model
+The session described the shift from AI-assisted coding to Agentic Development, Software Factory, and Dark Factory. It explained how AI agents, orchestration, verification, and human oversight can work together as an integrated software development system.
 
-**1. The Software Factory Model**
+## Highlight 2: Three Essential Skills for Future Engineers
+The event emphasized three core capabilities:
+- **Systems Thinking:** Understanding relationships between components and how the whole system operates.
+- **Engineering Judgement:** Evaluating technical solutions and making sound engineering decisions.
+- **System Ownership:** Taking responsibility for software quality, reliability, and outcomes.
 
-Explore the evolution of software development from AI-assisted coding to Agentic Development, Software Factory, and Dark Factory. The discussion focused on how AI Agents, orchestration processes, verification, and human involvement can work together as an integrated software development system.
-
-**2. Three Essential Skills for Next-Generation Engineers**
-
-The event highlighted three core capabilities that software engineers should develop as AI takes on more programming tasks:
-
-- **Systems Thinking:** Understanding the relationships between different components and how an entire system operates.
-- **Engineering Judgement:** Evaluating technical solutions and making appropriate engineering decisions.
-- **System Ownership:** Taking responsibility for software quality, reliability, and overall outcomes.
-
-**3. Practical Perspectives on AI in Software Development**
-
-The program referenced industry practices and lessons from technology organizations such as Stripe, Shopify, and OpenAI, alongside professional insights from Anthropic and The Pragmatic Engineer. These perspectives provided a practical view of AI adoption in engineering rather than simply following technology hype.
-
-**4. Q&A and Community Networking**
-
-The event included a Q&A session with the mystery speaker and networking activities, offering opportunities to discuss the future of software engineering and connect with people interested in technology and AI.
-
-### Key Takeaways
-
-- Gained a better understanding of the transition from AI-assisted programming to AI Agent-driven software development.
-- Recognized that coding ability is no longer the only factor determining the value of a software engineer.
-- Understood the importance of systems thinking, engineering judgement, and system ownership.
-- Gained additional perspectives on how leading technology organizations approach AI adoption in software engineering.
-- Recognized the importance of continuous learning and adapting to technological changes.
-
-### Applying to Work
-
-The knowledge gained from this event can be applied to IT studies and internship activities, particularly when working with AI-powered programming tools.
-
-Instead of focusing only on using AI to generate source code, engineers should develop the ability to analyze requirements, design architectures, verify outputs, and evaluate software quality. These skills are essential for working effectively in an increasingly AI-driven software development environment.
-
-### Event Experience
-
-The event provided valuable perspectives on the future of software engineering as AI continues to transform the way engineers work. The Software Factory concept helped illustrate the evolving role of humans in software development as AI becomes capable of handling more programming tasks.
-
-In addition to technical knowledge, the Q&A and networking activities offered opportunities to exchange ideas and connect with the technology community.
+## Key Takeaways
+- Software engineering is moving from AI-assisted coding toward AI agent-driven development.
+- Writing code is no longer the only measure of an engineer's value.
+- Systems thinking, engineering judgement, and system ownership are increasingly important.
+- Practical industry examples from Stripe, Shopify, OpenAI, Anthropic, and The Pragmatic Engineer showed how organizations approach AI adoption.
 
 ### Some Event Photos
+
 ![The Software Factory Event](../../images/event3-2.jpg)
+
 ![The Software Factory Event](../../images/event3-3.jpg)
+
 ![The Software Factory Event](../../images/event3-1.jpg)
 
-> The event provided a broader perspective on the role of software engineers in the AI era, where critical thinking, engineering judgement, and system ownership are becoming increasingly important.
+> The event provided a broader perspective on how AI is changing software engineering and the importance of critical thinking, engineering judgement, and system ownership.
