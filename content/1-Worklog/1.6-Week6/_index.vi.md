@@ -13,10 +13,10 @@ Xây dựng đề xuất dự án cho ứng dụng AI hỗ trợ hướng dẫn 
 
 | Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 |---|---|---|---|---|
-| Thứ Ba, 17/11/2026 | Xác định vấn đề cho ứng dụng AI hỗ trợ hướng dẫn thêu. | 17/11/2026 | 17/11/2026 | Bản nháp đề xuất dự án và ghi chú làm việc nhóm |
-| Thứ Tư, 18/11/2026 | Xác định người dùng mục tiêu gồm người mới bắt đầu, người yêu thích tự làm và nhà sản xuất quy mô nhỏ. | 18/11/2026 | 18/11/2026 | Bản nháp đề xuất dự án và ghi chú làm việc nhóm |
-| Thứ Năm, 19/11/2026 | Phác thảo giải pháp đề xuất cho ứng dụng AI hỗ trợ hướng dẫn thêu. | 19/11/2026 | 19/11/2026 | Bản nháp đề xuất dự án và blog AWS Study Group |
-| Thứ Sáu, 20/11/2026 | Cấu trúc đề xuất dự án ban đầu và ghi lại các phần chính. | 20/11/2026 | 20/11/2026 | Bản nháp đề xuất dự án, ghi chú họp nhóm và blog AWS Study Group |
+| Thứ Ba | Xác định vấn đề cho ứng dụng AI hỗ trợ hướng dẫn thêu. | 17/11/2026 | 17/11/2026 | Bản nháp đề xuất dự án và ghi chú làm việc nhóm |
+| Thứ Tư | Xác định người dùng mục tiêu gồm người mới bắt đầu, người yêu thích tự làm và nhà sản xuất quy mô nhỏ. | 18/11/2026 | 18/11/2026 | Bản nháp đề xuất dự án và ghi chú làm việc nhóm |
+| Thứ Năm | Phác thảo giải pháp đề xuất cho ứng dụng AI hỗ trợ hướng dẫn thêu. | 19/11/2026 | 19/11/2026 | Bản nháp đề xuất dự án và blog AWS Study Group |
+| Thứ Sáu | Cấu trúc đề xuất dự án ban đầu và ghi lại các phần chính. | 20/11/2026 | 20/11/2026 | Bản nháp đề xuất dự án, ghi chú họp nhóm và blog AWS Study Group |
 
 ## Kết quả đạt được trong tuần 6
 Xây dựng đề xuất dự án cho ứng dụng AI hỗ trợ hướng dẫn thêu gồm vấn đề, người dùng mục tiêu và giải pháp đề xuất. Thực hành cấu trúc đề xuất dự án, xác định vấn đề và người dùng mục tiêu.
