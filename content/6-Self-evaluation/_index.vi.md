@@ -6,13 +6,9 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong thời gian thực tập tại **Amazon Web Services (AWS)** từ ngày **03/10/2026 đến ngày 31/12/2026**, em đã có cơ hội phát triển kiến thức chuyên môn, nâng cao kỹ năng kỹ thuật và tích lũy kinh nghiệm thực tế trong môi trường làm việc chuyên nghiệp.
+Trong thời gian thực tập tại **Amazon Web Services (AWS)** từ **03/10/2026 đến 31/12/2026**, em đã phát triển kiến thức kỹ thuật và tích lũy kinh nghiệm thực tế trong môi trường làm việc chuyên nghiệp. Em tham gia các hoạt động học tập, workshop và công việc dự án về AWS Cloud và AI, qua đó cải thiện khả năng tự học, phối hợp với đồng nghiệp và làm quen với quy trình làm việc chuyên nghiệp.
 
-Trong quá trình này, em đã tham gia các hoạt động học tập, workshop công nghệ và những công việc liên quan đến dự án về AWS Cloud và Trí tuệ nhân tạo (AI). Những trải nghiệm này giúp em hiểu rõ hơn về các công nghệ hiện đại, cải thiện khả năng làm việc độc lập cũng như phối hợp với người khác, đồng thời làm quen hơn với quy trình làm việc chuyên nghiệp.
-
-Về thái độ làm việc, em luôn cố gắng thể hiện tinh thần trách nhiệm, tính kỷ luật và sự chủ động trong học tập. Bên cạnh đó, em cũng nỗ lực cải thiện khả năng giao tiếp, phối hợp với mọi người và hoàn thành các nhiệm vụ được giao với chất lượng tốt nhất.
-
-Để đánh giá khách quan quá trình thực tập của bản thân, em tự đánh giá dựa trên các tiêu chí sau:
+Em luôn cố gắng thể hiện tinh thần trách nhiệm, tính kỷ luật và sự chủ động, đồng thời cải thiện giao tiếp và hoàn thành nhiệm vụ được giao. Bảng dưới đây là kết quả tự đánh giá của em.
 
 | STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
 | --- | --- | --- | :---: | :---: | :---: |
@@ -31,11 +27,9 @@ Về thái độ làm việc, em luôn cố gắng thể hiện tinh thần trá
 
 ### Những điểm cần cải thiện
 
-Bên cạnh những kết quả tích cực đã đạt được, em nhận thấy bản thân vẫn còn một số khía cạnh cần tiếp tục cải thiện:
+* **Kiến thức chuyên môn và kỹ năng kỹ thuật:** Tiếp tục củng cố kiến thức AWS Cloud, AI và lập trình thông qua học tập và thực hành.
+* **Kỹ năng giao tiếp:** Trình bày ý tưởng kỹ thuật rõ ràng hơn và báo cáo công việc hiệu quả hơn.
+* **Kỹ năng giải quyết vấn đề:** Phân tích vấn đề kỹ thuật có hệ thống hơn và tự tin hơn khi đề xuất giải pháp.
+* **Phối hợp kiểm thử và quy trình nhóm:** Trong một trường hợp, người được phân công kiểm thử chưa kiểm tra sản phẩm cho đến khi một thành viên khác phát hiện lỗi trong quá trình kiểm thử, dù việc kiểm tra đó thuộc trách nhiệm của người kiểm thử. Điều này cho thấy nhóm cần phân định trách nhiệm kiểm thử rõ ràng hơn và thực hiện kiểm tra sớm hơn.
 
-* **Kiến thức chuyên môn và kỹ năng kỹ thuật:** Tiếp tục củng cố kiến thức về AWS Cloud, Trí tuệ nhân tạo và lập trình thông qua việc học tập và thực hành nhiều hơn.
-* **Kỹ năng giao tiếp:** Cải thiện khả năng trình bày các vấn đề chuyên môn, giao tiếp tự tin và báo cáo công việc hiệu quả hơn.
-* **Kỹ năng giải quyết vấn đề:** Phát triển tư duy phân tích, tìm hiểu nguyên nhân của các vấn đề kỹ thuật một cách có hệ thống và tự tin hơn khi đề xuất giải pháp.
-* **Kinh nghiệm thực tế:** Tích lũy thêm kinh nghiệm thông qua việc tham gia các dự án thực tế để nâng cao khả năng vận dụng kiến thức lý thuyết.
-
-Nhìn chung, em đánh giá kỳ thực tập là một trải nghiệm học tập có giá trị. Em đã nâng cao tinh thần trách nhiệm, cải thiện khả năng tự học và tích lũy thêm những hiểu biết hữu ích về môi trường làm việc chuyên nghiệp. Trong thời gian tới, em sẽ tiếp tục khắc phục những hạn chế và trau dồi kiến thức, kỹ năng cần thiết để phục vụ cho định hướng nghề nghiệp của bản thân.
+Nhìn chung, kỳ thực tập là một trải nghiệm học tập có giá trị. Em đã nâng cao tinh thần trách nhiệm, khả năng tự học và hiểu biết về môi trường làm việc chuyên nghiệp, đồng thời sẽ tiếp tục cải thiện các kỹ năng còn hạn chế.
