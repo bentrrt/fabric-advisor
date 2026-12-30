@@ -8,7 +8,7 @@ pre: " <b> 3.3. </b> "
 
 # AMAZON BRAKET: ACCESSING QUANTUM COMPUTING ON THE CLOUD
 
-![Blog 3](/fcj-workshop-template/images/Blog3.jpg)
+![Blog 3](../../images/Blog3.jpg)
 
 **Publication date:** December 25, 2026
 
