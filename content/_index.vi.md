@@ -10,23 +10,21 @@ chapter: false
 
 ### Thông tin sinh viên:
 
-&emsp; **Họ và tên:** Ngô Duy Khang
+&emsp; **Họ và tên:** Nguyễn Hoàng Gia Bảo
 
-&emsp; **Trường:** FPT Greenwich
+&emsp; **Trường:** Greenwich University
 
-&emsp; **Ngành:** Công nghệ thông tin (IT)
-
-&emsp; **Lớp:** Computing
+&emsp; **Ngành:** Computing
 
 &emsp; **Công ty thực tập:** Amazon Web Services (AWS)
 
-&emsp; **Vị trí thực tập:** Thực tập sinh (Intern)
+&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
 &emsp; **Chương trình thực tập:** First Cloud AI Journey (FCAJ)
 
-&emsp; **Thời gian thực tập:** 03/10/2026 – 31/12/2026
+&emsp; **Thời gian thực tập:** 03/10/2026 đến 31/12/2026
 
-![Ảnh đại diện của bạn](/fcj-workshop-template/images/avatar.png)
+![Ảnh đại diện của bạn](images/avatar.jpg)
 
 
 

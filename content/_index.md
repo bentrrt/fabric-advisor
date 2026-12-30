@@ -10,23 +10,21 @@ chapter: false
 
 ### Student Information:
 
-&emsp; **Full Name:** Ngo Duy Khang
+&emsp; **Full Name:** Nguyen Hoang Gia Bao
 
-&emsp; **University:** FPT Greenwich
+&emsp; **University:** Greenwich University
 
-&emsp; **Major:** Information Technology (IT)
-
-&emsp; **Class:** Computing
+&emsp; **Major:** Computing
 
 &emsp; **Internship Company:** Amazon Web Services (AWS)
 
-&emsp; **Internship Position:** Intern
+&emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
 &emsp; **Internship Program:** First Cloud AI Journey (FCAJ)
 
-&emsp; **Internship Duration:** 03 October 2026 – 31 December 2026
+&emsp; **Internship Duration:** 03 October 2026 - 31 December 2026
 
-![Your avatar](/fcj-workshop-template/images/avatar.png)
+![Your avatar](images/avatar.jpg)
 
 
 
