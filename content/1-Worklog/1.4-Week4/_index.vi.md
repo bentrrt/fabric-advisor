@@ -7,18 +7,21 @@ pre: " <b> 1.4. </b> "
 ---
 
 ## Mục tiêu tuần 4
-Tìm hiểu cấu trúc dự án hiện có, các thành phần backend, lớp dữ liệu và quy trình xử lý yêu cầu người dùng dự kiến.
+Dọn dẹp tài nguyên AWS và hiểu tối ưu hóa chi phí để tránh phí phát sinh ngoài dự kiến.
 
 ## Công việc cần thực hiện trong tuần
 
 | Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 |---|---|---|---|---|
-| Thứ Sáu, 30/10/2026 | Rà soát repository FabricAdvisor AI và quy trình hoạt động hiện có. | 30/10/2026 | 30/10/2026 | FabricAdvisor AI project repository |
-| Thứ Hai, 02/11/2026 | Tìm hiểu cấu trúc backend sử dụng Java 21 và Spring Boot. | 02/11/2026 | 02/11/2026 | [Java documentation](https://docs.oracle.com/en/java/) and [Spring Boot documentation](https://docs.spring.io/spring-boot/) |
-| Thứ Ba, 03/11/2026 | Tìm hiểu lớp dữ liệu SQLite và các thông tin được lưu trữ trong bản ghi vải. | 03/11/2026 | 03/11/2026 | [SQLite documentation](https://www.sqlite.org/docs.html) |
-| Thứ Tư, 04/11/2026 | Tìm hiểu phương thức suy luận AI cục bộ trong cấu trúc dự án đã rà soát. | 04/11/2026 | 04/11/2026 | FabricAdvisor AI technical notes |
-| Thứ Năm, 05/11/2026 | Tìm hiểu mối liên hệ dự kiến giữa yêu cầu người dùng, xử lý ý định bằng AI, logic backend và truy xuất dữ liệu vải. *(Làm việc tại nhà)* | 05/11/2026 | 05/11/2026 | FabricAdvisor AI architecture notes |
-| Thứ Sáu, 06/11/2026 | Đối chiếu cấu trúc ứng dụng hiện có với kiến trúc và mục tiêu chức năng trong đề xuất dự án. | 06/11/2026 | 06/11/2026 | FabricAdvisor AI project proposal |
+| Thứ Sáu, 30/10/2026 | Rà soát các tài nguyên AWS đã tạo trong các lab trước. | 30/10/2026 | 30/10/2026 | AWS Management Console và ghi chú lab |
+| Thứ Hai, 02/11/2026 | Xác định các tài nguyên lab không còn sử dụng cần được dọn dẹp. | 02/11/2026 | 02/11/2026 | Danh sách tài nguyên AWS và ghi chú làm việc nhóm |
+| Thứ Ba, 03/11/2026 | Dọn dẹp các tài nguyên AWS không còn sử dụng để tránh phí phát sinh. | 03/11/2026 | 03/11/2026 | [Quản lý tài nguyên AWS](https://docs.aws.amazon.com/) và blog AWS Study Group |
+| Thứ Tư, 04/11/2026 | Rà soát các phương pháp theo dõi billing và quản lý chi phí AWS. | 04/11/2026 | 04/11/2026 | [AWS Billing and Cost Management](https://docs.aws.amazon.com/cost-management/) |
+| Thứ Năm, 05/11/2026 | Tìm hiểu cách lựa chọn và sử dụng tài nguyên ảnh hưởng đến chi phí cloud. | 05/11/2026 | 05/11/2026 | [AWS Cost Management](https://aws.amazon.com/aws-cost-management/) |
+| Thứ Sáu, 06/11/2026 | Tổng hợp các bài học về dọn dẹp tài nguyên và tối ưu hóa chi phí. | 06/11/2026 | 06/11/2026 | Ghi chú cá nhân và ghi chú làm việc nhóm |
 
 ## Kết quả đạt được trong tuần 4
-Hiểu rõ hơn về backend Java hiện có, lớp dữ liệu SQLite và phương thức xử lý AI cục bộ. Xác định được các thành phần chính và luồng thông tin liên quan đến quy trình tư vấn vải. Vẫn cần tiếp tục rà soát trước khi đưa ra kết luận về tích hợp.
+Học cách dọn dẹp tài nguyên AWS, quản lý chi phí và tránh phí phát sinh ngoài dự kiến.
+
+## Điểm cần cải thiện
+Không ghi nhận điểm yếu đáng kể trong tuần này.

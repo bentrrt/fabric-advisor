@@ -8,9 +8,9 @@ pre: " <b> 1. </b> "
 
 # Internship Overview
 
-Internship period: **03 October 2026 – 31 December 2026**.
+Internship period: **03 October 2026 to 31 December 2026**.
 
-During my internship in the First Cloud AI Journey (FCAJ) program at AWS, I participated in AWS technology research and supported research activities for **FabricAdvisor AI – An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users**.
+During my internship in the First Cloud AI Journey (FCAJ) program at AWS, I participated in AWS technology research and supported research activities for **FabricAdvisor AI: An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users**.
 
 In the initial stage, I focused on understanding the internship environment, fundamental Cloud Computing concepts, and AWS services such as IAM, EC2, S3, and VPC. I also explored cloud networking, resource management, and practical applications of AWS.
 
@@ -26,11 +26,11 @@ By the final stage of the internship, the team had successfully deployed FabricA
 
 **Week 1:** [Getting Familiar with the Internship and AWS](1.1-week1/)
 
-**Week 2:** [Researching AWS Services and Practicing Cloud Networking](1.2-week2/)
+**Week 2:** [Researching AWS Services and Setting Up a Free Tier Account](1.2-week2/)
 
-**Week 3:** [Reviewing AWS Resources and Cloud Cost Management](1.3-week3/)
+**Week 3:** [Practicing AWS Site-to-Site VPN Connectivity](1.3-week3/)
 
-**Week 4:** [Understanding the FabricAdvisor AI Project](1.4-week4/)
+**Week 4:** [Reviewing AWS Resources and Cloud Cost Management](1.4-week4/)
 
 **Week 5:** [Preparing Sample Fabric Data and Database Handover](1.5-week5/)
 

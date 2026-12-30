@@ -7,18 +7,21 @@ pre: " <b> 1.4. </b> "
 ---
 
 ## Week 4 Objectives
-Understand the existing project structure, backend components, data layer, and intended user-request processing workflow.
+Clean up AWS resources and understand cost optimization to avoid unexpected fees.
 
 ## Tasks to be carried out this week
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Friday, 30/10/2026 | Reviewed the FabricAdvisor AI repository and its existing workflow. | 30/10/2026 | 30/10/2026 | FabricAdvisor AI project repository |
-| Monday, 02/11/2026 | Examined the Java 21 and Spring Boot backend structure. | 02/11/2026 | 02/11/2026 | [Java documentation](https://docs.oracle.com/en/java/) and [Spring Boot documentation](https://docs.spring.io/spring-boot/) |
-| Tuesday, 03/11/2026 | Reviewed the SQLite data layer and the information stored for fabric records. | 03/11/2026 | 03/11/2026 | [SQLite documentation](https://www.sqlite.org/docs.html) |
-| Wednesday, 04/11/2026 | Studied the local AI inference approach used in the reviewed project structure. | 04/11/2026 | 04/11/2026 | FabricAdvisor AI technical notes |
-| Thursday, 05/11/2026 | Traced the expected relationship between user requirements, AI intent processing, backend logic, and fabric data retrieval. *(Work from home)* | 05/11/2026 | 05/11/2026 | FabricAdvisor AI architecture notes |
-| Friday, 06/11/2026 | Compared the existing application structure with the architecture and functional goals in the project proposal. | 06/11/2026 | 06/11/2026 | FabricAdvisor AI project proposal |
+| Friday, 30/10/2026 | Reviewed AWS resources created during earlier labs. | 30/10/2026 | 30/10/2026 | AWS Management Console and lab notes |
+| Monday, 02/11/2026 | Identified unused lab resources that should be cleaned up. | 02/11/2026 | 02/11/2026 | AWS resource inventory and team working notes |
+| Tuesday, 03/11/2026 | Cleaned up unused AWS resources to avoid unnecessary charges. | 03/11/2026 | 03/11/2026 | [AWS resource management](https://docs.aws.amazon.com/) and AWS Study Group blog |
+| Wednesday, 04/11/2026 | Reviewed AWS billing monitoring and cost management practices. | 04/11/2026 | 04/11/2026 | [AWS Billing and Cost Management](https://docs.aws.amazon.com/cost-management/) |
+| Thursday, 05/11/2026 | Studied how resource selection and usage affect cloud costs. | 05/11/2026 | 05/11/2026 | [AWS Cost Management](https://aws.amazon.com/aws-cost-management/) |
+| Friday, 06/11/2026 | Summarized resource cleanup and cost optimization lessons. | 06/11/2026 | 06/11/2026 | Personal learning notes and team working notes |
 
 ## Week 4 Achievements
-Developed a clearer understanding of the existing Java backend, SQLite data layer, and local AI approach. Identified the main components and information flow relevant to the fabric-recommendation workflow. Further review was still needed before making integration assumptions.
+Learned how to clean up AWS resources, manage costs, and avoid unexpected fees.
+
+## Areas for Improvement
+No major weakness identified this week.

@@ -8,9 +8,9 @@ pre: " <b> 1. </b> "
 
 # Tổng quan quá trình thực tập
 
-Thời gian thực tập: **03/10/2026 – 31/12/2026**.
+Thời gian thực tập: **03/10/2026 đến 31/12/2026**.
 
-Trong thời gian thực tập thuộc chương trình First Cloud AI Journey (FCAJ) tại AWS, em tham gia các hoạt động nghiên cứu công nghệ AWS và hỗ trợ nghiên cứu dự án **FabricAdvisor AI – An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users**.
+Trong thời gian thực tập thuộc chương trình First Cloud AI Journey (FCAJ) tại AWS, em tham gia các hoạt động nghiên cứu công nghệ AWS và hỗ trợ nghiên cứu dự án **FabricAdvisor AI: An AI-Powered Fabric Recommendation and Clothing Pattern Advisor for Vietnamese Users**.
 
 Ở giai đoạn đầu, em tập trung tìm hiểu môi trường thực tập, kiến thức nền tảng về Cloud Computing và các dịch vụ AWS như IAM, EC2, S3, VPC. Em cũng nghiên cứu thêm về kết nối mạng Cloud, quản lý tài nguyên và các ứng dụng thực tế của AWS.
 
@@ -26,11 +26,11 @@ Trong giai đoạn cuối của kỳ thực tập, nhóm đã triển khai thàn
 
 **Tuần 1:** [Làm quen với môi trường thực tập và AWS](1.1-week1/)
 
-**Tuần 2:** [Nghiên cứu dịch vụ AWS và thực hành kết nối mạng Cloud](1.2-week2/)
+**Tuần 2:** [Nghiên cứu dịch vụ AWS và thiết lập tài khoản Free Tier](1.2-week2/)
 
-**Tuần 3:** [Rà soát tài nguyên AWS và quản lý chi phí Cloud](1.3-week3/)
+**Tuần 3:** [Thực hành kết nối AWS Site-to-Site VPN](1.3-week3/)
 
-**Tuần 4:** [Tìm hiểu tổng quan dự án FabricAdvisor AI](1.4-week4/)
+**Tuần 4:** [Rà soát tài nguyên AWS và quản lý chi phí Cloud](1.4-week4/)
 
 **Tuần 5:** [Chuẩn bị dữ liệu vải mẫu và tài liệu bàn giao cơ sở dữ liệu](1.5-week5/)
 
