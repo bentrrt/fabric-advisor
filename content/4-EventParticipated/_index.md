@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-During my internship, I participated in four events related to AWS Cloud, Artificial Intelligence, and modern software development. These experiences helped me connect theoretical knowledge with real-world applications, learn from industry professionals, and gain a better understanding of the technology industry.
+During my internship, I participated in three events related to AWS Cloud, Artificial Intelligence, and modern software development. These experiences helped me connect theoretical knowledge with real-world applications, learn from industry professionals, and gain a better understanding of the technology industry.
 
-### [Event 1 – First Cloud AI Journey Meetup](4.1-Event1/)
+### [Event 1 - First Cloud AI Journey Meetup](4.1-Event1/)
 
 &emsp;**Event Name:** First Cloud AI Journey Meetup
 
@@ -24,27 +24,11 @@ During my internship, I participated in four events related to AWS Cloud, Artifi
 
 ---
 
-### [Event 2 – Exploring Technology and Gaining Practical Insights at AWS](4.2-Event2/)
-
-&emsp;**Event Name:** Exploring Technology and Gaining Practical Insights at AWS with Greenwich Vietnam Students (Workplace Experience)
-
-&emsp;**Date:** October 26, 2026
-
-&emsp;**Location:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City, Vietnam
-
-&emsp;**Role:** Greenwich Vietnam student and AWS On-the-Job Training (OJT) intern
-
-&emsp;**Main Activities:** Participated in an AWS Workshop and Company Visit featuring industry insights from Nguyễn Gia Hưng, Head of Solutions Architect for Vietnam and Cambodia at AWS, and Lu Hoan Thien. The event covered practical applications of Artificial Intelligence, Cloud Computing, and Cybersecurity, as well as workplace experiences and career development opportunities.
-
-&emsp;**Outcomes:** Gained a better understanding of how enterprise technologies are applied in real business environments, learned from industry professionals, and gained insights into professional skills, career development, and practical project opportunities during the OJT journey.
-
----
-
-### [Event 3 – The Software Factory](4.3-Event3/)
+### [Event 2 - The Software Factory](4.2-Event2/)
 
 &emsp;**Event Name:** The Software Factory
 
-&emsp;**Date & Time:** December 19, 2026 – 09:00
+&emsp;**Date & Time:** December 19, 2026 - 09:00
 
 &emsp;**Location:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City, Vietnam
 
@@ -56,11 +40,11 @@ During my internship, I participated in four events related to AWS Cloud, Artifi
 
 ---
 
-### [Event 4 – Cloud Mastery x FCAJ: CloudOps](4.4-event4/)
+### [Event 3 - Cloud Mastery x FCAJ: CloudOps](4.3-Event3/)
 
-&emsp;**Event Name:** Cloud Mastery x FCAJ – CloudOps
+&emsp;**Event Name:** Cloud Mastery x FCAJ - CloudOps
 
-&emsp;**Date & Time:** December 12, 2026 – Morning
+&emsp;**Date & Time:** December 12, 2026 - Morning
 
 &emsp;**Location:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City, Vietnam
 
@@ -70,4 +54,12 @@ During my internship, I participated in four events related to AWS Cloud, Artifi
 
 &emsp;**Outcomes:** Improved my understanding of enterprise CloudOps, secure deployment, automation, system reliability, AWS networking, and future improvement opportunities for FabricAdvisor AI.
 
-These four events provided valuable opportunities to strengthen my technical knowledge, improve my understanding of industry practices, and develop professional skills. The knowledge and experiences gained from these activities will support my ongoing internship work and future career development.
+These three events provided valuable opportunities to strengthen my technical knowledge, improve my understanding of industry practices, and develop professional skills. The knowledge and experiences gained from these activities will support my ongoing internship work and future career development.
+
+---
+
+### Post-shift Office Cleaning
+
+![Post-shift office cleaning on 16/10/2026](../images/post-shift-cleaning16-10.jpg)
+
+![Post-shift office cleaning on 23/10/2026](../images/post-shift-cleaning23-10.jpg)

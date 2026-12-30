@@ -1,100 +1,66 @@
 ---
 title: "Sự kiện 2"
-date: 2026-10-26
+date: 2026-12-19
 weight: 2
 chapter: false
-pre: " <b> 4.2. </b> "
+pre: "<b> 4.2. </b>"
 ---
 
-# Báo cáo tổng kết: Khám phá công nghệ, tiếp cận thực tiễn tại AWS cùng sinh viên Greenwich Việt Nam
+# Báo cáo sự kiện: The Software Factory – Kỹ sư tương lai sẽ làm gì khi AI viết code thay bạn?
 
 ### Mục tiêu sự kiện
 
-- Tạo cơ hội để sinh viên Greenwich Việt Nam tiếp cận môi trường làm việc thực tế tại Amazon Web Services (AWS).
-- Tìm hiểu cách các công nghệ như Artificial Intelligence (AI), Cloud Computing và Cybersecurity được ứng dụng trong doanh nghiệp.
-- Giúp sinh viên hiểu rõ hơn về kiến thức, kỹ năng và tư duy cần thiết để phát triển trong lĩnh vực Công nghệ thông tin.
-- Kết nối kiến thức học thuật với trải nghiệm thực tiễn thông qua hoạt động Workshop và Company Visit.
-- Giới thiệu cơ hội thực tập OJT, giúp sinh viên làm quen với môi trường làm việc chuyên nghiệp và các dự án thực tế.
+Sự kiện được tổ chức nhằm giúp sinh viên công nghệ hiểu rõ sự thay đổi của ngành phát triển phần mềm trong thời đại AI Agents. Thông qua các chia sẻ chuyên môn, người tham dự có cơ hội tìm hiểu cách AI đang thay đổi quy trình lập trình và những năng lực quan trọng mà kỹ sư phần mềm cần phát triển để thích nghi với xu hướng mới.
 
-### Diễn giả
+### Đơn vị tổ chức và diễn giả
 
-- **Nguyễn Gia Hưng** – Head of Solutions Architect, Vietnam & Cambodia, Amazon Web Services (AWS).
-- **Lu Hoan Thien**. - Thành viên - Mentor AWS 
+- **Durrow Jones**
+- **First Cloud AI Journey (FCAJ)**
+
 ### Nội dung nổi bật
 
-#### Trải nghiệm doanh nghiệp tại Amazon Web Services
+**1. Mô hình The Software Factory**
 
-- Tham gia chương trình Workshop và Company Visit tại Amazon Web Services.
-- Có cơ hội tiếp cận môi trường doanh nghiệp và tìm hiểu cách một công ty công nghệ hàng đầu hoạt động.
-- Tìm hiểu vai trò của công nghệ Cloud và AI trong việc giải quyết các bài toán thực tế của doanh nghiệp.
+Tìm hiểu quá trình phát triển của hoạt động lập trình từ AI-assisted coding đến Agentic Development, Software Factory và Dark Factory. Nội dung tập trung vào cách AI Agents, quy trình điều phối, kiểm chứng và con người phối hợp để tạo thành một hệ thống phát triển phần mềm thống nhất.
 
-#### Chia sẻ về công nghệ và ngành IT
+**2. Ba năng lực quan trọng của kỹ sư thế hệ mới**
 
-- Lắng nghe chia sẻ từ anh Nguyễn Gia Hưng về tình hình và xu hướng phát triển của ngành công nghệ.
-- Tìm hiểu cách các giải pháp công nghệ được triển khai và ứng dụng trong môi trường doanh nghiệp.
-- Hiểu thêm về những kiến thức chuyên môn, kỹ năng và tư duy cần thiết để phát triển trong lĩnh vực IT.
-- Tiếp cận các ứng dụng thực tế của AI, Cloud Computing và Cybersecurity.
+Sự kiện nhấn mạnh ba năng lực cốt lõi mà kỹ sư phần mềm cần trang bị khi AI ngày càng đảm nhận nhiều công việc lập trình:
 
-#### Kết nối giữa học tập và thực tiễn thông qua OJT
+- **Systems Thinking:** Tư duy hệ thống, hiểu được mối liên hệ giữa các thành phần và cách toàn bộ hệ thống vận hành.
+- **Engineering Judgement:** Khả năng phán đoán kỹ thuật, đánh giá giải pháp và đưa ra quyết định phù hợp.
+- **System Ownership:** Tinh thần làm chủ hệ thống, chịu trách nhiệm về chất lượng, độ tin cậy và kết quả cuối cùng của phần mềm.
 
-- Tìm hiểu cơ hội tham gia chương trình thực tập On-the-Job Training (OJT) tại AWS.
-- Tiếp cận môi trường làm việc chuyên nghiệp và quy trình làm việc trong doanh nghiệp.
-- Có cơ hội tham gia các dự án thực tế và vận dụng kiến thức đã học vào công việc.
-- Hiểu rõ hơn vai trò của trải nghiệm thực tế trong quá trình phát triển năng lực nghề nghiệp.
+**3. Góc nhìn thực tiễn về AI trong phát triển phần mềm**
+
+Chương trình đề cập đến những bài học và xu hướng từ các tổ chức công nghệ như Stripe, Shopify và OpenAI, đồng thời tham khảo các phân tích chuyên môn từ Anthropic và The Pragmatic Engineer. Qua đó, người tham dự có thêm góc nhìn thực tế về việc ứng dụng AI trong quy trình kỹ thuật thay vì chỉ chạy theo xu hướng công nghệ.
+
+**4. Hỏi đáp và kết nối cộng đồng**
+
+Sự kiện có hoạt động Q&A cùng diễn giả bí mật và networking, tạo cơ hội trao đổi về tương lai của ngành phần mềm cũng như kết nối với những người có cùng mối quan tâm đến công nghệ và AI.
 
 ### Những kiến thức và kinh nghiệm thu được
 
-#### Kiến thức về công nghệ
-
-- **Cloud Computing:** Hiểu thêm về vai trò của công nghệ Cloud trong hoạt động và giải quyết các bài toán của doanh nghiệp.
-- **Artificial Intelligence:** Nhận thức được tiềm năng ứng dụng AI trong các giải pháp công nghệ thực tế.
-- **Cybersecurity:** Hiểu tầm quan trọng của bảo mật trong quá trình triển khai và vận hành hệ thống công nghệ.
-
-#### Định hướng nghề nghiệp trong ngành IT
-
-- Hiểu rõ hơn về yêu cầu kiến thức và kỹ năng trong môi trường doanh nghiệp.
-- Nhận thức được tầm quan trọng của tư duy thực tiễn và khả năng giải quyết vấn đề.
-- Có thêm góc nhìn về công việc và định hướng phát triển trong lĩnh vực Công nghệ thông tin.
-
-#### Kết nối kiến thức học thuật với thực tế
-
-- Nhận thấy sự khác biệt giữa việc học lý thuyết và vận dụng kiến thức vào công việc thực tế.
-- Hiểu được giá trị của việc tham gia dự án và trải nghiệm môi trường doanh nghiệp.
-- Nhận thức được tầm quan trọng của việc liên tục học hỏi và cập nhật công nghệ mới.
+- Hiểu rõ hơn về xu hướng chuyển dịch từ lập trình có AI hỗ trợ sang mô hình phát triển phần mềm dựa trên AI Agents.
+- Nhận thức được rằng khả năng viết code không còn là năng lực duy nhất quyết định giá trị của một kỹ sư phần mềm.
+- Hiểu tầm quan trọng của tư duy hệ thống, phán đoán kỹ thuật và khả năng làm chủ sản phẩm.
+- Có thêm góc nhìn về cách các tổ chức công nghệ tiên phong tiếp cận và ứng dụng AI trong phát triển phần mềm.
+- Nhận thức được tầm quan trọng của việc liên tục học hỏi và thích nghi với sự thay đổi của công nghệ.
 
 ### Khả năng áp dụng vào công việc
 
-- **Vận dụng kiến thức:** Liên hệ kiến thức về AI, Cloud và Cybersecurity với những nhiệm vụ trong quá trình thực tập tại AWS.
-- **Phát triển kỹ năng:** Chủ động cải thiện kỹ năng chuyên môn, tư duy phân tích và giải quyết vấn đề.
-- **Tiếp cận thực tế:** Vận dụng kiến thức đã học vào các nhiệm vụ và dự án trong môi trường làm việc.
-- **Định hướng phát triển:** Xác định những kiến thức và kỹ năng cần tiếp tục trau dồi để phát triển trong ngành IT.
-- **Học hỏi liên tục:** Theo dõi các xu hướng công nghệ và chủ động tìm hiểu những giải pháp mới.
+Những kiến thức từ sự kiện có thể được áp dụng vào quá trình học tập và thực tập trong lĩnh vực Công nghệ thông tin, đặc biệt khi làm việc với các công cụ AI hỗ trợ lập trình.
+
+Thay vì chỉ tập trung vào việc sử dụng AI để tạo mã nguồn, cần chú trọng khả năng phân tích yêu cầu, thiết kế kiến trúc, kiểm tra kết quả và đánh giá chất lượng phần mềm. Đây là những kỹ năng cần thiết để có thể làm việc hiệu quả trong môi trường phát triển phần mềm ngày càng có sự tham gia sâu rộng của AI Agents.
 
 ### Trải nghiệm tham gia sự kiện
 
-Tham gia chương trình với hai vai trò là sinh viên Greenwich Việt Nam và thực tập sinh tại AWS giúp em có cơ hội nhìn nhận hoạt động kết nối doanh nghiệp từ cả góc độ học tập và trải nghiệm nghề nghiệp.
+Sự kiện mang đến góc nhìn về tương lai của ngành phát triển phần mềm trong bối cảnh AI đang thay đổi cách kỹ sư làm việc. Chủ đề The Software Factory giúp định hình rõ hơn vai trò của con người trong quy trình phát triển phần mềm khi AI có thể đảm nhận ngày càng nhiều tác vụ lập trình.
 
-#### Góc nhìn từ một sinh viên Greenwich Việt Nam
-
-- Có cơ hội tiếp cận môi trường làm việc thực tế tại một doanh nghiệp công nghệ lớn.
-- Mở rộng kiến thức về cách AI, Cloud và Cybersecurity được ứng dụng trong doanh nghiệp.
-- Hiểu rõ hơn mối liên hệ giữa kiến thức được học tại trường và yêu cầu thực tế của ngành IT.
-
-#### Góc nhìn từ một thực tập sinh AWS
-
-- Có thêm góc nhìn về môi trường làm việc chuyên nghiệp trong lĩnh vực Cloud Computing.
-- Nhận thức rõ hơn tầm quan trọng của việc vận dụng kiến thức vào công việc thực tế.
-- Có thêm động lực để chủ động học hỏi, cải thiện kỹ năng và phát triển năng lực chuyên môn trong quá trình thực tập.
-
-#### Bài học kinh nghiệm
-
-- Kiến thức chuyên ngành cần được kết hợp với thực hành để tạo ra năng lực làm việc thực tế.
-- Việc hiểu cách công nghệ được ứng dụng trong doanh nghiệp giúp định hướng quá trình học tập hiệu quả hơn.
-- Kỹ năng chuyên môn, tư duy giải quyết vấn đề và khả năng thích nghi đều quan trọng đối với người làm trong ngành IT.
-- Trải nghiệm doanh nghiệp và chương trình OJT là cơ hội để từng bước chuyển hóa kiến thức thành kinh nghiệm nghề nghiệp.
+Bên cạnh kiến thức chuyên môn, hoạt động hỏi đáp và networking cũng là cơ hội để trao đổi, mở rộng kết nối với cộng đồng công nghệ.
 
 ### Một số hình ảnh tại sự kiện
-![Hình ảnh sự kiện AWS Company Visit](/fcj-workshop-template/images/event2.jpg)
-
-
-> Nhìn chung, chương trình Workshop và Company Visit tại Amazon Web Services là cơ hội ý nghĩa giúp em kết nối kiến thức học thuật với môi trường làm việc thực tế. Với vai trò vừa là sinh viên Greenwich Việt Nam vừa là thực tập sinh AWS, em có thêm góc nhìn về ngành công nghệ, hiểu rõ hơn yêu cầu của doanh nghiệp và có định hướng cụ thể hơn cho quá trình phát triển nghề nghiệp.
+![Hình ảnh sự kiện The Software Factory](../../images/event3-2.jpg)
+![Hình ảnh sự kiện The Software Factory](../../images/event3-3.jpg)
+![Hình ảnh sự kiện The Software Factory](../../images/event3-1.jpg)
+> Sự kiện giúp mở rộng góc nhìn về vai trò của kỹ sư phần mềm trong kỷ nguyên AI, nơi năng lực tư duy, đánh giá kỹ thuật và làm chủ hệ thống ngày càng trở nên quan trọng.

@@ -1,101 +1,67 @@
 ---
 title: "Event 2"
-date: 2026-10-26
+date: 2026-12-19
 weight: 2
 chapter: false
-pre: " <b> 4.2. </b> "
+pre: "<b> 4.2. </b>"
 ---
 
-# Summary Report: Exploring Technology and Real-World Applications at AWS with Greenwich Vietnam Students
+# Event Report: The Software Factory – What Will Future Engineers Do When AI Writes Code for You?
 
 ### Event Objectives
 
-- Provide Greenwich Vietnam students with opportunities to experience the professional working environment at Amazon Web Services (AWS).
-- Explore how technologies such as Artificial Intelligence (AI), Cloud Computing, and Cybersecurity are applied in businesses.
-- Help students better understand the knowledge, skills, and mindset required to develop a career in the IT industry.
-- Connect academic knowledge with practical experience through a Workshop and Company Visit.
-- Introduce OJT internship opportunities that allow students to gain professional experience and work with real-world projects.
+The event aimed to help technology students understand how the software development industry is evolving in the age of AI Agents. Through professional discussions, participants could explore how AI is transforming software engineering workflows and identify the essential skills engineers need to develop to adapt to these changes.
 
-### Speakers
+### Organizers and Speakers
 
-- **Nguyễn Gia Hưng** – Head of Solutions Architect, Vietnam & Cambodia, Amazon Web Services (AWS).
-- **Lu Hoan Thien**. - AWS MENTOR MEMBER
+- **Durrow Jones**
+- **First Cloud AI Journey (FCAJ)**
 
 ### Key Highlights
 
-#### Workplace Experience at Amazon Web Services
+**1. The Software Factory Model**
 
-- Participated in a Workshop and Company Visit at Amazon Web Services.
-- Had the opportunity to experience a corporate environment and learn about the operations of a leading technology company.
-- Explored the role of Cloud and AI technologies in solving real-world business challenges.
+Explore the evolution of software development from AI-assisted coding to Agentic Development, Software Factory, and Dark Factory. The discussion focused on how AI Agents, orchestration processes, verification, and human involvement can work together as an integrated software development system.
 
-#### Insights into Technology and the IT Industry
+**2. Three Essential Skills for Next-Generation Engineers**
 
-- Listened to insights from Nguyễn Gia Hưng about the technology industry and its development trends.
-- Learned how technology solutions are implemented and applied in business environments.
-- Gained a better understanding of the technical knowledge, skills, and mindset required to develop a career in IT.
-- Explored practical applications of AI, Cloud Computing, and Cybersecurity.
+The event highlighted three core capabilities that software engineers should develop as AI takes on more programming tasks:
 
-#### Connecting Academic Learning with OJT Experience
+- **Systems Thinking:** Understanding the relationships between different components and how an entire system operates.
+- **Engineering Judgement:** Evaluating technical solutions and making appropriate engineering decisions.
+- **System Ownership:** Taking responsibility for software quality, reliability, and overall outcomes.
 
-- Learned about On-the-Job Training (OJT) internship opportunities at AWS.
-- Gained insights into professional working environments and corporate workflows.
-- Had opportunities to participate in real-world projects and apply academic knowledge to practical tasks.
-- Understood the value of practical experience in developing professional capabilities.
+**3. Practical Perspectives on AI in Software Development**
+
+The program referenced industry practices and lessons from technology organizations such as Stripe, Shopify, and OpenAI, alongside professional insights from Anthropic and The Pragmatic Engineer. These perspectives provided a practical view of AI adoption in engineering rather than simply following technology hype.
+
+**4. Q&A and Community Networking**
+
+The event included a Q&A session with the mystery speaker and networking activities, offering opportunities to discuss the future of software engineering and connect with people interested in technology and AI.
 
 ### Key Takeaways
 
-#### Technology Knowledge
-
-- **Cloud Computing:** Better understood the role of Cloud technology in business operations and problem-solving.
-- **Artificial Intelligence:** Recognized the potential of AI in practical technology solutions.
-- **Cybersecurity:** Understood the importance of security when deploying and operating technology systems.
-
-#### Career Orientation in the IT Industry
-
-- Gained a clearer understanding of the knowledge and skills required in professional environments.
-- Recognized the importance of practical thinking and problem-solving abilities.
-- Developed a broader perspective on career opportunities and professional development in IT.
-
-#### Connecting Academic Knowledge with Practical Experience
-
-- Recognized the difference between learning theoretical concepts and applying them in real working environments.
-- Understood the value of participating in projects and experiencing corporate workflows.
-- Recognized the importance of continuous learning and keeping up with new technologies.
+- Gained a better understanding of the transition from AI-assisted programming to AI Agent-driven software development.
+- Recognized that coding ability is no longer the only factor determining the value of a software engineer.
+- Understood the importance of systems thinking, engineering judgement, and system ownership.
+- Gained additional perspectives on how leading technology organizations approach AI adoption in software engineering.
+- Recognized the importance of continuous learning and adapting to technological changes.
 
 ### Applying to Work
 
-- **Applying Technical Knowledge:** Connect knowledge of AI, Cloud, and Cybersecurity with tasks during my AWS internship.
-- **Developing Skills:** Proactively improve technical skills, analytical thinking, and problem-solving abilities.
-- **Gaining Practical Experience:** Apply academic knowledge to tasks and projects in a professional environment.
-- **Career Development:** Identify the knowledge and skills that I need to continue developing in the IT industry.
-- **Continuous Learning:** Follow technology trends and actively explore new solutions.
+The knowledge gained from this event can be applied to IT studies and internship activities, particularly when working with AI-powered programming tools.
+
+Instead of focusing only on using AI to generate source code, engineers should develop the ability to analyze requirements, design architectures, verify outputs, and evaluate software quality. These skills are essential for working effectively in an increasingly AI-driven software development environment.
 
 ### Event Experience
 
-Participating in this program as both a Greenwich Vietnam student and an AWS intern allowed me to view corporate engagement from both academic and professional perspectives.
+The event provided valuable perspectives on the future of software engineering as AI continues to transform the way engineers work. The Software Factory concept helped illustrate the evolving role of humans in software development as AI becomes capable of handling more programming tasks.
 
-#### Perspective as a Greenwich Vietnam Student
-
-- Had the opportunity to experience the working environment of a major technology company.
-- Expanded my understanding of how AI, Cloud, and Cybersecurity are applied in businesses.
-- Better understood the connection between academic knowledge and the practical requirements of the IT industry.
-
-#### Perspective as an AWS Intern
-
-- Gained additional insights into the professional working environment of Cloud Computing.
-- Recognized the importance of applying technical knowledge to real-world tasks.
-- Became more motivated to learn proactively, improve my skills, and develop my technical capabilities during the internship.
-
-#### Lessons Learned
-
-- Technical knowledge needs to be combined with practical experience to develop professional capabilities.
-- Understanding how technologies are applied in businesses helps make learning more effective and career-oriented.
-- Technical skills, problem-solving abilities, and adaptability are all important in the IT industry.
-- Corporate visits and OJT programs provide opportunities to gradually turn academic knowledge into professional experience.
+In addition to technical knowledge, the Q&A and networking activities offered opportunities to exchange ideas and connect with the technology community.
 
 ### Some Event Photos
-![AWS Company Visit Event](/fcj-workshop-template/images/event2.jpg)
+![The Software Factory Event](../../images/event3-2.jpg)
+![The Software Factory Event](../../images/event3-3.jpg)
+![The Software Factory Event](../../images/event3-1.jpg)
 
-
-> Overall, the Workshop and Company Visit at Amazon Web Services was a valuable opportunity to connect academic knowledge with real-world working environments. Participating as both a Greenwich Vietnam student and an AWS intern gave me broader insights into the technology industry, a better understanding of business expectations, and clearer direction for my professional development.
+> The event provided a broader perspective on the role of software engineers in the AI era, where critical thinking, engineering judgement, and system ownership are becoming increasingly important.
