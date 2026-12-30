@@ -7,19 +7,22 @@ pre: " <b> 1.6. </b> "
 ---
 
 ## Week 6 Objectives
-Study the AI-related architecture and prepare an initial prompt structure based on the project's fabric-recommendation requirements.
+Draft the project proposal for an AI-assisted embroidery guidance app by defining the problem statement, target users, and proposed solution.
 
 ## Tasks to be carried out this week
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| Tuesday, 17/11/2026 | Continued reviewing the FabricAdvisor AI architecture, including Java 21, Spring Boot, SQLite, and local model execution through llama.cpp. | 17/11/2026 | 17/11/2026 | FabricAdvisor AI architecture notes |
-| Wednesday, 18/11/2026 | Reviewed the proposed role of the Gemma 3 4B model in the project design. | 18/11/2026 | 18/11/2026 | [Gemma models](https://ai.google.dev/gemma) |
-| Thursday, 19/11/2026 | Reviewed the proposed role of the Qwen 2.5 7B evaluator in the project design. | 19/11/2026 | 19/11/2026 | [Qwen model information](https://huggingface.co/Qwen) |
-| Friday, 20/11/2026 | Studied the user requirements and fabric attributes that the recommendation workflow needed to interpret. | 20/11/2026 | 20/11/2026 | FabricAdvisor AI project requirements |
-| Monday, 23/11/2026 | Prepared the first draft of the AI prompt system based on the intended fabric-recommendation workflow. | 23/11/2026 | 23/11/2026 | AI prompt draft and project notes |
-| Tuesday, 24/11/2026 | Considered how prompts should preserve user intent and provide information for structured output fields. | 24/11/2026 | 24/11/2026 | AI prompt draft and output-field notes |
-| Wednesday, 25/11/2026 | Recorded prompt areas that required further refinement and validation. | 25/11/2026 | 25/11/2026 | Prompt research notes |
+| Tuesday, 17/11/2026 | Defined the problem statement for the AI-assisted embroidery guidance application. | 17/11/2026 | 17/11/2026 | Project proposal draft and team working notes |
+| Wednesday, 18/11/2026 | Identified target users including beginners, DIY hobbyists, and small-scale producers. | 18/11/2026 | 18/11/2026 | Project proposal draft and team working notes |
+| Thursday, 19/11/2026 | Drafted the proposed solution for the AI-assisted embroidery guidance app. | 19/11/2026 | 19/11/2026 | Project proposal draft and AWS Study Group blog |
+| Friday, 20/11/2026 | Structured the initial project proposal and documented its main sections. | 20/11/2026 | 20/11/2026 | Project proposal draft, team meeting notes, and AWS Study Group blog |
+| Monday, 23/11/2026 | Refined the problem statement, target users, and proposed solution. | 23/11/2026 | 23/11/2026 | Project proposal draft and team working notes |
+| Tuesday, 24/11/2026 | Reviewed the proposal structure with team members. | 24/11/2026 | 24/11/2026 | Team meeting notes and project proposal draft |
+| Wednesday, 25/11/2026 | Recorded areas needing further refinement and feasibility assessment. | 25/11/2026 | 25/11/2026 | Project proposal review notes and team working notes |
 
 ## Week 6 Achievements
-Prepared the first draft of the AI prompt system and developed a better understanding of how the proposed architecture, model roles, and user requirements relate to intent processing. The prompt system remained at the draft and research stage.
+Drafted the project proposal for an AI-assisted embroidery guidance app, covering the problem statement, target users, and proposed solution. Practiced structuring a project proposal and defining the problem and target users.
+
+## Areas for Improvement
+The proposal needs more refining and assessment of project feasibility.

@@ -7,18 +7,21 @@ pre: " <b> 1.5. </b> "
 ---
 
 ## Mục tiêu tuần 5
-Chuẩn bị dữ liệu vải mẫu và tài liệu cơ sở dữ liệu hỗ trợ quá trình bàn giao dự án.
+Học cách phác thảo sơ đồ kiến trúc AWS và nghiên cứu quản lý danh tính, truy cập cho AI agent với Amazon Bedrock AgentCore.
 
 ## Công việc cần thực hiện trong tuần
 
 | Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 |---|---|---|---|---|
-| Thứ Hai, 09/11/2026 | Rà soát yêu cầu thông tin vải và cấu trúc lớp dữ liệu SQLite hiện có. | 09/11/2026 | 09/11/2026 | [SQLite documentation](https://www.sqlite.org/docs.html) |
-| Thứ Ba, 10/11/2026 | Chuẩn bị cơ sở dữ liệu SQLite bàn giao gồm 14 bản ghi vải mẫu. | 10/11/2026 | 10/11/2026 | Project SQLite database |
-| Thứ Tư, 11/11/2026 | Rà soát cấu trúc và các thông tin được biểu diễn trong những bản ghi vải mẫu. | 11/11/2026 | 11/11/2026 | Project SQLite database |
-| Thứ Năm, 12/11/2026 | Cập nhật các nội dung code và cấu hình liên quan khi cần thiết để phục vụ bàn giao. *(Làm việc tại nhà)* | 12/11/2026 | 12/11/2026 | FabricAdvisor AI project repository |
-| Thứ Sáu, 13/11/2026 | Cập nhật README của dự án với các thông tin liên quan đến cơ sở dữ liệu và thiết lập. | 13/11/2026 | 13/11/2026 | Project README |
-| Thứ Hai, 16/11/2026 | Tạo DATABASE_HANDOVER.md để mô tả cấu trúc cơ sở dữ liệu và thông tin bàn giao. | 16/11/2026 | 16/11/2026 | DATABASE_HANDOVER.md |
+| Thứ Hai, 09/11/2026 | Tìm hiểu Amazon Bedrock AgentCore và vai trò của quản lý danh tính, truy cập đối với AI agent. | 09/11/2026 | 09/11/2026 | [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) và ghi chú làm việc nhóm |
+| Thứ Ba, 10/11/2026 | Tham gia buổi meet-up giới thiệu Amazon Bedrock AgentCore Identity. | 10/11/2026 | 10/11/2026 | Ghi chú meet-up và blog AWS Study Group |
+| Thứ Tư, 11/11/2026 | Tham gia phiên "From Prototype to Production: Secure, Reliable, Scalable Enterprise AI on the Cloud" về xây dựng AI agent với Strands. | 11/11/2026 | 11/11/2026 | Ghi chú phiên học, [Strands Agents](https://strandsagents.com/) và blog AWS Study Group |
+| Thứ Năm, 12/11/2026 | Tìm hiểu cách AI agent xác thực người dùng và truy cập an toàn tài nguyên AWS, dịch vụ bên thứ ba bằng Amazon Bedrock AgentCore Identity. | 12/11/2026 | 12/11/2026 | [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) và ghi chú sự kiện |
+| Thứ Sáu, 13/11/2026 | Học cách phác thảo sơ đồ kiến trúc AWS và biểu diễn các dịch vụ AWS cùng kết nối giữa chúng. | 13/11/2026 | 13/11/2026 | Ghi chú sơ đồ kiến trúc AWS và ghi chú làm việc nhóm |
+| Thứ Hai, 16/11/2026 | Thực hành biểu diễn các dịch vụ và kết nối AWS trong bản nháp sơ đồ kiến trúc. | 16/11/2026 | 16/11/2026 | Ghi chú sơ đồ kiến trúc AWS, ghi chú họp nhóm và blog AWS Study Group |
 
 ## Kết quả đạt được trong tuần 5
-Chuẩn bị cơ sở dữ liệu SQLite bàn giao gồm 14 bản ghi vải mẫu và tạo tài liệu hướng dẫn liên quan. Cập nhật thông tin dự án và chia sẻ tài liệu để rà soát. Phía tiếp nhận vẫn cần xác minh nội dung bàn giao; chưa xem đây là tích hợp hoàn chỉnh.
+Học cách phác thảo sơ đồ kiến trúc AWS và biểu diễn các dịch vụ AWS cùng kết nối giữa chúng. Tìm hiểu Amazon Bedrock AgentCore Identity và cách AI agent xác thực người dùng, truy cập an toàn tài nguyên AWS và dịch vụ bên thứ ba. Đồng thời tìm hiểu cách Strands Agents kết nối mô hình với công cụ để hoàn thành tác vụ.
+
+## Điểm cần cải thiện
+Không ghi nhận điểm yếu đáng kể trong tuần này.

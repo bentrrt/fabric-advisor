@@ -32,13 +32,13 @@ Trong giai đoạn cuối của kỳ thực tập, nhóm đã triển khai thàn
 
 **Tuần 4:** [Rà soát tài nguyên AWS và quản lý chi phí Cloud](1.4-week4/)
 
-**Tuần 5:** [Chuẩn bị dữ liệu vải mẫu và tài liệu bàn giao cơ sở dữ liệu](1.5-week5/)
+**Tuần 5:** [Học phác thảo sơ đồ kiến trúc AWS và tìm hiểu danh tính AI agent](1.5-week5/)
 
-**Tuần 6:** [Phân tích kiến trúc AI và xây dựng bản nháp hệ thống prompt](1.6-week6/)
+**Tuần 6:** [Xây dựng đề xuất dự án ứng dụng AI hỗ trợ hướng dẫn thêu](1.6-week6/)
 
-**Tuần 7:** [Hoàn thiện prompt và rà soát dữ liệu đầu ra có cấu trúc](1.7-week7/)
+**Tuần 7:** [Hoàn thiện đề xuất dự án và kiến trúc giải pháp](1.7-week7/)
 
-**Tuần 8:** [Tiếp tục nghiên cứu prompt và rà soát các vấn đề đã ghi nhận](1.8-week8/)
+**Tuần 8:** [Rà soát mức độ khớp giữa repository và đề xuất dự án](1.8-week8/)
 
 **Tuần 9:** [Tổng hợp nghiên cứu dự án và rà soát tài liệu](1.9-week9/)
 

@@ -32,13 +32,13 @@ By the final stage of the internship, the team had successfully deployed FabricA
 
 **Week 4:** [Reviewing AWS Resources and Cloud Cost Management](1.4-week4/)
 
-**Week 5:** [Preparing Sample Fabric Data and Database Handover](1.5-week5/)
+**Week 5:** [Learning AWS Architecture Diagrams and AI Agent Identity](1.5-week5/)
 
-**Week 6:** [Analyzing the AI Architecture and Drafting the Prompt System](1.6-week6/)
+**Week 6:** [Drafting the AI-Assisted Embroidery Guidance Project Proposal](1.6-week6/)
 
-**Week 7:** [Refining Prompts and Reviewing Structured Output](1.7-week7/)
+**Week 7:** [Revising the Project Proposal and Solution Architecture](1.7-week7/)
 
-**Week 8:** [Continuing Prompt Research and Reviewing Identified Issues](1.8-week8/)
+**Week 8:** [Checking Repository Alignment with the Project Proposal](1.8-week8/)
 
 **Week 9:** [Consolidating Project Research and Reviewing Documentation](1.9-week9/)
 
