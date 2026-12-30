@@ -1,43 +1,48 @@
 ---
 title: "Sự kiện 2"
-date: 2026-12-19
+date: 2026-11-14
 weight: 2
 chapter: false
 pre: "<b> 4.2. </b>"
 ---
 
-# Báo cáo tổng kết: The Software Factory - Kỹ sư tương lai sẽ làm gì khi AI viết code thay bạn?
+# Báo cáo tổng kết: Amazon Bedrock AgentCore Identity và xây dựng AI agent với Strands
 
-**Thời gian:** Ngày 19/12/2026
+**Thời gian:** Ngày 14/11/2026
 
-**Đơn vị tổ chức:** Durrow Jones và First Cloud AI Journey (FCAJ)
+**Địa điểm:** Tầng 26, Tòa nhà Bitexco Financial Tower, Thành phố Hồ Chí Minh, Việt Nam
+
+**Đơn vị tổ chức:** First Cloud AI Journey (FCAJ)
 
 **Vai trò:** Người tham dự
 
 ## Tổng quan sự kiện
-Sự kiện The Software Factory tìm hiểu cách AI agent đang thay đổi ngành kỹ thuật phần mềm và những năng lực mà kỹ sư tương lai cần phát triển để làm việc hiệu quả.
+Sự kiện giới thiệu Amazon Bedrock AgentCore Identity và tìm hiểu cách xây dựng AI agent với Strands, tập trung vào bảo mật và độ tin cậy khi đưa giải pháp AI từ prototype sang production.
 
-## Điểm nổi bật 1: Mô hình The Software Factory
-Phiên chia sẻ mô tả sự chuyển dịch từ lập trình có AI hỗ trợ sang Agentic Development, Software Factory và Dark Factory. Nội dung giải thích cách AI agent, quy trình điều phối, kiểm chứng và sự giám sát của con người có thể phối hợp thành một hệ thống phát triển phần mềm tích hợp.
+## Điểm nổi bật 1: Amazon Bedrock AgentCore Identity và phân quyền
+- Tìm hiểu cách AI agent xác thực người dùng và truy cập an toàn tài nguyên AWS cùng dịch vụ bên thứ ba.
+- Khám phá luồng phân quyền trong Amazon Bedrock AgentCore Gateway, gồm workload identity, OAuth2 token, workload access token và trao đổi outbound token.
+- Hiểu cách AgentCore Identity hỗ trợ quản lý danh tính, token và truy cập an toàn đến các hệ thống bên ngoài.
 
-## Điểm nổi bật 2: Ba năng lực quan trọng của kỹ sư thế hệ mới
-Sự kiện nhấn mạnh ba năng lực cốt lõi:
-- **Systems Thinking:** Hiểu mối liên hệ giữa các thành phần và cách toàn bộ hệ thống vận hành.
-- **Engineering Judgement:** Đánh giá giải pháp kỹ thuật và đưa ra quyết định phù hợp.
-- **System Ownership:** Chịu trách nhiệm về chất lượng, độ tin cậy và kết quả của phần mềm.
+## Điểm nổi bật 2: Từ prototype đến production với Strands Agents
+- Tham gia phiên "From Prototype to Production: Secure, Reliable, Scalable Enterprise AI on the Cloud".
+- Tìm hiểu cách Strands Agents, SDK mã nguồn mở của AWS, kết nối mô hình với công cụ để hoàn thành tác vụ.
+- Tìm hiểu các yếu tố production như bảo mật, độ tin cậy, khả năng mở rộng, quan sát hệ thống, tối ưu chi phí và trách nhiệm giữa managed runtime với mã ứng dụng.
 
 ## Bài học chính
-- Ngành kỹ thuật phần mềm đang chuyển từ lập trình có AI hỗ trợ sang phát triển dựa trên AI agent.
-- Khả năng viết code không còn là yếu tố duy nhất quyết định giá trị của kỹ sư phần mềm.
-- Tư duy hệ thống, phán đoán kỹ thuật và tinh thần làm chủ hệ thống ngày càng quan trọng.
-- Các ví dụ thực tế từ Stripe, Shopify, OpenAI, Anthropic và The Pragmatic Engineer cho thấy cách doanh nghiệp ứng dụng AI trong phát triển phần mềm.
+- AI agent cần quản lý danh tính và truy cập đúng cách để xác thực người dùng và truy cập AWS, dịch vụ bên thứ ba an toàn.
+- AgentCore Gateway và AgentCore Identity hỗ trợ phân quyền và trao đổi token an toàn cho agent.
+- Strands Agents giúp kết nối mô hình với công cụ để thực thi tác vụ dễ dàng hơn.
+- Khi chuyển từ prototype sang production cần chú ý bảo mật, độ tin cậy, giám sát, mở rộng và lập kế hoạch chi phí.
 
 ### Một số hình ảnh tại sự kiện
 
-![Hình ảnh sự kiện The Software Factory](../../images/event3-2.jpg)
+![Phân quyền trong Amazon Bedrock AgentCore Gateway](../../images/agentcore1.jpg)
 
-![Hình ảnh sự kiện The Software Factory](../../images/event3-3.jpg)
+![Phiên trình bày Amazon Bedrock AgentCore](../../images/agentcore2.jpg)
 
-![Hình ảnh sự kiện The Software Factory](../../images/event3-1.jpg)
+![Bảo mật, độ tin cậy, khả năng mở rộng và tối ưu chi phí trong AgentCore](../../images/agentcore3.jpg)
 
-> Sự kiện giúp mở rộng góc nhìn về cách AI đang thay đổi kỹ thuật phần mềm và tầm quan trọng của tư duy phản biện, phán đoán kỹ thuật và tinh thần làm chủ hệ thống.
+![Người tham dự tại sự kiện Amazon Bedrock AgentCore](../../images/14-11.jpg)
+
+> Sự kiện mang đến kiến thức thực tiễn về danh tính AI agent, phân quyền an toàn và xây dựng agent sẵn sàng cho production với Amazon Bedrock AgentCore và Strands.

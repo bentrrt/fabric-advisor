@@ -24,19 +24,19 @@ During my internship, I participated in three events related to AWS Cloud, Artif
 
 ---
 
-### [Event 2 - The Software Factory](4.2-Event2/)
+### [Event 2 - Amazon Bedrock AgentCore Identity and Enterprise AI on the Cloud](4.2-Event2/)
 
-&emsp;**Event Name:** The Software Factory
+&emsp;**Event Name:** Amazon Bedrock AgentCore Identity Meetup and "From Prototype to Production" Session
 
-&emsp;**Date & Time:** December 19, 2026 - 09:00
+&emsp;**Date & Time:** November 14, 2026
 
 &emsp;**Location:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City, Vietnam
 
 &emsp;**Role:** Attendee
 
-&emsp;**Main Activities:** Participated in a technology-focused event exploring the evolution of software engineering with AI. The main topics included AI Agents, Agentic Development, Software Factory, Dark Factory, Systems Thinking, Engineering Judgement, and System Ownership. The event also included knowledge-sharing sessions, discussions, and networking activities.
+&emsp;**Main Activities:** Participated in the meet-up event introducing Amazon Bedrock AgentCore Identity and attended the session "From Prototype to Production: Secure, Reliable, Scalable Enterprise AI on the Cloud" featuring building AI agents with Strands.
 
-&emsp;**Outcomes:** Developed a broader understanding of how AI is transforming software development workflows, learned about the importance of engineering judgement and system ownership, and gained new perspectives on the future of AI-assisted software engineering.
+&emsp;**Outcomes:** Learned how AI agents authenticate users and securely access AWS resources and third-party services using Amazon Bedrock AgentCore Identity, and how Strands Agents connect models with tools to complete tasks. Understood key security and reliability considerations for moving AI solutions from prototype to production.
 
 ---
 

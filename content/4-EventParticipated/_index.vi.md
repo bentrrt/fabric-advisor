@@ -24,19 +24,19 @@ Trong quá trình thực tập, em đã tham gia ba sự kiện liên quan đế
 
 ---
 
-### [Sự kiện 2 - The Software Factory](4.2-Event2/)
+### [Sự kiện 2 - Amazon Bedrock AgentCore Identity và Enterprise AI trên Cloud](4.2-Event2/)
 
-&emsp;**Tên sự kiện:** The Software Factory
+&emsp;**Tên sự kiện:** Meet-up giới thiệu Amazon Bedrock AgentCore Identity và phiên "From Prototype to Production"
 
-&emsp;**Thời gian:** 09:00, ngày 19/12/2026
+&emsp;**Thời gian:** Ngày 14/11/2026
 
 &emsp;**Địa điểm:** Tầng 26, Tòa nhà Bitexco Financial Tower, Thành phố Hồ Chí Minh, Việt Nam
 
 &emsp;**Vai trò:** Người tham dự
 
-&emsp;**Nội dung và hoạt động chính:** Tham gia sự kiện chuyên đề về sự phát triển của ngành kỹ thuật phần mềm trong kỷ nguyên AI. Các chủ đề chính bao gồm AI Agents, Agentic Development, Software Factory, Dark Factory, Systems Thinking, Engineering Judgement và System Ownership. Chương trình cũng có các phiên chia sẻ kiến thức, thảo luận và hoạt động giao lưu.
+&emsp;**Nội dung và hoạt động chính:** Tham gia meet-up giới thiệu Amazon Bedrock AgentCore Identity và phiên "From Prototype to Production: Secure, Reliable, Scalable Enterprise AI on the Cloud" về xây dựng AI agent với Strands.
 
-&emsp;**Kết quả đạt được:** Mở rộng hiểu biết về cách AI đang thay đổi quy trình phát triển phần mềm, nhận thức rõ hơn tầm quan trọng của tư duy kỹ thuật, khả năng đánh giá và quyền sở hữu hệ thống, đồng thời có thêm góc nhìn về tương lai của lĩnh vực kỹ thuật phần mềm với sự hỗ trợ của AI.
+&emsp;**Kết quả đạt được:** Tìm hiểu cách AI agent xác thực người dùng, truy cập an toàn tài nguyên AWS và dịch vụ bên thứ ba bằng Amazon Bedrock AgentCore Identity, đồng thời hiểu cách Strands Agents kết nối mô hình với công cụ để hoàn thành tác vụ. Nắm được các yêu cầu về bảo mật và độ tin cậy khi đưa AI solution từ prototype sang production.
 
 ---
 

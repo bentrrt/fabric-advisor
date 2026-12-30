@@ -1,43 +1,48 @@
 ---
 title: "Event 2"
-date: 2026-12-19
+date: 2026-11-14
 weight: 2
 chapter: false
 pre: "<b> 4.2. </b>"
 ---
 
-# Summary Report: The Software Factory - What Will Future Engineers Do When AI Writes Code for You?
+# Summary Report: Amazon Bedrock AgentCore Identity and Building AI Agents with Strands
 
-**Date:** December 19, 2026
+**Date:** November 14, 2026
 
-**Organizers:** Durrow Jones and First Cloud AI Journey (FCAJ)
+**Location:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City, Vietnam
+
+**Organizer:** First Cloud AI Journey (FCAJ)
 
 **Role:** Attendee
 
 ## Event Overview
-The Software Factory event explored how AI agents are changing software engineering and what skills future engineers need to remain effective.
+The event introduced Amazon Bedrock AgentCore Identity and explored how to build AI agents with Strands, focusing on security and reliability when moving AI solutions from prototype to production.
 
-## Highlight 1: The Software Factory Model
-The session described the shift from AI-assisted coding to Agentic Development, Software Factory, and Dark Factory. It explained how AI agents, orchestration, verification, and human oversight can work together as an integrated software development system.
+## Highlight 1: Amazon Bedrock AgentCore Identity and Authorization
+- Learned how AI agents authenticate users and securely access AWS resources and third-party services.
+- Explored the authorization flow in Amazon Bedrock AgentCore Gateway, including workload identity, OAuth2 tokens, workload access tokens, and outbound token exchange.
+- Understood how AgentCore Identity helps manage agent identity, tokens, and secure access to external systems.
 
-## Highlight 2: Three Essential Skills for Future Engineers
-The event emphasized three core capabilities:
-- **Systems Thinking:** Understanding relationships between components and how the whole system operates.
-- **Engineering Judgement:** Evaluating technical solutions and making sound engineering decisions.
-- **System Ownership:** Taking responsibility for software quality, reliability, and outcomes.
+## Highlight 2: From Prototype to Production with Strands Agents
+- Attended the session "From Prototype to Production: Secure, Reliable, Scalable Enterprise AI on the Cloud".
+- Learned how Strands Agents, an open-source SDK from AWS, connect models with tools to complete tasks.
+- Explored production considerations such as security, reliability, scalability, observability, cost optimization, and the responsibilities shared between managed runtime and application code.
 
 ## Key Takeaways
-- Software engineering is moving from AI-assisted coding toward AI agent-driven development.
-- Writing code is no longer the only measure of an engineer's value.
-- Systems thinking, engineering judgement, and system ownership are increasingly important.
-- Practical industry examples from Stripe, Shopify, OpenAI, Anthropic, and The Pragmatic Engineer showed how organizations approach AI adoption.
+- AI agents need proper identity and access management to authenticate users and access AWS and third-party services securely.
+- AgentCore Gateway and AgentCore Identity support secure authorization and token exchange for agents.
+- Strands Agents make it easier to connect models with tools for task execution.
+- Moving from prototype to production requires attention to security, reliability, monitoring, scaling, and cost planning.
 
 ### Some Event Photos
 
-![The Software Factory Event](../../images/event3-2.jpg)
+![Authorization in Amazon Bedrock AgentCore Gateway](../../images/agentcore1.jpg)
 
-![The Software Factory Event](../../images/event3-3.jpg)
+![Amazon Bedrock AgentCore presentation](../../images/agentcore2.jpg)
 
-![The Software Factory Event](../../images/event3-1.jpg)
+![Security, reliability, scalability, and cost optimization in AgentCore](../../images/agentcore3.jpg)
 
-> The event provided a broader perspective on how AI is changing software engineering and the importance of critical thinking, engineering judgement, and system ownership.
+![Attendee at the Amazon Bedrock AgentCore event](../../images/14-11.jpg)
+
+> The event provided practical knowledge about AI agent identity, secure authorization, and building production-ready agents with Amazon Bedrock AgentCore and Strands.
